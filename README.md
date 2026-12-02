@@ -18,6 +18,7 @@ An application tool can make a resume sound stronger while quietly making it les
 
 ## More implementation notes
 
+- [Running an always-on assistant on one 16 GB GPU](always-on-local-assistant/) — A local model that steps aside for games and streams, a hosted fallback, and corrections that become tests.
 - [Keeping stream overlays in sync](scaling-streamer-online/) — Sharing updates across Streamer Online's browser sources, including the music display.
 - [Giving a Twitch bot useful memory](chat-bot-memory/) — What ForgetMeNot keeps, how it chooses context, and where its memory can go wrong.
 
