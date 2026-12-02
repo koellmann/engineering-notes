@@ -38,24 +38,29 @@ A script gathers the facts. A model picks or writes. Code builds the result from
 
 The first two drafts of a nightly project summary were rejected for wrong date arithmetic, so the script now does the date math and the model does none. When I ran ten of my own tasks against four models, three made the same mistake: they read an example inside an HTML comment as real data. Comments are now stripped before any model reads a file.
 
-## Corrections become tests
+## It trains on its own mistakes
 
 ```mermaid
 flowchart LR
-  W["I say an answer was wrong"] --> G["Log: question, answer, what was right"]
-  G --> T["A test, written by code"]
-  G --> D["A model drafts a lesson"]
-  D --> V["Tests run before and after"]
-  T --> V
-  V -->|"score held"| K["One git commit"]
-  V -->|"score dropped"| U["Change undone"]
+  W["I say an answer was wrong"] --> T["Test: my question, plus rewordings it never saw"]
+  T --> E["Run every test, keep the failing answers"]
+  E --> D["A model reads the failures and drafts a lesson"]
+  D --> C["Claude checks the lesson against the evidence"]
+  C --> S["Run every test again"]
+  S -->|"score held, nothing slipped"| K["One git commit"]
+  S -->|"still failing"| D
+  S -->|"something slipped"| U["Change undone"]
 ```
 
-*A lesson is kept only if the tests do not get worse.*
+*The loop is an optimizer. The thing it updates is a text file the assistant reads before every answer.*
 
-When I tell the assistant an answer was wrong, it logs the question, the answer, and what was right. Code turns each correction into a test. Every night a model drafts a change to a short lessons file that the assistant reads before every answer. The tests run before and after. If the score drops, the change is undone. A kept change is one git commit, so every change in behavior has a history I can read and revert.
+A correction is a training example: my question, the wrong answer, and what was right. Code turns it into a test and adds rewordings of the question. The lesson is written from my wording and scored on the rewordings too, so a lesson that only memorizes one sentence does not pass.
 
-The lessons file has no fixed size limit. When it passes a small share of the local context, that night's job is to merge lessons instead of adding new ones.
+Every night the assistant takes the whole test set. The answers that fail go back to the model that writes lessons, with what the assistant really said. That model works from the failure, the same way [GEPA](https://arxiv.org/abs/2507.19457) reflects on traces to improve a prompt. Claude approves each proposed lesson against the evidence, and then the tests run again.
+
+A change is kept only if the total score holds and no test that passed before slips. If a test still fails, the loop goes around once more with the new answers. A kept change is one git commit, so every change in behavior has a history I can read and revert.
+
+The lessons file has no fixed size limit. When it passes a small share of the local context, that night's job is to merge lessons.
 
 The tests run in a check mode. Lookups work, nothing that changes a file runs, and the conversation is not kept.
 
@@ -65,8 +70,6 @@ Everything lives in Markdown and JSON files under git. There is no database and 
 
 More companies are moving to models they host and tune themselves. [Cursor trained its own coding model](https://cursor.com/blog/composer), and [NVIDIA researchers argue](https://arxiv.org/abs/2506.02153) that small specialized models are enough for most agent work.
 
-Making a self-hosted model dependable takes the layer I built here: routing in code, a privacy boundary before the prompt, output that is checked before it ships, corrections that become tests, and a gate on every change in behavior. The correction log is already in the shape tuning data needs: input, wrong output, right output. Today the gate decides what goes into a text file, and the same gate could decide whether a new adapter replaces the old one.
-
-It has one user so far, and the test set grows only when I correct it.
+Making a self-hosted model dependable takes the layer I built here: routing in code, a privacy boundary before the prompt, output that is checked before it ships, corrections that become tests, and a gate on every change in behavior. The correction log is already in the shape tuning data needs: input, wrong output, right output. Today the loop updates a text file. Point the same examples, tests, and gate at adapter weights and it is a training run.
 
 [All build notes](../)
