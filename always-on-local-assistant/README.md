@@ -26,7 +26,7 @@ flowchart LR
   K --> F["Markdown and JSON files under git"]
 ```
 
-*The models never pick their own route. Each one is the other's fallback.*
+*If one model cannot answer, the other one does.*
 
 Routing is a set of rules in code. If there has been no keyboard or mouse input for 10 minutes, I am away and the local model goes first. At the desk, a cheap hosted model, DeepSeek, goes first. A game, a stream, or an edit blocks the local model.
 
