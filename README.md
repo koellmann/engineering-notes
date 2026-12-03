@@ -2,7 +2,7 @@
 
 I build games and practical tools for streaming, video, and job search. These notes explain the problems behind a few of them, the choices I made, and what still needs work.
 
-## Start here
+## Notes
 
 ### [Making a chat game work over stream delay](chat-vs-meteors/)
 
@@ -16,10 +16,16 @@ My browser uploads kept losing the video quality I had exported. What I found wh
 
 An application tool can make a resume sound stronger while quietly making it less true. How Pathos checks imported details and proposed edits against the person's own record.
 
-## More implementation notes
+### [Running an always-on assistant on one 16 GB GPU](always-on-local-assistant/)
 
-- [Running an always-on assistant on one 16 GB GPU](always-on-local-assistant/) — A local model that steps aside for games and streams, a hosted fallback, and corrections that become tests.
-- [Keeping stream overlays in sync](scaling-streamer-online/) — Sharing updates across Streamer Online's browser sources, including the music display.
-- [Giving a Twitch bot useful memory](chat-bot-memory/) — What ForgetMeNot keeps, how it chooses context, and where its memory can go wrong.
+A local model that steps aside for games and streams, a hosted fallback, and corrections that become tests.
+
+### [Keeping stream overlays in sync](scaling-streamer-online/)
+
+Sharing updates across Streamer Online's browser sources, including the music display.
+
+### [Giving a Twitch bot useful memory](chat-bot-memory/)
+
+What ForgetMeNot keeps, how it chooses context, and where its memory can go wrong.
 
 [My projects](https://github.com/thedevmark) · [Website](https://deutschmark.online) · [Twitch](https://twitch.tv/thedeutschmark)
