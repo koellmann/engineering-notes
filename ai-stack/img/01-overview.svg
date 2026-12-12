@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 574" width="960" height="574" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker>
   </defs>
-  <rect width="960" height="560" rx="14" fill="#fafaf7"/>
+  <rect width="960" height="574" rx="14" fill="#fafaf7"/>
 
   <!-- me -->
   <rect x="400" y="24" width="160" height="44" rx="22" fill="#1d1d1f"/>
@@ -14,7 +14,7 @@
     <text x="60" y="148" font-size="17" font-weight="700">Minimark</text>
     <text x="60" y="170" fill="#6b6b6b">assistant + brain</text>
     <text x="60" y="202">• Discord DMs from my phone</text>
-    <text x="60" y="224">• reads the D:\Brain vault</text>
+    <text x="60" y="224">• reads my notes vault</text>
     <text x="60" y="246">• calendar, mail, texts, notes</text>
     <text x="60" y="268">• checks in on its own</text>
     <text x="60" y="290">• hands big jobs to the company</text>
@@ -25,15 +25,15 @@
     <text x="370" y="202">• Claude Code threads</text>
     <text x="370" y="224">• Codex threads</text>
     <text x="370" y="246">• opencode threads (free models)</text>
-    <text x="370" y="268">• handover.cmd opens a thread</text>
-    <text x="370" y="290">  on any engine from a file</text>
+    <text x="370" y="268">• agents pass work to each other</text>
+    <text x="370" y="290">  through handover files</text>
 
     <rect x="660" y="120" width="260" height="190" rx="10" fill="#fff" stroke="#d9d9d2"/>
     <text x="680" y="148" font-size="17" font-weight="700">Paperclip</text>
     <text x="680" y="170" fill="#6b6b6b">the agent company</text>
     <text x="680" y="202">• Rook plans and accepts</text>
     <text x="680" y="224">• Foreman runs the packages</text>
-    <text x="680" y="246">• 8 workers, local and cloud</text>
+    <text x="680" y="246">• workers, local and cloud</text>
     <text x="680" y="268">• tickets, checks, retries</text>
     <text x="680" y="290">• weekly cost review</text>
   </g>
@@ -45,38 +45,60 @@
 
   <!-- surface to surface -->
   <path d="M300 300 C 420 345, 660 345, 720 312" stroke="#4a5568" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
-  <text x="480" y="352" text-anchor="middle" font-size="12" fill="#6b6b6b">"give this to the team" → ticket for Rook</text>
   <path d="M610 215 L658 215" stroke="#4a5568" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
 
   <!-- model layer -->
-  <text x="40" y="396" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">MODELS, CHEAPEST FIRST</text>
-  <g font-size="13">
-    <rect x="40" y="410" width="205" height="122" rx="10" fill="#e6f4ea" stroke="#2f855a"/>
-    <text x="56" y="436" font-weight="700" fill="#22543d">Local GPU</text>
-    <text x="56" y="458" fill="#22543d">RTX 4070 Ti SUPER, 16 GB</text>
-    <text x="56" y="480" fill="#22543d">Qwen 4 · Gemma 4</text>
-    <text x="56" y="502" fill="#22543d">Ollama</text>
-    <text x="56" y="522" font-weight="700" fill="#22543d">$0</text>
+  <text x="40" y="392" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">MODELS, CHEAPEST FIRST</text>
+  <path d="M240 388 L920 388" stroke="#d9d9d2" stroke-width="1"/>
 
-    <rect x="265" y="410" width="205" height="122" rx="10" fill="#e8f0fb" stroke="#2b6cb0"/>
-    <text x="281" y="436" font-weight="700" fill="#1a365d">Free cloud</text>
-    <text x="281" y="458" fill="#1a365d">opencode Zen free tier</text>
-    <text x="281" y="480" fill="#1a365d">OpenRouter :free models</text>
-    <text x="281" y="502" fill="#1a365d">MiMo · DeepSeek Flash</text>
-    <text x="281" y="522" font-weight="700" fill="#1a365d">$0</text>
+  <!-- local -->
+  <rect x="40" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#2f855a" stroke-width="1.5"/>
+  <rect x="40" y="406" width="205" height="6" rx="3" fill="#2f855a"/>
+  <text x="56" y="438" font-size="15" font-weight="700" fill="#22543d">Local GPU</text>
+  <rect x="197" y="424" width="34" height="20" rx="10" fill="#2f855a"/>
+  <text x="214" y="438" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">$0</text>
+  <rect x="56" y="454" width="72" height="26" rx="13" fill="#e6f4ea"/>
+  <text x="92" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#22543d">Qwen 4</text>
+  <rect x="136" y="454" width="84" height="26" rx="13" fill="#e6f4ea"/>
+  <text x="178" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#22543d">Gemma 4</text>
+  <text x="56" y="518" font-size="12" fill="#6b6b6b">Ollama on an</text>
+  <text x="56" y="536" font-size="12" fill="#6b6b6b">RTX 4070 Ti SUPER, 16 GB</text>
 
-    <rect x="490" y="410" width="205" height="122" rx="10" fill="#fdf3e1" stroke="#b7791f"/>
-    <text x="506" y="436" font-weight="700" fill="#744210">Cheap paid</text>
-    <text x="506" y="458" fill="#744210">MiMo-V2.6-Flash</text>
-    <text x="506" y="480" fill="#744210">DeepSeek V4.1 Flash</text>
-    <text x="506" y="502" fill="#744210">OpenRouter, DeepSeek API</text>
-    <text x="506" y="522" font-weight="700" fill="#744210">cents</text>
+  <!-- free cloud -->
+  <rect x="265" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="1.5"/>
+  <rect x="265" y="406" width="205" height="6" rx="3" fill="#2b6cb0"/>
+  <text x="281" y="438" font-size="15" font-weight="700" fill="#1a365d">Free cloud</text>
+  <rect x="422" y="424" width="34" height="20" rx="10" fill="#2b6cb0"/>
+  <text x="439" y="438" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">$0</text>
+  <rect x="281" y="454" width="116" height="26" rx="13" fill="#e8f0fb"/>
+  <text x="339" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">DeepSeek Flash</text>
+  <rect x="281" y="486" width="76" height="26" rx="13" fill="#e8f0fb"/>
+  <text x="319" y="504" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">Hy4 Flash</text>
+  <rect x="363" y="486" width="88" height="26" rx="13" fill="#e8f0fb"/>
+  <text x="407" y="504" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">Big Pickle</text>
+  <text x="281" y="536" font-size="12" fill="#6b6b6b">opencode Zen, OpenRouter :free</text>
 
-    <rect x="715" y="410" width="205" height="122" rx="10" fill="#f0ebfb" stroke="#6b46c1"/>
-    <text x="731" y="436" font-weight="700" fill="#44337a">Plan seats</text>
-    <text x="731" y="458" fill="#44337a">Claude Opus (Max plan)</text>
-    <text x="731" y="480" fill="#44337a">Codex gpt-6.2-sol (Plus)</text>
-    <text x="731" y="502" fill="#44337a">judgment, not volume</text>
-    <text x="731" y="522" font-weight="700" fill="#44337a">flat monthly</text>
-  </g>
+  <!-- cheap paid -->
+  <rect x="490" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
+  <rect x="490" y="406" width="205" height="6" rx="3" fill="#b7791f"/>
+  <text x="506" y="438" font-size="15" font-weight="700" fill="#744210">Cheap paid</text>
+  <rect x="628" y="424" width="52" height="20" rx="10" fill="#b7791f"/>
+  <text x="654" y="438" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">cents</text>
+  <rect x="506" y="454" width="92" height="26" rx="13" fill="#fdf3e1"/>
+  <text x="552" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">MiMo Flash</text>
+  <rect x="506" y="486" width="116" height="26" rx="13" fill="#fdf3e1"/>
+  <text x="564" y="504" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">DeepSeek Flash</text>
+  <text x="506" y="536" font-size="12" fill="#6b6b6b">OpenRouter, DeepSeek API</text>
+
+  <!-- plan seats -->
+  <rect x="715" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
+  <rect x="715" y="406" width="205" height="6" rx="3" fill="#6b46c1"/>
+  <text x="731" y="438" font-size="15" font-weight="700" fill="#44337a">Plan seats</text>
+  <rect x="842" y="424" width="64" height="20" rx="10" fill="#6b46c1"/>
+  <text x="874" y="438" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">monthly</text>
+  <rect x="731" y="454" width="100" height="26" rx="13" fill="#f0ebfb"/>
+  <text x="781" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#44337a">Claude Opus</text>
+  <rect x="731" y="486" width="64" height="26" rx="13" fill="#f0ebfb"/>
+  <text x="763" y="504" text-anchor="middle" font-size="13" font-weight="600" fill="#44337a">Codex</text>
+  <text x="731" y="536" font-size="12" fill="#6b6b6b">Claude Max, ChatGPT Plus</text>
 </svg>

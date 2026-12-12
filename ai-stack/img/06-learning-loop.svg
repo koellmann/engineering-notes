@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 32 960 290" width="960" height="290" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker>
+  </defs>
+  <rect y="32" width="960" height="290" rx="14" fill="#fafaf7"/>
+
+  <g font-size="13">
+    <rect x="36" y="62" width="152" height="96" rx="12" fill="#fff" stroke="#d9d9d2"/>
+    <circle cx="58" cy="86" r="12" fill="#1d1d1f"/><text x="58" y="91" text-anchor="middle" font-weight="700" fill="#fff">1</text>
+    <text x="78" y="91" font-size="15" font-weight="700" fill="#1d1d1f">Correction</text>
+    <text x="52" y="122" fill="#6b6b6b">I say an answer</text>
+    <text x="52" y="141" fill="#6b6b6b">was wrong</text>
+
+    <rect x="220" y="62" width="152" height="96" rx="12" fill="#fff" stroke="#d9d9d2"/>
+    <circle cx="242" cy="86" r="12" fill="#1d1d1f"/><text x="242" y="91" text-anchor="middle" font-weight="700" fill="#fff">2</text>
+    <text x="262" y="91" font-size="15" font-weight="700" fill="#1d1d1f">New test</text>
+    <text x="236" y="122" fill="#6b6b6b">my question, plus</text>
+    <text x="236" y="141" fill="#6b6b6b">rewordings</text>
+
+    <rect x="404" y="62" width="152" height="96" rx="12" fill="#fff" stroke="#d9d9d2"/>
+    <circle cx="426" cy="86" r="12" fill="#1d1d1f"/><text x="426" y="91" text-anchor="middle" font-weight="700" fill="#fff">3</text>
+    <text x="446" y="91" font-size="15" font-weight="700" fill="#1d1d1f">Three drafts</text>
+    <text x="420" y="122" fill="#6b6b6b">rival lessons from</text>
+    <text x="420" y="141" fill="#6b6b6b">the failing answers</text>
+
+    <rect x="588" y="62" width="152" height="96" rx="12" fill="#fff" stroke="#d9d9d2"/>
+    <circle cx="610" cy="86" r="12" fill="#1d1d1f"/><text x="610" y="91" text-anchor="middle" font-weight="700" fill="#fff">4</text>
+    <text x="630" y="91" font-size="15" font-weight="700" fill="#1d1d1f">Review</text>
+    <text x="604" y="122" fill="#6b6b6b">Claude checks each</text>
+    <text x="604" y="141" fill="#6b6b6b">against the evidence</text>
+
+    <rect x="772" y="62" width="152" height="96" rx="12" fill="#fff" stroke="#1d1d1f" stroke-width="1.5"/>
+    <circle cx="794" cy="86" r="12" fill="#1d1d1f"/><text x="794" y="91" text-anchor="middle" font-weight="700" fill="#fff">5</text>
+    <text x="814" y="91" font-size="15" font-weight="700" fill="#1d1d1f">Full test run</text>
+    <text x="788" y="122" fill="#6b6b6b">the best draft takes</text>
+    <text x="788" y="141" fill="#6b6b6b">every test</text>
+  </g>
+
+  <g stroke="#4a5568" stroke-width="1.5" fill="none">
+    <path d="M190 110 L216 110" marker-end="url(#a)"/>
+    <path d="M374 110 L400 110" marker-end="url(#a)"/>
+    <path d="M558 110 L584 110" marker-end="url(#a)"/>
+    <path d="M742 110 L768 110" marker-end="url(#a)"/>
+    <!-- retry loop -->
+    <path d="M820 160 C 820 205, 480 205, 480 162" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <!-- outcomes -->
+    <path d="M880 160 L880 222" marker-end="url(#a)"/>
+  </g>
+  <text x="650" y="214" text-anchor="middle" font-size="13" fill="#6b6b6b">still failing: new drafts</text>
+
+  <rect x="700" y="226" width="224" height="36" rx="18" fill="#e6f4ea" stroke="#2f855a"/>
+  <text x="812" y="249" text-anchor="middle" font-size="13" font-weight="600" fill="#22543d">score held → saved, one git commit</text>
+  <rect x="700" y="270" width="224" height="36" rx="18" fill="#f1f1ec" stroke="#c9c9c0"/>
+  <text x="812" y="293" text-anchor="middle" font-size="13" font-weight="600" fill="#6b6b6b">an old test slipped → dropped</text>
+</svg>
