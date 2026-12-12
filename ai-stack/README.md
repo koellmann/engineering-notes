@@ -4,11 +4,11 @@
 
 I have one computer. Its RTX 4070 Ti SUPER with 16 GB also runs my games, OBS, and Premiere. I pay for a Claude plan and a ChatGPT plan, and I have a pay-per-token OpenRouter key and a DeepSeek key.
 
-For most of this year I used all of that one chat window at a time. I planned in Claude, pasted the plan into Codex for a second opinion, pasted the result into a cheap model for the grunt work, and pasted that back into Claude for review. The models were fine. The plumbing between them was me with a clipboard.
+Each model is good at something different. Claude plans and reviews well, Codex gives a strong second opinion, and cheap models handle volume. Using them together by hand meant moving context between chat windows, so the first goal was to make the hand-offs part of the system.
 
-Money was the other push. In July I spent $35 in a month on a judge model that kept re-sending the same uncached prompt, and on a cron job I had forgotten was still running. Nothing failed. It just cost money, and I only found out from the bill.
+The second goal was cost. Per-call pricing hides where money goes: an uncached prompt or a background job looks the same as useful work until you add it up. So cost had to be measured per lane and reviewed on a schedule, not read off a monthly bill.
 
-What replaced both is one rule in code: the cheapest model that can do a job does it. Free and local models do the volume. The expensive models plan, judge, and unblock.
+Both goals led to one rule in code: the cheapest model that can do a job does it. Free and local models do the volume. The expensive models plan, judge, and unblock.
 
 ![Three surfaces on top of four price tiers of models](img/01-overview.svg)
 
@@ -40,7 +40,7 @@ The first version also routed by privacy: some folders never went to a hosted mo
 
 A script gathers the facts. A model picks or writes. Code builds the result from the gathered data, and Claude checks it before anything is published.
 
-The first two drafts of a nightly project summary were rejected for wrong date arithmetic, so the script now does the date math and the model does none. When I ran ten of my own tasks against four models, three made the same mistake: they read an example inside an HTML comment as real data. Comments are now stripped before any model reads a file.
+The split follows what models are reliable at. Language models are good at choosing and phrasing and weak at exact arithmetic, so in the nightly project summary the script does all the date math and the model does none. Before I fixed the pipeline, I ran ten of my own tasks against four models. Three of them treated an example inside an HTML comment as real data, so comments are stripped before any model reads a file.
 
 ### It learns from its mistakes
 
@@ -77,11 +77,11 @@ In one run this week I gave the company two small Node modules and a check scrip
 
 In its first five days the company took 91 tickets and made 311 agent runs. 116 of those runs were on my own GPU. All agents together spent $3.27 in metered tokens.
 
-### Removing a manager
+### Two tiers, not three
 
-The company had three tiers at first. Marshal sat between Rook and Foreman and chose which model did which job. That made sense while Rook also ran on a cheap model.
+The company started with three tiers. Marshal sat between Rook and Foreman and chose which model did which job, which was the right design while Rook also ran on a cheap model.
 
-Once Rook moved to Opus, Marshal was a cheaper model second-guessing a stronger one. It made 36 runs and cost $1.23 to add a hop. I paused Marshal, and Rook now plans directly. If my Claude quota starts running out every day, Marshal comes back.
+When Rook moved to Opus, the middle tier became a cheaper model reviewing a stronger one's plan. Across 36 runs it added a hop and $1.23 without changing a decision, so I collapsed it: Rook now plans directly. Marshal stays on the chart, paused. If the Claude quota becomes the bottleneck, it comes back.
 
 ### No swarm framework
 
@@ -101,7 +101,7 @@ Plans have limits. An agent that stops on a quota error in the middle of the nig
 
 The wrapper runs the real Claude Code CLI and holds the output back until the first real token arrives. Claude Code reports an API error as an assistant message with the model name `<synthetic>`, so a quota error looks like output unless you check for that name. If a run ends with no real tokens and the error is a usage or rate limit, the wrapper runs the same prompt again. This time `ANTHROPIC_BASE_URL` points at a local proxy. The proxy adds my OpenRouter key and a provider order, removes old thinking blocks, and forwards the request to OpenRouter's Anthropic-compatible endpoint with MiMo-V2.6-Flash as the model. The CLI, tools, and instructions stay the same; only the model changes for that run.
 
-One problem took time to find. Paperclip's default Claude engine bundles its own older copy of Claude Code, and that copy refuses `claude-opus-5-5`. Switching the seat to the plain CLI engine fixed it.
+The seat uses the plain CLI engine on purpose. Paperclip's default Claude engine bundles its own copy of Claude Code, which lags the installed one and does not accept `claude-opus-5-5`. Running the installed CLI keeps the seat on the current model.
 
 ## Handing work between engines
 
@@ -119,14 +119,14 @@ The agent I am working with writes a handover file: goal, folder, files, what do
 
 Nothing has a budget cap. Instead, a plain script runs every Monday. It tests the current free models, records price and version changes, and adds up the week's spend: Paperclip by agent, the assistant by lane, and DeepSeek by balance. Rook reads that report on its next normal run and writes a review with the biggest costs, models to move, free models to adopt or drop, and one to three concrete savings. I decide what changes.
 
-The biggest line in the first week was $7.89 of DeepSeek, and most of it came from one night. I left OBS open after a stream. Game Mode stayed on, so the assistant's background scripts skipped the local model and paid DeepSeek until morning. That night is why Game Mode now checks whether OBS is live and not only whether it is open.
+The first week's report already paid for itself. The largest line was $7.89 of DeepSeek, and the per-lane breakdown traced most of it to one night. OBS had stayed open after a stream, Game Mode counted that as busy, and the background scripts used DeepSeek instead of the idle GPU. Game Mode now reads the OBS log and blocks the GPU only while OBS is actually streaming or recording.
 
-## What broke
+## Design rules that came from running it
 
-- **Free models over plain HTTP.** opencode's free models work only through the opencode CLI. A direct call gets a 429 every time, so direct calls use OpenRouter's `:free` models instead.
-- **Two local agents at once.** With two seats on the GPU, Ollama swapped models every minute and neither run finished. A GPU lock now allows one local job at a time.
-- **A setup wizard that came back.** The remote team board kept opening its "add your first agent" screen. The cause was a stray empty company. I archived it, and the gateway now refuses to create companies from the remote site.
-- **Success that was not.** The most common bug in this system is a fallback that reports success: a source returns nothing, the job says `ok`, and nothing happens for days. When a run says ok and produced nothing, I now assume something upstream died.
+- **Free models through their own CLI.** opencode's free models are served for the opencode CLI, not for direct HTTP calls. Agents use them through the CLI, and scripts that call a model directly use OpenRouter's `:free` models.
+- **One local job at a time.** A 16 GB card holds one large model. Two local agents at once make Ollama swap models instead of running them, so a GPU lock queues local jobs.
+- **The remote board cannot create companies.** The team board is reachable from my phone through a gateway. Creating a company is a setup step, so the gateway allows it only from the PC.
+- **An empty success is a failure.** The riskiest failure in a system like this is quiet: a source returns nothing, the job reports `ok`, and nobody notices. A run that reports success but produced nothing is treated as a failure upstream.
 
 ## Where this fits
 
