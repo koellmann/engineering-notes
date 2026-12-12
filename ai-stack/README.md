@@ -30,7 +30,7 @@ Heavy work runs at night. When I am away from the desk, it catches up every two 
 
 Every job starts at the cheapest step. It moves right only when the step before it is not allowed or has failed twice.
 
-If there has been no keyboard or mouse input for 10 minutes, I am away and the local model answers first. At the desk, where I am waiting for the answer, MiMo-V2.6-Flash on OpenRouter answers first for a few cents, and DeepSeek takes over if it fails.
+If there has been no keyboard or mouse input for 10 minutes, I am away and the local model answers first. At the desk, where I am waiting for the answer, MiMo-V2.6-Flash on OpenRouter answers first for a fraction of a cent, and DeepSeek Flash takes over if it fails.
 
 Game Mode decides whether the GPU is available. When OBS starts streaming or recording, the tray app stops Ollama and the assistant's services, so every job skips the local step. It reads the OBS log to tell "live" from "just open", because OBS sitting idle while I am away should not block anything.
 
@@ -72,6 +72,8 @@ Once a week the loop takes every lesson out in turn and reruns the tests, which 
 ![Rook leads, Foreman manages, six workers below](img/02-company.svg)
 
 A goal goes to Rook, the lead, which runs on Claude Opus through my plan. Rook either does a small job itself or splits it into one to four packages. Each package names a worker, a fallback worker, a check command, and a reviewer. Foreman runs the packages on a free model. Rook accepts a package only on the check's real output, not on a worker saying it is done.
+
+Not every job needs a plan. When I ask Minimark for something small, one clear step with a check, it sends the ticket straight to Foreman, so it never uses plan quota. Follow-up notes on a ticket are held and sent as one comment, because every comment wakes the agent.
 
 In one run this week I gave the company two small Node modules and a check script to write. Game Mode was on, so Rook left the GPU workers out and gave the job to Sprocket on a free model. `node check.js` exited 0 and Rook closed the ticket. It cost nothing.
 
@@ -124,7 +126,7 @@ The first week's report already paid for itself. The largest line was $7.89 of D
 ## Design rules that came from running it
 
 - **Free models through their own CLI.** opencode's free models are served for the opencode CLI, not for direct HTTP calls. Agents use them through the CLI, and scripts that call a model directly use OpenRouter's `:free` models.
-- **One local job at a time.** A 16 GB card holds one large model. Two local agents at once make Ollama swap models instead of running them, so a GPU lock queues local jobs.
+- **One model on the card at a time.** A 16 GB card holds one large model. Two local jobs at once make Ollama swap models instead of running them. Team agents queue on one GPU lock, a team agent on the card sends Minimark to its cloud brain, and a Minimark answer on the card makes the next team agent wait.
 - **The remote board cannot create companies.** The team board is reachable from my phone through a gateway. Creating a company is a setup step, so the gateway allows it only from the PC.
 - **An empty success is a failure.** The riskiest failure in a system like this is quiet: a source returns nothing, the job reports `ok`, and nobody notices. A run that reports success but produced nothing is treated as a failure upstream.
 
