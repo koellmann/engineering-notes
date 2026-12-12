@@ -16,13 +16,9 @@ My browser uploads kept losing the video quality I had exported. What I found wh
 
 An application tool can make a resume sound stronger while quietly making it less true. How Pathos checks imported details and proposed edits against the person's own record.
 
-### [Running a ten-agent company on free models and two plans](agent-company/)
+### [Running an assistant and a ten-agent company from one PC](ai-stack/)
 
-How a lead agent on Claude plans the work, free and local models do it, and one rule decides which model gets each job. What it cost in the first five days.
-
-### [Running an always-on assistant on one 16 GB GPU](always-on-local-assistant/)
-
-A local model that steps aside for games and streams, a hosted fallback, and corrections that become tests.
+A local model that steps aside for games and streams, a Claude lead with free workers, one rule that picks the model for each job, and what it all cost in the first week.
 
 ### [Keeping stream overlays in sync](scaling-streamer-online/)
 
