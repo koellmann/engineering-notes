@@ -34,11 +34,11 @@ I did not copy the external-service modes. I wanted a route I could run locally.
 
 *The upload crosses several processing stages. My comparison observed the result of the whole route; it did not isolate how much each stage changed the picture.*
 
-**4K60 Native Ingest** was the initial Windows-and-iPhone workflow. The current [Auto iPhone Uploader](https://github.com/thedevmark/auto-iphone-uploader) carries that work forward: prepare the video and text on the PC, then use the real social apps on the connected phone.
+**4K60 Native Ingest** was the initial Windows-and-iPhone workflow. The current [Auto iPhone Uploader](https://github.com/koellmann/auto-iphone-uploader) carries that work forward: prepare the video and text on the PC, then use the real social apps on the connected phone.
 
 That introduces a different engineering problem. The app must keep track of the exact file, intended account, reviewed text, phone connection, and result of the final tap. If a tap times out, retrying immediately could post the same video twice. Recovery has to check what happened before another submission.
 
-The [current launch checklist](https://github.com/thedevmark/auto-iphone-uploader/blob/main/docs/launch-checklist.md) separates working phone flows from unfinished scheduling, receipt, and device-coverage work. The route comparison alone does not establish that every part of the uploader is finished.
+The [current launch checklist](https://github.com/koellmann/auto-iphone-uploader/blob/main/docs/launch-checklist.md) separates working phone flows from unfinished scheduling, receipt, and device-coverage work. The route comparison alone does not establish that every part of the uploader is finished.
 
 ## Export settings still have a job
 
@@ -54,4 +54,4 @@ The limitation is important: this is a practical route choice from my own footag
 
 Reference: [YouTube's recommended upload settings](https://support.google.com/youtube/answer/1722171) and [processing guidance](https://support.google.com/youtube/answer/71674).
 
-[Auto iPhone Uploader](https://github.com/thedevmark/auto-iphone-uploader) · [All build notes](../)
+[Auto iPhone Uploader](https://github.com/koellmann/auto-iphone-uploader) · [All build notes](../)

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker>
+  </defs>
+  <rect width="960" height="430" rx="14" fill="#fafaf7"/>
+  <text x="40" y="50" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">EVERY JOB STARTS AT THE LEFT</text>
+
+  <g font-size="13">
+    <rect x="40" y="70" width="205" height="130" rx="10" fill="#e6f4ea" stroke="#2f855a"/>
+    <text x="56" y="98" font-size="16" font-weight="700" fill="#22543d">1 · Local</text>
+    <text x="56" y="122" fill="#22543d">Bolt, Miso, Minimark</text>
+    <text x="56" y="144" fill="#22543d">when the GPU is free</text>
+    <text x="56" y="166" fill="#22543d">and I'm away from the PC</text>
+
+    <rect x="265" y="70" width="205" height="130" rx="10" fill="#e8f0fb" stroke="#2b6cb0"/>
+    <text x="281" y="98" font-size="16" font-weight="700" fill="#1a365d">2 · Free cloud</text>
+    <text x="281" y="122" fill="#1a365d">Sprocket, Scout, Foreman</text>
+    <text x="281" y="144" fill="#1a365d">most routine code</text>
+    <text x="281" y="166" fill="#1a365d">and research</text>
+
+    <rect x="490" y="70" width="205" height="130" rx="10" fill="#fdf3e1" stroke="#b7791f"/>
+    <text x="506" y="98" font-size="16" font-weight="700" fill="#744210">3 · Cheap paid</text>
+    <text x="506" y="122" fill="#744210">Ember, Minimark at the PC</text>
+    <text x="506" y="144" fill="#744210">after two free failures,</text>
+    <text x="506" y="166" fill="#744210">or when I'm waiting</text>
+
+    <rect x="715" y="70" width="205" height="130" rx="10" fill="#f0ebfb" stroke="#6b46c1"/>
+    <text x="731" y="98" font-size="16" font-weight="700" fill="#44337a">4 · Plan seats</text>
+    <text x="731" y="122" fill="#44337a">Rook plans and judges</text>
+    <text x="731" y="144" fill="#44337a">Luna, Atlas: hard work,</text>
+    <text x="731" y="166" fill="#44337a">only with my OK</text>
+  </g>
+  <g stroke="#4a5568" stroke-width="1.5" fill="none">
+    <path d="M247 135 L261 135" marker-end="url(#a)"/>
+    <path d="M472 135 L486 135" marker-end="url(#a)"/>
+    <path d="M697 135 L711 135" marker-end="url(#a)"/>
+  </g>
+  <text x="480" y="228" text-anchor="middle" font-size="13" fill="#6b6b6b">a job moves right only when the step before it is not allowed or failed twice</text>
+
+  <text x="40" y="282" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">TWO RULES SIT ON TOP</text>
+  <g font-size="13" fill="#1d1d1f">
+    <rect x="40" y="298" width="430" height="100" rx="10" fill="#fff" stroke="#d9d9d2"/>
+    <text x="56" y="326" font-size="15" font-weight="700">OBS is live → Game Mode</text>
+    <text x="56" y="350">Streaming or recording stops Ollama and Homebase,</text>
+    <text x="56" y="372">so jobs skip step 1. OBS open but idle, with me</text>
+    <text x="56" y="390">away, turns Game Mode back off.</text>
+
+    <rect x="490" y="298" width="430" height="100" rx="10" fill="#fff" stroke="#d9d9d2"/>
+    <text x="506" y="326" font-size="15" font-weight="700">Keys never go into a prompt</text>
+    <text x="506" y="350">API keys, passwords and .env files stay out of every</text>
+    <text x="506" y="372">ticket and model call. That is the only data rule.</text>
+    <text x="506" y="390">Everything else can go to any model.</text>
+  </g>
+</svg>

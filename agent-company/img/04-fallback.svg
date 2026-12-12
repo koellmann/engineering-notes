@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker>
+  </defs>
+  <rect width="960" height="420" rx="14" fill="#fafaf7"/>
+
+  <g font-size="13" fill="#1d1d1f">
+    <rect x="40" y="150" width="150" height="70" rx="10" fill="#fff" stroke="#d9d9d2"/>
+    <text x="115" y="180" text-anchor="middle" font-weight="700">Paperclip</text>
+    <text x="115" y="200" text-anchor="middle" fill="#6b6b6b">wakes Rook</text>
+
+    <rect x="250" y="150" width="170" height="70" rx="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+    <text x="335" y="180" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, monospace">claude-pc</text>
+    <text x="335" y="200" text-anchor="middle" fill="#6b6b6b">holds output back</text>
+
+    <rect x="500" y="50" width="200" height="80" rx="10" fill="#f0ebfb" stroke="#6b46c1"/>
+    <text x="600" y="80" text-anchor="middle" font-weight="700" fill="#44337a">claude CLI</text>
+    <text x="600" y="100" text-anchor="middle" fill="#44337a">--model opus --effort high</text>
+    <text x="600" y="118" text-anchor="middle" fill="#44337a">Claude plan</text>
+
+    <rect x="500" y="250" width="200" height="80" rx="10" fill="#fff" stroke="#d9d9d2"/>
+    <text x="600" y="280" text-anchor="middle" font-weight="700">local proxy</text>
+    <text x="600" y="300" text-anchor="middle" fill="#6b6b6b">adds the OpenRouter key</text>
+    <text x="600" y="318" text-anchor="middle" fill="#6b6b6b">and provider order</text>
+
+    <rect x="760" y="250" width="170" height="80" rx="10" fill="#fdf3e1" stroke="#b7791f"/>
+    <text x="845" y="280" text-anchor="middle" font-weight="700" fill="#744210">OpenRouter</text>
+    <text x="845" y="300" text-anchor="middle" fill="#744210">/api/v1/messages</text>
+    <text x="845" y="318" text-anchor="middle" fill="#744210">MiMo-V2.6-Flash</text>
+  </g>
+
+  <g stroke="#4a5568" stroke-width="1.5" fill="none">
+    <path d="M192 185 L246 185" marker-end="url(#a)"/>
+    <path d="M420 170 L496 100" marker-end="url(#a)"/>
+    <path d="M420 200 L496 280" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <path d="M702 290 L756 290" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  </g>
+
+  <g font-size="13">
+    <text x="720" y="84" fill="#2f855a" font-weight="700">real tokens arrive</text>
+    <text x="720" y="104" fill="#4a5568">→ stream them out as-is</text>
+
+    <text x="40" y="262" fill="#b7791f" font-weight="700">no real tokens, and</text>
+    <text x="40" y="280" fill="#b7791f" font-weight="700">"usage limit" or "rate limit"</text>
+    <text x="40" y="298" fill="#4a5568">→ rerun the same prompt on MiMo</text>
+  </g>
+
+  <text x="40" y="384" font-size="13" fill="#6b6b6b">Claude Code speaks the Anthropic API, and OpenRouter serves that same API, so the fallback is the same CLI with a different base URL.</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker>
+  </defs>
+  <rect width="960" height="300" rx="14" fill="#fafaf7"/>
+  <g font-size="13" fill="#1d1d1f">
+    <rect x="40" y="60" width="200" height="140" rx="10" fill="#fff" stroke="#d9d9d2"/>
+    <text x="56" y="88" font-size="15" font-weight="700">Monday, 9 AM</text>
+    <text x="56" y="112">Windows task runs the</text>
+    <text x="56" y="132">weekly model check</text>
+    <text x="56" y="160" fill="#6b6b6b">no model needed,</text>
+    <text x="56" y="180" fill="#6b6b6b">plain script</text>
+
+    <rect x="280" y="60" width="200" height="140" rx="10" fill="#fff" stroke="#d9d9d2"/>
+    <text x="296" y="88" font-size="15" font-weight="700">latest.json</text>
+    <text x="296" y="112">free models: pass / fail</text>
+    <text x="296" y="132">price + version changes</text>
+    <text x="296" y="152">spend by agent and lane</text>
+    <text x="296" y="172">DeepSeek balance</text>
+
+    <rect x="520" y="60" width="200" height="140" rx="10" fill="#f0ebfb" stroke="#6b46c1"/>
+    <text x="536" y="88" font-size="15" font-weight="700" fill="#44337a">Rook's next run</text>
+    <text x="536" y="112" fill="#44337a">nobody wakes it for this</text>
+    <text x="536" y="132" fill="#44337a">writes the review:</text>
+    <text x="536" y="152" fill="#44337a">top costs, model moves,</text>
+    <text x="536" y="172" fill="#44337a">1–3 concrete savings</text>
+
+    <rect x="760" y="60" width="160" height="140" rx="10" fill="#1d1d1f"/>
+    <text x="776" y="88" font-size="15" font-weight="700" fill="#fff">Me</text>
+    <text x="776" y="112" fill="#fff">read it, decide,</text>
+    <text x="776" y="132" fill="#fff">swap a model</text>
+    <text x="776" y="152" fill="#fff">or leave it</text>
+  </g>
+  <g stroke="#4a5568" stroke-width="1.5" fill="none">
+    <path d="M242 130 L276 130" marker-end="url(#a)"/>
+    <path d="M482 130 L516 130" marker-end="url(#a)"/>
+    <path d="M722 130 L756 130" marker-end="url(#a)"/>
+    <path d="M840 202 C 840 280, 140 280, 140 204" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  </g>
+</svg>

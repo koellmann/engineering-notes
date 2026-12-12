@@ -20,4 +20,4 @@ Preserve the exact name 4K60 Native Ingest and existing article paths. Use diagr
 
 The source check for this revision establishes implementation behavior, not a new gameplay study, load test, phone test, or production deployment. The video route findings remain the author's September observations. Public implementation links are used where the source is public; private repositories are not presented as reader-accessible evidence.
 
-The profile README in thedevmark/thedevmark owns the project catalog. This repository owns the build notes. Keep each fact at its useful location instead of duplicating that catalog here.
+The profile README in koellmann/koellmann owns the project catalog. This repository owns the build notes. Keep each fact at its useful location instead of duplicating that catalog here.

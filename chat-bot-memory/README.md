@@ -4,7 +4,7 @@
 
 I wanted a chat bot that could remember a regular and pick up a running joke on the next stream. Sending an ever-growing transcript with every reply would be a poor way to do that.
 
-[ForgetMeNot](https://github.com/thedevmark/forgetmenot) keeps memory in a local SQLite database. At reply time it selects a small amount of relevant context. The size of that reply context does not have to follow the size of the archive.
+[ForgetMeNot](https://github.com/koellmann/forgetmenot) keeps memory in a local SQLite database. At reply time it selects a small amount of relevant context. The size of that reply context does not have to follow the size of the archive.
 
 ## Keep different kinds of memory
 
@@ -47,12 +47,12 @@ Duplicate handling and source labels help, but they do not make an extracted not
 
 ## Local storage is one boundary
 
-Keeping the database on the streamer's computer does not mean every model request stays on that computer. The reply engine supports hosted and local models; the selected provider and configured memory operations determine where processing occurs. The [project README](https://github.com/thedevmark/forgetmenot#how-it-works) covers the available setup.
+Keeping the database on the streamer's computer does not mean every model request stays on that computer. The reply engine supports hosted and local models; the selected provider and configured memory operations determine where processing occurs. The [project README](https://github.com/koellmann/forgetmenot#how-it-works) covers the available setup.
 
 A model reply also does not get to perform a moderation action merely by containing a command. Proposed actions pass through a separate policy layer. Memory and chat remain input to that layer, not permission to bypass it.
 
 The useful result is continuity with a manageable working set. The remaining work is to measure when that context helps, when it misleads the reply, and how quickly a bad memory can be corrected.
 
-Implementation: [compaction](https://github.com/thedevmark/forgetmenot/blob/main/src/memory/compaction.ts), [context selection](https://github.com/thedevmark/forgetmenot/blob/main/src/memory/context.ts), [note extraction](https://github.com/thedevmark/forgetmenot/blob/main/src/memory/notes.ts), and [prompt budget](https://github.com/thedevmark/forgetmenot/blob/main/src/reply/budget.ts).
+Implementation: [compaction](https://github.com/koellmann/forgetmenot/blob/main/src/memory/compaction.ts), [context selection](https://github.com/koellmann/forgetmenot/blob/main/src/memory/context.ts), [note extraction](https://github.com/koellmann/forgetmenot/blob/main/src/memory/notes.ts), and [prompt budget](https://github.com/koellmann/forgetmenot/blob/main/src/reply/budget.ts).
 
-[ForgetMeNot](https://github.com/thedevmark/forgetmenot) · [All build notes](../)
+[ForgetMeNot](https://github.com/koellmann/forgetmenot) · [All build notes](../)
