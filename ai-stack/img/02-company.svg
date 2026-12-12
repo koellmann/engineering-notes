@@ -24,10 +24,12 @@
     <text x="775" y="170" text-anchor="middle" fill="#6b6b6b">only when I say so</text>
   </g>
 
-  <!-- Marshal -->
-  <rect x="60" y="56" width="200" height="56" rx="10" fill="#f1f1ee" stroke="#b5b5ad" stroke-dasharray="5 4"/>
-  <text x="160" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#8a8a82">Marshal</text>
-  <text x="160" y="100" text-anchor="middle" font-size="13" fill="#8a8a82">paused since Dec 12</text>
+  <!-- Minimark: small jobs skip the lead -->
+  <rect x="60" y="172" width="220" height="64" rx="10" fill="#fff" stroke="#2b6cb0" stroke-dasharray="5 4"/>
+  <text x="170" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#1a365d">Minimark</text>
+  <text x="170" y="220" text-anchor="middle" font-size="13" fill="#1a365d">small jobs skip the lead</text>
+  <path d="M280 204 L352 204" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+  <path d="M352 199 L360 204 L352 209 Z" fill="#2b6cb0"/>
 
   <!-- Foreman -->
   <rect x="360" y="172" width="240" height="64" rx="10" fill="#e8f0fb" stroke="#2b6cb0"/>

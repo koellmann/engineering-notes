@@ -20,7 +20,7 @@ Minimark is there all day. It answers me on Discord, reads my notes, tracks proj
 
 ### A local model on a card with other jobs
 
-The local model is a fine-tuned Qwen with 56B parameters in a 2-bit build, run with a 64k-token context. Most of the work was making it live on a card that has other jobs. In one sweep, a larger batch size cut speed to under a third. The best draft-token setting changed every time I changed the build.
+The local model is a fine-tuned Qwen with 56B parameters in a 2-bit build, run with a 64k-token context. Most of the work was making it live on a card that has other jobs. I tuned it with sweeps over batch size, context length, and draft tokens. The sweeps settled on a small batch, because a larger one cut speed to under a third, and on re-tuning draft tokens for every new build, because the best value moves with the build.
 
 Heavy work runs at night. When I am away from the desk, it catches up every two hours.
 
@@ -34,15 +34,15 @@ If there has been no keyboard or mouse input for 10 minutes, I am away and the l
 
 Game Mode decides whether the GPU is available. When OBS starts streaming or recording, the tray app stops Ollama and the assistant's services, so every job skips the local step. It reads the OBS log to tell "live" from "just open", because OBS sitting idle while I am away should not block anything.
 
-The first version also routed by privacy: some folders never went to a hosted model. I dropped that. It pushed work to slower or paid seats, and I am fine with hosted models seeing my code and notes. The one data rule left is that API keys, passwords, and `.env` files never go into a prompt or a ticket.
+I compared routing by privacy with routing by cost. Keeping some folders on the local model sent work to slower or paid seats, and I am fine with hosted models seeing my code and notes, so the stack routes by difficulty and cost. The one data rule is that API keys, passwords, and `.env` files never go into a prompt or a ticket.
 
 ### Models write, code publishes
 
 A script gathers the facts. A model picks or writes. Code builds the result from the gathered data, and Claude checks it before anything is published.
 
-The split follows what models are reliable at. Language models are good at choosing and phrasing and weak at exact arithmetic, so in the nightly project summary the script does all the date math and the model does none. Before I fixed the pipeline, I ran ten of my own tasks against four models. Three of them treated an example inside an HTML comment as real data, so comments are stripped before any model reads a file.
+The split follows what models are reliable at. Language models are good at choosing and phrasing and weak at exact arithmetic, so in the nightly project summary the script does all the date math and the model does none. I tested the pipeline on ten of my own tasks across four models. Three of the four read an example inside an HTML comment as real data, so the pipeline strips comments before any model reads a file.
 
-### It learns from its mistakes
+### It learns from corrections
 
 ```mermaid
 flowchart LR
@@ -79,15 +79,13 @@ In one run this week I gave the company two small Node modules and a check scrip
 
 In its first five days the company took 91 tickets and made 311 agent runs. 116 of those runs were on my own GPU. All agents together spent $3.27 in metered tokens.
 
-### Two tiers, not three
+### Choosing the structure
 
-The company started with three tiers. Marshal sat between Rook and Foreman and chose which model did which job, which was the right design while Rook also ran on a cheap model.
-
-When Rook moved to Opus, the middle tier became a cheaper model reviewing a stronger one's plan. Across 36 runs it added a hop and $1.23 without changing a decision, so I collapsed it: Rook now plans directly. Marshal stays on the chart, paused. If the Claude quota becomes the bottleneck, it comes back.
+I tested two structures. In the first, a routing layer between the lead and the manager picked the model for each job. In the second, the lead plans and routes in one step. Over 36 runs the routing layer added a hand-off and $1.23, and with Opus as the lead it repeated a decision the lead had already made. The company runs on the second structure: Rook plans and routes, Foreman runs the work.
 
 ### No swarm framework
 
-I looked at MetaGPT, CrewAI, AutoGen, and LangGraph and did not adopt any of them. Paperclip already gives me roles, tickets, hand-offs, checks, and retry limits. What I kept from that world is a short set of rules in Rook's instructions:
+I compared MetaGPT, CrewAI, AutoGen, and LangGraph with what Paperclip already does. Paperclip covers roles, tickets, hand-offs, checks, and retry limits, so I took the working patterns from those frameworks as rules in Rook's instructions instead of adding one:
 
 - A strong model plans and accepts. Free models do the work.
 - Agents hand off through tickets, never through an open chat.
@@ -107,7 +105,7 @@ The seat uses the plain CLI engine on purpose. Paperclip's default Claude engine
 
 ## Handing work between engines
 
-The clipboard problem needed one command:
+Moving work between engines takes one command:
 
 ```
 handover.cmd <claude|codex|cheap|team> <file.md>
@@ -121,14 +119,14 @@ The agent I am working with writes a handover file: goal, folder, files, what do
 
 Nothing has a budget cap. Instead, a plain script runs every Monday. It tests the current free models, records price and version changes, and adds up the week's spend: Paperclip by agent, the assistant by lane, and DeepSeek by balance. Rook reads that report on its next normal run and writes a review with the biggest costs, models to move, free models to adopt or drop, and one to three concrete savings. I decide what changes.
 
-The first week's report already paid for itself. The largest line was $7.89 of DeepSeek, and the per-lane breakdown traced most of it to one night. OBS had stayed open after a stream, Game Mode counted that as busy, and the background scripts used DeepSeek instead of the idle GPU. Game Mode now reads the OBS log and blocks the GPU only while OBS is actually streaming or recording.
+The first report already drove a decision. Its per-lane breakdown showed that most of the week's $7.89 of DeepSeek came from hours when the GPU was idle but counted as busy because OBS was open. So Game Mode reads the OBS log and blocks the GPU only while OBS is streaming or recording, and that work now runs locally for free.
 
-## Design rules that came from running it
+## Decisions from testing
 
 - **Free models through their own CLI.** opencode's free models are served for the opencode CLI, not for direct HTTP calls. Agents use them through the CLI, and scripts that call a model directly use OpenRouter's `:free` models.
 - **One model on the card at a time.** A 16 GB card holds one large model. Two local jobs at once make Ollama swap models instead of running them. Team agents queue on one GPU lock, a team agent on the card sends Minimark to its cloud brain, and a Minimark answer on the card makes the next team agent wait.
 - **The remote board cannot create companies.** The team board is reachable from my phone through a gateway. Creating a company is a setup step, so the gateway allows it only from the PC.
-- **An empty success is a failure.** The riskiest failure in a system like this is quiet: a source returns nothing, the job reports `ok`, and nobody notices. A run that reports success but produced nothing is treated as a failure upstream.
+- **An empty success counts as a failure.** A job that reports `ok` but produced nothing is treated as a failed source upstream, so a quiet outage shows up the same day.
 
 ## Where this fits
 
