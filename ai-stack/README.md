@@ -26,6 +26,8 @@ Heavy work runs at night. When I am away from the desk, it catches up every two 
 
 If there has been no keyboard or mouse input for 10 minutes, I am away and the local model answers first. At the desk, where I am waiting for the answer, MiMo-V2.6-Flash on OpenRouter answers first for a fraction of a cent, and DeepSeek Flash takes over if it fails.
 
+I compared routing by privacy with routing by cost. Keeping some folders on the local model sent work to slower or paid seats, and I am fine with hosted models seeing my code and notes, so the stack routes by difficulty and cost. The one data rule is that API keys, passwords, and `.env` files never go into a prompt or a ticket.
+
 ### Three machine modes
 
 The card that runs the local model also runs my games and my streams. A tray app gives the machine three modes and switches between them on its own:
@@ -35,8 +37,6 @@ The card that runs the local model also runs my games and my streams. A tray app
 - **Performance Mode** is for games. When the GPU averages more than 60% for two minutes in Stream Mode, the tray moves to Performance Mode and pauses the assistant too. The team keeps working in the cloud. When the game ends and the GPU drops under 25%, the tray goes back to Stream Mode.
 
 The tray reads the OBS log to tell "live" from "just open". With OBS open but idle and me away from the desk, the machine goes back to Normal and the local model gets the card.
-
-I compared routing by privacy with routing by cost. Keeping some folders on the local model sent work to slower or paid seats, and I am fine with hosted models seeing my code and notes, so the stack routes by difficulty and cost. The one data rule is that API keys, passwords, and `.env` files never go into a prompt or a ticket.
 
 ### Models write, code publishes
 
@@ -56,7 +56,7 @@ Once a week the loop works again on any test that still fails, and takes every l
 
 ## The company
 
-[Paperclip](https://github.com/paperclipai/paperclip) gives you an org chart of AI agents, a ticket board, and heartbeats. Each seat is a CLI agent — Claude Code, Codex, or opencode — pointed at one model.
+[Paperclip](https://github.com/paperclipai/paperclip) gives you an org chart of AI agents, a ticket board, and heartbeats. Each seat is a CLI agent (Claude Code, Codex, or opencode) pointed at one model.
 
 ![Rook leads, Foreman manages, the workers below](img/02-company.svg)
 
