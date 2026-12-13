@@ -57,7 +57,7 @@ Once a week the loop works again on any test that still fails, and takes every l
 
 A goal goes to Rook, the lead, which runs on Claude Opus through my plan. Rook either does a small job itself or splits it into one to four packages. Each package names a worker, a fallback worker, a check command, and a reviewer. Foreman runs the packages on a free model. Rook accepts a package only on the check's real output, not on a worker saying it is done.
 
-Not every job needs a plan. When I ask Minimark for something small, one clear step with a check, it sends the ticket straight to Foreman, so it never uses plan quota. Follow-up notes on a ticket are held and sent as one comment, because every comment wakes the agent.
+Not every job needs a plan. When I ask Minimark for something small, one clear step with a check, it sends the ticket straight to Foreman, so it never uses plan quota. Code makes that call, not the chat model: a long brief, more than one step or file, a design choice, or no check to accept on sends the ticket to Rook, and the reply says why. Follow-up notes on a ticket are held and sent as one comment, because every comment wakes the agent.
 
 In one run this week I gave the company two small Node modules and a check script to write. The GPU was busy, so Rook left the GPU workers out and gave the job to Sprocket on a free model. `node check.js` exited 0 and Rook closed the ticket. It cost nothing.
 
