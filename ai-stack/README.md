@@ -61,7 +61,7 @@ Not every job needs a plan. When I ask Minimark for something small, one clear s
 
 In one run this week I gave the company two small Node modules and a check script to write. The GPU was busy, so Rook left the GPU workers out and gave the job to Sprocket on a free model. `node check.js` exited 0 and Rook closed the ticket. It cost nothing.
 
-In its first five days the company took 91 tickets and made 311 agent runs. 116 of those runs were on my own GPU. All agents together spent $3.27 in metered tokens.
+From 7 to 13 December the company took 95 tickets. Leaving out one ticket that looped before the runaway guard existed, it made 300 agent runs: 32% on my own GPU, 28% on free models, 27% on the plan seats, and 13% on pay-per-token models. So 60% of the runs cost nothing per run.
 
 ### Choosing the structure
 
@@ -99,6 +99,18 @@ Every seat has a next step, so a quota error at night or a busy GPU never stops 
 The plan seats use the most interesting link. Rook and Luna call a small wrapper around the Claude Code CLI. When Claude reports a usage or rate limit, the wrapper reruns the same prompt with the CLI's base URL pointed at a local proxy, which forwards it to MiMo-V2.6-Flash on OpenRouter's Anthropic-compatible endpoint. The CLI, tools, and instructions stay the same; only the model changes for that run.
 
 ## Cost
+
+Claude Code logs every model call with its token counts, so I priced my own use at Anthropic's API list prices. The logs hold 200,277 calls from July to December 2026.
+
+| | October, before the stack | 1 to 12 December, with the stack |
+|---|---|---|
+| Claude use at API list prices | $12,660 | $1,589 |
+| Days with Claude use | 24 | 13 |
+| List-price value per day | $528 | $122 |
+
+Everything in October went through Claude, most of it on Opus. Paid at list prices, that month would have cost about $12,700; November, about $5,500. I paid a flat Claude Max 5x plan instead, which cost less than 2% of that list price. With the company and the free models taking routine work, the list-price value of my Claude use per day fell 77% from October to December, which leaves the plan's limits free for the hard work.
+
+The metered side stays small: $2.29 on OpenRouter since that key was made on 10 December, and $7.89 of DeepSeek in the first week the report covered. Most of the cost is the cache: in October, 62% of the list-price total was cache reads, 33% was cache writes and under 5% was output, so a long session on a large codebase costs far more than its few output tokens suggest.
 
 ![The Monday model check feeds a review by Rook, and I decide](img/05-weekly-loop.svg)
 
