@@ -30,17 +30,26 @@ That last bit matters to me. If I have to open three chat windows to reconstruct
 
 ![How a job moves from Minimark to Rook or Foreman and then to a worker](img/02-company.svg)
 
-<details>
-<summary>Meet the team and see which model does each job</summary>
+### Meet the company
 
-<table>
-<tr><td align="center" valign="top" width="20%"><img src="img/agents/rook.png" width="96" height="96" alt="Rook"><br><b>Rook</b><br><sub>Lead: plans, routes, accepts</sub><br><code>Claude Opus</code><br><sub>Claude plan</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/luna.png" width="96" height="96" alt="Luna"><br><b>Luna</b><br><sub>Senior engineer, hard problems</sub><br><code>Claude Opus</code><br><sub>Claude plan</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/atlas.png" width="96" height="96" alt="Atlas"><br><b>Atlas</b><br><sub>Senior engineer, second opinion</sub><br><code>Codex gpt-6.2-sol</code><br><sub>ChatGPT plan</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/foreman.png" width="96" height="96" alt="Foreman"><br><b>Foreman</b><br><sub>Manager: runs packages, reads the checks</sub><br><code>Big Pickle</code><br><sub>free</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/ember.png" width="96" height="96" alt="Ember"><br><b>Ember</b><br><sub>Backup engineer</sub><br><code>DeepSeek V4.1 Flash</code><br><sub>per token</sub></td></tr>
-<tr><td align="center" valign="top" width="20%"><img src="img/agents/sprocket.png" width="96" height="96" alt="Sprocket"><br><b>Sprocket</b><br><sub>Engineer</sub><br><code>DeepSeek V4.1 Flash</code><br><sub>free</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/scout.png" width="96" height="96" alt="Scout"><br><b>Scout</b><br><sub>Research: long, cited reports</sub><br><code>Hy4 Flash</code><br><sub>free</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/bolt.png" width="96" height="96" alt="Bolt"><br><b>Bolt</b><br><sub>Engineer</sub><br><code>Qwen 4</code><br><sub>local</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/warden.png" width="96" height="96" alt="Warden"><br><b>Warden</b><br><sub>Reviewer</sub><br><code>Gemma 4</code><br><sub>local</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/goblin.png" width="96" height="96" alt="Goblin"><br><b>Goblin</b><br><sub>Research: picks its own route, returns only the answer</sub><br><code>Qwen 4</code><br><sub>local</sub></td></tr>
-</table>
+The whole company fits in one tower under my desk. Bolt, Warden and Goblin share a 16 GB studio apartment on the graphics card. Everyone else commutes from the cloud.
+
+| Agent | What I count on them for | Model |
+|:---:|---|---|
+| <img src="img/agents/rook.png" width="64" alt=""><br>**Rook** | Leads the team. His first question is “Should we even build this?” His last is “How do we know it works?” | Claude Opus<br><sub>Claude plan</sub> |
+| <img src="img/agents/foreman.png" width="64" alt=""><br>**Foreman** | Nobody remembers hiring her. She picked up the clipboard nobody wanted and has been turning vague requests into checkable assignments ever since. | Big Pickle<br><sub>Free</sub> |
+| <img src="img/agents/sprocket.png" width="64" alt=""><br>**Sprocket** | Writes code and believes the clever solution is also the quick one. Warden keeps a list of the exceptions. | DeepSeek V4.1 Flash<br><sub>Free</sub> |
+| <img src="img/agents/bolt.png" width="64" alt=""><br>**Bolt** | Builds with what’s already in the repo. Suggest a new dependency and you can hear the fans spin up. | Qwen 4<br><sub>Local</sub> |
+| <img src="img/agents/warden.png" width="64" alt=""><br>**Warden** | Reviews the work. “It works on my machine” carries very little weight with someone who lives on the same machine. | Gemma 4<br><sub>Local</sub> |
+| <img src="img/agents/scout.png" width="64" alt=""><br>**Scout** | Researches a question until I can follow every claim back to its source. Sometimes I get footnotes with footnotes. | Hy4 Flash<br><sub>Free</sub> |
+| <img src="img/agents/goblin.png" width="64" alt=""><br>**Goblin** | I give him a research question and let him pick the route. He’s back with five lines and five links while Scout is still writing footnotes. | Qwen 4<br><sub>Local</sub> |
+| <img src="img/agents/ember.png" width="64" alt=""><br>**Ember** | Takes over when a coding job stalls. The first thing he wants to know is what still works. | DeepSeek V4.1 Flash<br><sub>Metered</sub> |
+| <img src="img/agents/luna.png" width="64" alt=""><br>**Luna** | Takes the hard engineering jobs and looks after next year’s version of me. When Bolt says “just put it in one file,” Luna asks where the second one goes. | Claude Opus<br><sub>Claude plan</sub> |
+| <img src="img/agents/atlas.png" width="64" alt=""><br>**Atlas** | My second opinion from the company across the street. He disagrees with the room often enough to earn the trip. | Codex gpt-6.2-sol<br><sub>ChatGPT plan</sub> |
+
+**Maverick** drops in when I want a competing idea. She says the thing that makes Warden put his pen down and leaves before anyone can ask her to build it.
 
 <sub>Portraits: Diablo 2 iconset by <a href="https://www.iconarchive.com/show/diablo-2-icons-by-topicons.html">Topicons</a> (Juan Manzano), free for non-commercial use and not covered by this repository's MIT licence. <a href="img/agents/CREDITS.md">Credits</a>.</sub>
-
-</details>
 
 ### How Bolt found the answer in 133 bytes
 
@@ -54,25 +63,9 @@ On the first run, Bolt piped the output through `grep`. **It found the right ans
 
 That settled it for this job. I kept the simpler setup and built a [counter you can run yourself](tool-output.mjs) to see how much text the agents bring back on real assignments.
 
-## The lore
-
-Everyone lives in one tower under my desk: a Ryzen 7 5700X3D, 32 GB of DDR4-3200 RAM in two 16 GB sticks, and one RTX 4070 Ti SUPER with 16 GB of VRAM. Bolt, Warden and Goblin live inside the card and take turns, because 16 GB is a studio apartment. Everyone else commutes in from the cloud.
-
-- **Rook** was chiselled out of the castle wall the day somebody asked "should we even build this?" and nobody had an answer. Iron visor, no visible mouth. It speaks twice per job, once to plan and once to accept, and spends the rest of the time looking like a statue. People assume it's asleep. It isn't.
-- **Foreman** is a cow. Nobody remembers hiring her. She walked in from a field, picked up the clipboard nobody wanted and has been glaring at vague tickets ever since. She runs on a model called Big Pickle and will not be taking questions about that.
-- **Sprocket** has blue war paint, a spiked shoulder pad and a strong opinion that the clever version is also the quick version. Sometimes it is. Warden keeps a list of the other times.
-- **Bolt** is a small, cheerful fire who lives inside the graphics card. He likes things that already exist and gets visibly warmer when someone suggests a new dependency. When he's working, you can hear the fans.
-- **Warden** died years ago and found it did wonders for his patience. Big green head, all brain. He reviews every claim twice and has never once taken "it works on my machine" as evidence. He shares the card with Bolt, and the two of them still don't talk about the hour they spent taking turns loading.
-- **Scout** is an old man with a walking stick who has read the entire internet once and remembers which page he read it on. Ask him anything and he'll answer with a link. He finds the outside world fascinating and doesn't trust anything it said last year.
-- **Ember** is a red, horned demon who looks like the end of the world and is actually the most careful one in the building. He gets paid per token, so he counts them like coins and only spends them where the real bug is. He hates a fix that only hides the symptom.
-- **Atlas** is a pale, silver-haired engineer from the company across the street. He only comes over when I call, and he disagrees with the room on principle. He's right just often enough that I keep inviting him.
-- **Luna** wears a gold circlet nobody gave her and keeps the code tidy enough that next year's me can still read it. When Bolt says "just put it in one file", Luna asks where the second one goes.
-- **Goblin** is a mud-coloured blob with his tongue out who moved up from the basement to the library, mostly to annoy Scout. Tell him what you want, never how to find it. He vanishes, comes back with five lines and a link each, and refuses to say where he went. Scout is still writing footnotes.
-- **Maverick** isn't on the payroll. She turns up with a blonde ponytail and red lipstick when someone asks for a really different idea, says the thing that makes Warden put his pen down, and leaves before anyone can ask her to build it.
-
 ## Who gets the graphics card?
 
-My PC has one RTX 4070 Ti SUPER with 16 GB of video memory, next to a Ryzen 7 5700X3D and 32 GB of RAM. I use it for games, streaming with OBS, editing video in Premiere and running AI models. Two of the team members use it too. Bolt writes code and Warden reviews it.
+My PC has one RTX 4070 Ti SUPER with 16 GB of video memory, next to a Ryzen 7 5700X3D and 32 GB of DDR4-3200 RAM. I use it for games, streaming with OBS, editing video in Premiere and running AI models. Bolt uses it to write code, Warden to review it and Goblin to research.
 
 At one point Bolt and Warden spent an hour taking turns loading their models. By the time one was ready to work, the other needed the memory. I had two busy workers and very little work to show for it.
 
@@ -84,14 +77,11 @@ Streaming and gaming turned out to need different rules. When I stream myself co
 
 If I haven't touched the keyboard or mouse for ten minutes and the card is available, Minimark tries the local model first. At my desk, it tries free cloud models first. In one of my checks, Nemotron 3 Ultra picked the right tool in about two seconds.
 
-<details>
-<summary>How I set time limits and tuned the local model</summary>
+### How I set time limits and tuned the local model
 
 A slow model needs a different deadline from a fast one. Minimark records recent response times for each free chat model. After five answers, it takes the time that nine out of ten answers beat and allows three times that long. If the provider says I've sent too many requests, Minimark waits until the stated reset time before trying that model again. MiMo and DeepSeek are the paid backups.
 
 The local assistant runs a fine-tuned Qwen with 56 billion parameters, stored at two bits per weight, with room for 64,000 tokens of context. In my tuning runs a larger batch cut speed to less than a third. The best number of tokens to predict ahead changed between builds, so I measure it again when I change builds.
-
-</details>
 
 ## How I taught Minimark to take a correction
 
