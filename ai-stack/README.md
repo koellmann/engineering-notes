@@ -12,7 +12,9 @@ I liked parts of a lot of those tools. None of them took over the job I needed h
 
 Today I have two ways into that same work. **Minimark** is the assistant I talk to on Discord. It reads my project notes, checks my calendar, follows changes in my code and can give work to the team. **The company** is ten AI agents with different jobs. They share a board in [Paperclip](https://github.com/paperclipai/paperclip), an open-source project that supplies the tickets, assignments and machinery for waking agents up.
 
-I built the parts that decide who gets the work, what happens when they're unavailable, and what evidence comes back to me. I also had to leave enough of the computer free to play a game.
+I built the software that picks an available worker, coordinates the handoffs and brings the finished work back to my phone. I still use the same PC to stream and play games.
+
+**I spent about $50 a month on AI. From July through December 12, I saved an estimated [$23,600 against API list prices](#how-i-estimated-the-savings).**
 
 ![How my phone, coding desk and team board share local and cloud models](img/01-overview.svg)
 
@@ -40,48 +42,19 @@ That last bit matters to me. If I have to open three chat windows to reconstruct
 
 </details>
 
-### The job that passed
+### How Bolt found the answer in 133 bytes
 
-I gave the team a small assignment to see the whole handoff work. Write two JavaScript functions, one to count words and one to turn a title into something I could put in a web address. Write a script to check both.
+I wanted to know whether Bolt needed an extra tool to keep huge logs out of its working memory. I gave two agents the same question and let them design the experiment separately.
 
-My graphics card was busy. Rook sent the job to Sprocket on a free cloud model. Sprocket wrote the functions and the checks. Rook ran `node check.js`, got a successful exit and closed the ticket.
+Maverick wanted to bury one important detail in a hundred kilobytes of noise. Sprocket wanted to replay ten real assignments, including four small ones where the tool should make no difference.
 
-A closer look at the finished code turned up a surprise. These two titles look identical on screen. The function gives them different web addresses.
+I took Maverick's idea and gave Bolt a 128,553-byte log. Before installing anything, I wanted to see what it could do with the tools already on my PC.
 
-| Title | How the last letter of Café is stored | Result |
-|---|---|---|
-| Café au lait 42 | An `e` followed by an accent | `cafe-au-lait-42` |
-| Café au lait 42 | A single `é` | `caf-au-lait-42` |
+On the first run, Bolt piped the output through `grep`. **It found the right answer in 133 bytes.** On the second, it saved the full log to disk and searched the copy. Same answer, 214 bytes, and I still had the original if I wanted to check.
 
-The code keeps the letters a through z and discards the rest. The first spelling leaves an `e` behind. The second loses the whole letter. The worker had even thought to test accented text. It picked the first spelling.
-
-The check still passes. If I want those titles to lead to the same page, I need to make that part of the assignment. Giving a reviewer the job of finding a case the author missed is worth more here than asking a second agent to run the same command.
-
-### The ticket with 440 comments
-
-A comment on my board can wake the agent assigned to the ticket. One agent posted a comment without identifying itself as the author. The board treated it as a message from me. The agent woke up, replied, and woke itself up again.
-
-That one ticket collected 440 comments.
-
-Agents now have to identify themselves and the run they belong to. A separate script checks active tickets every ten minutes. If it finds 25 comments in an hour on one ticket, it blocks the ticket and pauses the agent. I also had to change how my own messages work. I can now ask Minimark to hold my follow-up notes. After 30 quiet minutes it sends them together and the agent wakes once.
-
-### The loop the board couldn't see
-
-The comment guard watches the board. A different loop can happen entirely inside one agent's work session.
-
-On 8 December, Bolt kept reading the same sections of three files that handle calendar and email. I counted 1,062 tool results in that run. Only three reached 20,000 bytes. Looking for big results alone would have missed most of the problem.
-
-So I counted how often a tool returned exactly the same text twice in one run. I ignored results smaller than 1,000 bytes so routine acknowledgements wouldn't dominate the count. Each copy after the first counts as a repeat.
-
-**735 results were repeats.** They accounted for 3,993,765 of the 5,067,125 bytes of tool output in that run, about 79%. One 5,713-byte result from `calendar.ts` came back 112 times.
-
-Those are bytes in the tool logs. The client can trim earlier messages, so I can't turn that percentage into a claim about tokens saved. Sometimes a second read is exactly what I want, especially after a change. A hundred identical answers give me a very different place to start debugging.
-
-[Run the counter yourself](tool-output.mjs) with Node.js. I adapted the counting logic from the weekly report and gave it a small example that needs no account or private logs. From this folder, run `node tool-output.mjs --example`. You'll see one large result and four repeats. All four repeats are below the large-output threshold.
+That settled it for this job. I kept the simpler setup and built a [counter you can run yourself](tool-output.mjs) to see how much text the agents bring back on real assignments.
 
 ## The lore
-
-None of this is true. All of it is canon.
 
 Everyone lives in one tower under my desk: a Ryzen 7 5700X3D, 32 GB of DDR4-3200 RAM in two 16 GB sticks, and one RTX 4070 Ti SUPER with 16 GB of VRAM. Bolt, Warden and Goblin live inside the card and take turns, because 16 GB is a studio apartment. Everyone else commutes in from the cloud.
 
@@ -169,11 +142,13 @@ For Rook and Luna I wanted to keep the same tools and instructions even if I ran
 
 That solves one of the problems that sent me looking for a better coding client in the first place. I can change the model doing a job without having to move the job into another chat myself.
 
-## Where the $10,000 figure comes from
+## How I estimated the savings
 
-In October alone, I used more than $10,000 worth of Claude at API list prices. I was on a flat monthly plan.
+I logged 200,277 Claude calls from July through December 12. At API list prices, I estimated that usage at $23,917. I paid under $300 across all providers.
 
-I went back to the Claude Code logs to check whether that number held up. I took October in UTC, counted each message ID and request ID pair once, and priced just the 105,496 Opus 5.5 calls. Here's the arithmetic using [Anthropic's standard API rates](https://platform.claude.com/docs/en/about-claude/pricing) per million tokens.
+![Estimated savings of $23,600 against API list prices from July through December 12](img/07-cost-projection.svg)
+
+**In October, Opus 5.5 alone came to $11,121.61 at API rates.** I checked the Claude Code logs for October in UTC, counted each message and request ID pair once, and priced 105,496 calls using [Anthropic's standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
 
 | October usage | Tokens | Rate per million | List-price value |
 |---|---:|---:|---:|
@@ -186,13 +161,9 @@ I went back to the Claude Code logs to check whether that number held up. I took
 
 The biggest line is the cheapest one per token. A coding session can reuse the same instructions, files and conversation history on every turn. That's how the same material gets counted many times. Even at twenty cents per million tokens, those reads added up to more than the rest combined.
 
-My original estimate across all Claude models was $23,917 for 200,277 calls from July through 12 December. The table above is the part I could check independently against one model's rates.
+I use Claude and ChatGPT subscriptions, metered calls through OpenRouter and DeepSeek, and the graphics card I already owned.
 
-My actual spending across providers was under $300 over that period, roughly $50 a month.
-
-I pay for Claude and ChatGPT plans, plus metered calls through OpenRouter and DeepSeek. I already owned the PC. A local run uses electricity and ties up the card. A run on a subscription uses some of the allowance I might want for my own coding later.
-
-In my December sample the team took 95 tickets. I set aside the ticket that produced 440 comments so I could see how the other work was distributed. That left 300 agent runs.
+In December, **60% of the team's runs used either my GPU or a free cloud model.** That sample covers 300 runs across 94 of 95 tickets. I excluded one automated comment loop from the breakdown.
 
 | Where the work ran | Share of those runs |
 |---|---:|
@@ -201,23 +172,15 @@ In my December sample the team took 95 tickets. I set aside the ticket that prod
 | Claude and ChatGPT plans | 27% |
 | Metered APIs | 13% |
 
-That gives me two different questions to ask. For routine work, can I move more of it to the 60% that used neither a subscription allowance nor a metered API? For the runaway ticket, why did I let the system do that much work in the first place?
-
-The 12 December review showed $7.89 in direct DeepSeek spending since tracking began on 8 December. I can see that in the balance. Attributing every cent to a particular job is harder. An audit of the weekly report found 189 calls in the database and 177 in the summary. A ten-row cutoff had hidden the rest. Of the 17 calls with no recorded price, eight appeared beside a $0 figure and nine were missing entirely.
-
-The report now shows every group and marks unknown prices. It gives me a week of assistant activity alongside month-to-date figures for the team and DeepSeek. I keep those figures separate because the periods differ and the same usage can appear in more than one place.
+I built a weekly report so I can see which jobs actually need a paid model. It groups spending by provider and flags calls that came back without a price.
 
 ![The Monday check feeds a review by Rook. I decide which models to change.](img/05-weekly-loop.svg)
 
 I scheduled the expanded check for Mondays at 9 a.m. It repeats the coding exercise and collects price and version changes. Rook reviews the results and recommends changes. I decide which ones to make.
 
-One last detail almost kept that report from reaching me. Windows was set to stop the job after 12 minutes. The first attempts in the table above add up to 21 minutes and 26 seconds. I extended the limit before the first scheduled run.
+## What I got back
 
-## Would I get as much done with one assistant?
-
-I don't have a fair comparison yet. I'd want to give both setups similar jobs, count how often I had to step in, and come back a week later to see which fixes held up. I'd include the time I spend keeping this system running. The ticket with 440 comments belongs in that calculation.
-
-What I can do today is send a job from my phone, leave the computer to choose an available worker, and come back to a ticket with the assignment, the discussion and the result of the check in one place.
+I can send a job from my phone, leave the computer to choose an available worker, and come back to a ticket with the assignment, the discussion and the result of the check in one place.
 
 That's the part I wanted when I was trying all those different tools. When I finally have time to sit down with a project again, I want to spend it deciding what to build next. I don't want to spend the first hour telling everybody what happened last time.
 
