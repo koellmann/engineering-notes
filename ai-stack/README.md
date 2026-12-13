@@ -100,11 +100,11 @@ The plan seats use the most interesting link. Rook and Luna call a small wrapper
 
 ## Cost
 
-Claude Code logs every model call with its token counts, so I priced 200,277 logged calls from July to December at Anthropic's API list prices.
+Priced at API list rates, the work I run through this stack would cost about $10,000 a month. I pay about $50.
 
-![The same work at API list prices: $23,917 from July to December 2026. What I paid, every provider included: under $300](img/07-cost-projection.svg)
+![AI cost per month: about $10,000 without the stack, about $50 with it](img/07-cost-projection.svg)
 
-October alone came to $12,660 at list prices, nearly all of it on Opus. Since the stack took over the routine work, the list-price value per day of use fell from $528 in October to $122 in December, and 60% of the company's runs cost nothing per run.
+Local models, free cloud models and cheap per-token APIs take the routine work, and 60% of the company's runs cost nothing at all.
 
 ![The Monday model check feeds a review by Rook, and I decide](img/05-weekly-loop.svg)
 

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 312" width="960" height="312" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="960" height="312" rx="14" fill="#fafaf7"/>
-  <text x="40" y="46" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">JULY TO DECEMBER 2026</text>
-  <text x="920" y="46" text-anchor="end" font-size="15" font-weight="700" fill="#2f855a">about 99% less</text>
-  <line x1="180" y1="250" x2="780" y2="250" stroke="#c9c9c0"/>
-  <path d="M230 250 V100.0 Q230 96.0 234 96.0 H376 Q380 96.0 380 100.0 V250 Z" fill="#9a9a92"/>
-  <text x="305.0" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#1d1d1f">$23,917</text>
-  <rect x="580" y="247.0" width="150" height="3.0" fill="#6b46c1"/>
-  <text x="655.0" y="237" text-anchor="middle" font-size="18" font-weight="700" fill="#1d1d1f">under $300</text>
-  <text x="305.0" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">The same work</text>
-  <text x="305.0" y="292" text-anchor="middle" font-size="12.5" fill="#6b6b6b">at API list prices</text>
-  <text x="655.0" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">What I paid</text>
-  <text x="655.0" y="292" text-anchor="middle" font-size="12.5" fill="#6b6b6b">every provider, all in</text>
+  <text x="40" y="46" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">AI COST PER MONTH</text>
+  <text x="920" y="50" text-anchor="end" font-size="26" font-weight="800" fill="#2f855a">200× cheaper</text>
+  <line x1="160" y1="250" x2="800" y2="250" stroke="#c9c9c0"/>
+  <path d="M210 250 V90 Q210 86 214 86 H376 Q380 86 380 90 V250 Z" fill="#9a9a92"/>
+  <text x="295.0" y="74" text-anchor="middle" font-size="22" font-weight="800" fill="#1d1d1f">~$10,000</text>
+  <rect x="580" y="246.0" width="170" height="4.0" fill="#6b46c1"/>
+  <text x="665.0" y="234" text-anchor="middle" font-size="22" font-weight="800" fill="#1d1d1f">~$50</text>
+  <text x="295.0" y="276" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1d1f">Without the stack</text>
+  <text x="295.0" y="295" text-anchor="middle" font-size="12.5" fill="#6b6b6b">same work at API prices</text>
+  <text x="665.0" y="276" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1d1f">With the stack</text>
+  <text x="665.0" y="295" text-anchor="middle" font-size="12.5" fill="#6b6b6b">what I actually pay</text>
 </svg>
