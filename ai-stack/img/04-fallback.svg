@@ -31,7 +31,7 @@
   <text x="503" y="233" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">MiMo Flash, same CLI</text>
   <rect x="40" y="264" width="880" height="52" rx="10" fill="#fff" stroke="#e4e4dc"/>
   <text x="58" y="286" font-size="14" font-weight="700" fill="#1d1d1f">Local workers</text>
-  <text x="58" y="305" font-size="12" fill="#6b6b6b">Bolt, Miso</text>
+  <text x="58" y="305" font-size="12" fill="#6b6b6b">Bolt, Warden</text>
   <rect x="270" y="276" width="144" height="28" rx="14" fill="#e6f4ea" stroke="#2f855a"/>
   <text x="342" y="295" text-anchor="middle" font-size="13" font-weight="600" fill="#22543d">Qwen 4 / Gemma 4</text>
   <path d="M422 290 L446 290" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
