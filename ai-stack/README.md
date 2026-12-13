@@ -102,9 +102,9 @@ The plan seats use the most interesting link. Rook and Luna call a small wrapper
 
 Claude Code logs every model call with its token counts, so I priced 200,277 logged calls from July to December at Anthropic's API list prices.
 
-![Claude use at API list prices: $12,660 in October, $5,543 in November, $4,105 projected for December](img/07-cost-projection.svg)
+![Claude use at API list prices: $12,660 in October before the stack, $4,105 projected for December with it](img/07-cost-projection.svg)
 
-October was the last month before the stack, with nearly everything on Opus. December is projected from its first 12 days. Per day of use, the list-price value fell 77%: from $528 to $122. Metered spend stays small: $2.29 on OpenRouter since 10 December, and $7.89 of DeepSeek in the first reported week.
+October was the last month before the stack, with nearly everything on Opus. December is projected from its first 12 days. That is 3.1 times cheaper per month, and 4.3 times cheaper per day of use: $528 before, $122 now. Metered spend stays small: $2.29 on OpenRouter since 10 December, and $7.89 of DeepSeek in the first reported week.
 
 ![The Monday model check feeds a review by Rook, and I decide](img/05-weekly-loop.svg)
 
