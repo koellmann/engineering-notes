@@ -24,7 +24,7 @@ Heavy work runs at night. When I am away from the desk, it catches up every two 
 
 ![Four steps from local to plan seats](img/03-routing.svg)
 
-If there has been no keyboard or mouse input for 10 minutes, I am away and the local model answers first. At the desk, where I am waiting for the answer, MiMo-V2.6-Flash on OpenRouter answers first for a fraction of a cent, and DeepSeek Flash takes over if it fails.
+If there has been no keyboard or mouse input for 10 minutes, I am away and the local model answers first. At the desk, where I am waiting for the answer, free models on OpenRouter answer first: Nemotron 3 Ultra called the right tool in about two seconds when I tested it. If they hit a rate limit, MiMo-V2.6-Flash answers for a fraction of a cent, then DeepSeek Flash. A free model that hits its rate limit sits out for ten minutes, so the next message does not wait on it.
 
 ### Scripts do the facts, models do the words
 
@@ -54,8 +54,6 @@ Once a week the loop works again on any test that still fails, and takes every l
 <tr><td align="center" valign="top" width="20%"><img src="img/agents/rook.png" width="96" height="96" alt="Rook"><br><b>Rook</b><br><sub>Lead: plans, routes, accepts</sub><br><code>Claude Opus</code><br><sub>Claude plan</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/luna.png" width="96" height="96" alt="Luna"><br><b>Luna</b><br><sub>Senior engineer, hard problems</sub><br><code>Claude Opus</code><br><sub>Claude plan</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/atlas.png" width="96" height="96" alt="Atlas"><br><b>Atlas</b><br><sub>Senior engineer, second opinion</sub><br><code>Codex gpt-6.2-sol</code><br><sub>ChatGPT plan</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/foreman.png" width="96" height="96" alt="Foreman"><br><b>Foreman</b><br><sub>Manager: runs packages, reads the checks</sub><br><code>Big Pickle</code><br><sub>free</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/ember.png" width="96" height="96" alt="Ember"><br><b>Ember</b><br><sub>Backup engineer</sub><br><code>DeepSeek V4.1 Flash</code><br><sub>per token</sub></td></tr>
 <tr><td align="center" valign="top" width="20%"><img src="img/agents/sprocket.png" width="96" height="96" alt="Sprocket"><br><b>Sprocket</b><br><sub>Engineer</sub><br><code>DeepSeek V4.1 Flash</code><br><sub>free</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/scout.png" width="96" height="96" alt="Scout"><br><b>Scout</b><br><sub>Research</sub><br><code>Hy4 Flash</code><br><sub>free</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/bolt.png" width="96" height="96" alt="Bolt"><br><b>Bolt</b><br><sub>Engineer</sub><br><code>Qwen 4</code><br><sub>local</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/warden.png" width="96" height="96" alt="Warden"><br><b>Warden</b><br><sub>Reviewer</sub><br><code>Gemma 4</code><br><sub>local</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/goblin.png" width="96" height="96" alt="Goblin"><br><b>Goblin</b><br><sub>Engineer, uncensored</sub><br><code>Qwen 4 uncensored</code><br><sub>local</sub></td></tr>
 </table>
-
-<sub>Portraits: Diablo II icons, non-commercial use.</sub>
 
 A goal goes to Rook, the lead, which runs on Claude Opus through my plan. Rook either does a small job itself or splits it into one to four packages. Each package names a worker, a fallback worker, a check command, and a reviewer. Foreman runs the packages on a free model. Rook accepts a package only on the check's real output, not on a worker saying it is done.
 
@@ -99,10 +97,6 @@ The same task now runs on every free model each Monday, and the results feed the
 Every seat has a next step, so a quota error at night or a busy GPU never stops work. The order always runs from local to cloud and from cheap to expensive, and never from one local model to another: a model swap on the card takes 25 to 30 seconds, longer than most cloud answers.
 
 The plan seats use the most interesting link. Rook and Luna call a small wrapper around the Claude Code CLI. When Claude reports a usage or rate limit, the wrapper reruns the same prompt with the CLI's base URL pointed at a local proxy, which forwards it to MiMo-V2.6-Flash on OpenRouter's Anthropic-compatible endpoint. The CLI, tools, and instructions stay the same; only the model changes for that run.
-
-## Handing work between engines
-
-I never copy context between chat windows. When I tell an agent to give a job to Codex, Claude, a free model, or the team, the agent writes a handover file with the goal, folder, files, what done looks like, and the check. A small script then opens a new T3 Code thread on that engine, and the thread starts by reading the file. For the team, the script files a Paperclip ticket for Rook instead. Claude Code, Codex, and opencode all follow the same instruction, so a handover looks the same whichever agent writes it.
 
 ## Cost
 

@@ -4,11 +4,14 @@
   <text x="40" y="46" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">EVERY SEAT HAS A NEXT STEP</text>
   <rect x="40" y="78" width="880" height="52" rx="10" fill="#fff" stroke="#e4e4dc"/>
   <text x="58" y="109" font-size="14" font-weight="700" fill="#1d1d1f">Minimark at the desk</text>
-  <rect x="270" y="90" width="101" height="28" rx="14" fill="#fdf3e1" stroke="#b7791f"/>
-  <text x="320" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">MiMo Flash</text>
+  <rect x="270" y="90" width="101" height="28" rx="14" fill="#e8f0fb" stroke="#2b6cb0"/>
+  <text x="320" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">free cloud</text>
   <path d="M379 104 L403 104" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-  <rect x="409" y="90" width="130" height="28" rx="14" fill="#fdf3e1" stroke="#b7791f"/>
-  <text x="474" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">DeepSeek Flash</text>
+  <rect x="409" y="90" width="101" height="28" rx="14" fill="#fdf3e1" stroke="#b7791f"/>
+  <text x="460" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">MiMo Flash</text>
+  <path d="M518 104 L542 104" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <rect x="548" y="90" width="130" height="28" rx="14" fill="#fdf3e1" stroke="#b7791f"/>
+  <text x="613" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">DeepSeek Flash</text>
   <rect x="40" y="140" width="880" height="52" rx="10" fill="#fff" stroke="#e4e4dc"/>
   <text x="58" y="171" font-size="14" font-weight="700" fill="#1d1d1f">Minimark when I am away</text>
   <rect x="270" y="152" width="122" height="28" rx="14" fill="#e6f4ea" stroke="#2f855a"/>
