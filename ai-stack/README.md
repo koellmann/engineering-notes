@@ -24,7 +24,7 @@ Heavy work runs at night. When I am away from the desk, it catches up every two 
 
 ![Four steps from local to plan seats](img/03-routing.svg)
 
-If there has been no keyboard or mouse input for 10 minutes, I am away and the local model answers first. At the desk, where I am waiting for the answer, free models on OpenRouter answer first: Nemotron 3 Ultra called the right tool in about two seconds when I tested it. If they hit a rate limit, MiMo-V2.6-Flash answers for a fraction of a cent, then DeepSeek Flash. A free model that hits its rate limit sits out for ten minutes, so the next message does not wait on it.
+If there has been no keyboard or mouse input for 10 minutes, I am away and the local model answers first. At the desk, where I am waiting for the answer, free models on OpenRouter answer first: Nemotron 3 Ultra called the right tool in about two seconds when I tested it. If they hit a rate limit, MiMo-V2.6-Flash answers for a fraction of a cent, then DeepSeek Flash. A free model that hits its rate limit sits out until the reset time OpenRouter gives, or for its one-minute window when it gives none. A free model is cut off only when it takes three times longer than 90% of its own recent answers, so the limit follows each model's real speed.
 
 ### Scripts do the facts, models do the words
 
