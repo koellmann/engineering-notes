@@ -28,8 +28,6 @@ I can give Minimark a job from my phone. If it’s a single step with a clear wa
 
 Each piece travels with the name of the worker, a backup, a reviewer and a command to check the work. Foreman coordinates the workers. Rook gets the results before accepting the work.
 
-I tested two ways to pick the worker. In one, a separate model chose who should take each assignment. In the other, Rook made that choice while planning. **Across 36 runs, the extra step cost $1.23 and repeated a decision Opus had already made.** I took it out.
-
 I can follow the work from my phone. Creating a new company is one of the few things I deliberately kept off the remote board. The gateway only allows that from my PC.
 
 ![How a job moves from Minimark to Rook or Foreman and then to a worker](img/02-company.svg)
