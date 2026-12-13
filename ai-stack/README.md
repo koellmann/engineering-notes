@@ -30,22 +30,20 @@ I can follow the work from my phone. Creating a new company is one of the few th
 
 ### Meet the company
 
-The whole company fits in one tower under my desk. Bolt, Warden and Goblin share a 16 GB studio apartment on the graphics card. Everyone else commutes from the cloud.
-
 | Agent | What I count on them for | Model |
 |:---:|---|---|
-| <img src="img/agents/rook.png" width="64" alt=""><br>**Rook** | Chiselled out of the castle wall the day somebody asked “Should we even build this?” and nobody had an answer. Now he plans the work and signs off on it. | Claude Opus<br><sub>Claude plan</sub> |
-| <img src="img/agents/foreman.png" width="64" alt=""><br>**Foreman** | Foreman is a cow. Nobody remembers hiring her. She picked up the clipboard nobody wanted and has been glaring at vague tickets ever since. She runs on a model called Big Pickle and will not be taking questions about that. | Big Pickle<br><sub>Free</sub> |
-| <img src="img/agents/sprocket.png" width="64" alt=""><br>**Sprocket** | Writes code and believes the clever solution is also the quick one. Warden keeps a list of the exceptions. | DeepSeek V4.1 Flash<br><sub>Free</sub> |
-| <img src="img/agents/bolt.png" width="64" alt=""><br>**Bolt** | Builds with what’s already in the repo. Suggest a new dependency and you can hear the fans spin up. | Qwen 4<br><sub>Local</sub> |
-| <img src="img/agents/warden.png" width="64" alt=""><br>**Warden** | Reviews the work. “It works on my machine” carries very little weight with someone who lives on the same machine. | Gemma 4<br><sub>Local</sub> |
-| <img src="img/agents/scout.png" width="64" alt=""><br>**Scout** | Has read the entire internet once and remembers which page he read it on. Ask him anything and he’ll answer with a link. | Hy4 Flash<br><sub>Free</sub> |
-| <img src="img/agents/goblin.png" width="64" alt=""><br>**Goblin** | I give him a research question and let him pick the route. He’s back with five lines and five links while Scout is still writing footnotes. | Qwen 4<br><sub>Local</sub> |
-| <img src="img/agents/ember.png" width="64" alt=""><br>**Ember** | Takes over when a coding job stalls. He gets paid per token, so he counts them like coins and spends them where the real bug is. | DeepSeek V4.1 Flash<br><sub>Metered</sub> |
-| <img src="img/agents/luna.png" width="64" alt=""><br>**Luna** | Takes the hard engineering jobs and looks after next year’s version of me. When Bolt says “just put it in one file,” Luna asks where the second one goes. | Claude Opus<br><sub>Claude plan</sub> |
-| <img src="img/agents/atlas.png" width="64" alt=""><br>**Atlas** | My second opinion from the company across the street. He disagrees with the room often enough to earn the trip. | Codex gpt-6.2-sol<br><sub>ChatGPT plan</sub> |
+| <img src="img/agents/rook.png" width="64" alt=""><br>**Rook** | I bring him a goal. He decides who should take it and what I’ll need to see before I can call it done. | Claude Opus<br><sub>Claude plan</sub> |
+| <img src="img/agents/foreman.png" width="64" alt=""><br>**Foreman** | Keeps the work moving. If two people need the same file, she figures out who goes first. | Big Pickle<br><sub>Free</sub> |
+| <img src="img/agents/sprocket.png" width="64" alt=""><br>**Sprocket** | My first pick for a small coding job with a clear finish line. | DeepSeek V4.1 Flash<br><sub>Free</sub> |
+| <img src="img/agents/bolt.png" width="64" alt=""><br>**Bolt** | His first instinct is to look for something in the repo we can reuse. I like that about him. | Qwen 4<br><sub>Local</sub> |
+| <img src="img/agents/warden.png" width="64" alt=""><br>**Warden** | Tries to find the input the person who wrote the code forgot to test. | Gemma 4<br><sub>Local</sub> |
+| <img src="img/agents/scout.png" width="64" alt=""><br>**Scout** | I send him a question when I want to understand a subject well enough to make a decision. He brings back the sources, too. | Hy4 Flash<br><sub>Free</sub> |
+| <img src="img/agents/goblin.png" width="64" alt=""><br>**Goblin** | I give him a research question and let him choose where to look. I usually want five lines and a link for each. | Qwen 4<br><sub>Local</sub> |
+| <img src="img/agents/ember.png" width="64" alt=""><br>**Ember** | Takes over a stubborn bug with the evidence from the earlier attempts. | DeepSeek V4.1 Flash<br><sub>Metered</sub> |
+| <img src="img/agents/luna.png" width="64" alt=""><br>**Luna** | I bring her in when a quick fix today could make the next six changes harder. | Claude Opus<br><sub>Claude plan</sub> |
+| <img src="img/agents/atlas.png" width="64" alt=""><br>**Atlas** | Gives me a second opinion. I like to hear his take before I tell him what the first reviewer thought. | Codex gpt-6.2-sol<br><sub>ChatGPT plan</sub> |
 
-**Maverick** drops in when I want a competing idea. She says the thing that makes Warden put his pen down and leaves before anyone can ask her to build it.
+**Maverick** gets the same brief as the rest of the team when I want a genuinely different approach. I leave out the plan we’re already leaning toward.
 
 <sub>Portraits: Diablo 2 iconset by <a href="https://www.iconarchive.com/show/diablo-2-icons-by-topicons.html">Topicons</a> (Juan Manzano), free for non-commercial use and not covered by this repository's MIT licence. <a href="img/agents/CREDITS.md">Credits</a>.</sub>
 
