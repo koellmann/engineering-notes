@@ -14,10 +14,6 @@ Today I have two ways into that same work. **Minimark** is the assistant I talk 
 
 I built the software that picks an available worker, coordinates the handoffs and brings the finished work back to my phone. I still use the same PC to stream and play games.
 
-**I saved an estimated [$23,600 against API list prices](#how-i-estimated-the-savings).** I run the team on two subscriptions, free models and the GPU I already own. Including the API calls I pay for separately, I spent about $50 a month.
-
-![July through December 12. Claude usage alone at API list prices was an estimated $23,917. I paid under $300 across all providers.](img/07-cost-projection.svg)
-
 ![How my phone, coding desk and team board share local and cloud models](img/01-overview.svg)
 
 ## What ten agents actually do
@@ -136,9 +132,13 @@ For Rook and Luna I wanted to keep the same tools and instructions even if I ran
 
 That solves one of the problems that sent me looking for a better coding client in the first place. I can change the model doing a job without having to move the job into another chat myself.
 
-## How I estimated the savings
+## What it costs to run
 
-From July through December 12, I logged **200,277 Claude calls**. At API list prices, I estimate those calls alone would have cost **$23,917**. My Claude and ChatGPT plans plus OpenRouter and DeepSeek usage came to **under $300** for the same period. That puts my total spending more than **98% below** the Claude API estimate, before counting the value of any Codex work.
+I pay for Claude and ChatGPT subscriptions and buy a few API calls separately through OpenRouter and DeepSeek. From July through December 12, that averaged about $50 a month.
+
+I wanted to know what the subscriptions were worth, so I priced the 200,277 Claude calls in my logs at API list rates.
+
+![Estimated Claude API cost of $23,917 compared with under $300 spent across providers, a difference of about $23,600.](img/07-cost-projection.svg)
 
 ### Checking one month of Opus 5.5 usage
 

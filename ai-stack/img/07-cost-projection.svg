@@ -11,5 +11,5 @@
 <text x="715" y="148" font-size="52" font-weight="750" fill="#276749">Under $300</text>
 <text x="715" y="183" font-size="19" font-weight="500" fill="#23282c">Claude + ChatGPT subscriptions</text>
 <text x="715" y="208" font-size="19" font-weight="500" fill="#23282c">plus OpenRouter + DeepSeek API fees</text>
-<text x="480" y="281" font-size="26" font-weight="700" fill="#276749">Estimated savings of $23,600  ·  Over 98% lower</text>
+<text x="480" y="281" font-size="19" font-weight="500" fill="#545c66">Estimated difference at API rates: $23,600</text>
 </svg>
