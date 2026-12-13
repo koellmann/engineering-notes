@@ -67,13 +67,13 @@
   <!-- free cloud -->
   <rect x="265" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="1.5"/>
   <path d="M266.61 412 A12 12 0 0 1 277 406 H458 A12 12 0 0 1 468.39 412 Z" fill="#2b6cb0"/>
-  <text x="281" y="438" font-size="15" font-weight="700" fill="#1a365d">Free cloud</text>
+  <text x="281" y="438" font-size="15" font-weight="700" fill="#1a365d">Free access</text>
   <rect x="422" y="424" width="34" height="20" rx="10" fill="#2b6cb0"/>
   <text x="439" y="438" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">$0</text>
   <rect x="281" y="454" width="116" height="26" rx="13" fill="#e8f0fb"/>
   <text x="339" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">DeepSeek Flash</text>
   <rect x="281" y="486" width="76" height="26" rx="13" fill="#e8f0fb"/>
-  <text x="319" y="504" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">Hy4 Flash</text>
+  <text x="319" y="504" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">MiMo Flash</text>
   <rect x="363" y="486" width="88" height="26" rx="13" fill="#e8f0fb"/>
   <text x="407" y="504" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">Big Pickle</text>
   <text x="281" y="528" font-size="12" fill="#6b6b6b">OpenCode Zen</text>
@@ -82,7 +82,7 @@
   <!-- cheap paid -->
   <rect x="490" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
   <path d="M491.61 412 A12 12 0 0 1 502 406 H683 A12 12 0 0 1 693.39 412 Z" fill="#b7791f"/>
-  <text x="506" y="438" font-size="15" font-weight="700" fill="#744210">Cheap paid</text>
+  <text x="506" y="438" font-size="15" font-weight="700" fill="#744210">Metered APIs</text>
   <rect x="628" y="424" width="52" height="20" rx="10" fill="#b7791f"/>
   <text x="654" y="438" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">cents</text>
   <rect x="506" y="454" width="92" height="26" rx="13" fill="#fdf3e1"/>
@@ -94,12 +94,12 @@
   <!-- plan seats -->
   <rect x="715" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
   <path d="M716.61 412 A12 12 0 0 1 727 406 H908 A12 12 0 0 1 918.39 412 Z" fill="#6b46c1"/>
-  <text x="731" y="438" font-size="15" font-weight="700" fill="#44337a">Plan seats</text>
+  <text x="731" y="438" font-size="15" font-weight="700" fill="#44337a">Subscriptions</text>
   <rect x="842" y="424" width="64" height="20" rx="10" fill="#6b46c1"/>
   <text x="874" y="438" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">monthly</text>
   <rect x="731" y="454" width="100" height="26" rx="13" fill="#f0ebfb"/>
   <text x="781" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="#44337a">Claude Opus</text>
   <rect x="731" y="486" width="64" height="26" rx="13" fill="#f0ebfb"/>
   <text x="763" y="504" text-anchor="middle" font-size="13" font-weight="600" fill="#44337a">Codex</text>
-  <text x="731" y="536" font-size="12" fill="#6b6b6b">Claude Max, ChatGPT Plus</text>
+  <text x="731" y="536" font-size="12" fill="#6b6b6b">Claude + ChatGPT plans</text>
 </svg>

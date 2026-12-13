@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 312" width="960" height="312" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-  <rect width="960" height="312" rx="14" fill="#fafaf7"/>
-  <text x="40" y="46" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">JULY THROUGH DECEMBER 12</text>
-  <text x="920" y="50" text-anchor="end" font-size="26" font-weight="800" fill="#2f855a">~$23,600 estimated savings</text>
-  <line x1="160" y1="250" x2="800" y2="250" stroke="#c9c9c0"/>
-  <path d="M210 250 V90 Q210 86 214 86 H376 Q380 86 380 90 V250 Z" fill="#9a9a92"/>
-  <text x="295.0" y="74" text-anchor="middle" font-size="22" font-weight="800" fill="#1d1d1f">$23,917</text>
-  <rect x="580" y="246.0" width="170" height="4.0" fill="#6b46c1"/>
-  <text x="665.0" y="234" text-anchor="middle" font-size="22" font-weight="800" fill="#1d1d1f">Under $300</text>
-  <text x="295.0" y="276" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1d1f">Claude usage</text>
-  <text x="295.0" y="295" text-anchor="middle" font-size="12.5" fill="#6b6b6b">at API list prices</text>
-  <text x="665.0" y="276" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1d1f">What I paid</text>
-  <text x="665.0" y="295" text-anchor="middle" font-size="12.5" fill="#6b6b6b">across all providers</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 312" width="960" height="312" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+<rect width="960" height="312" rx="16" fill="#fafaf7"/>
+<text x="480" y="36" font-size="15" font-weight="700" fill="#545c66">JULY THROUGH DECEMBER 12</text>
+<rect x="27" y="54" width="436" height="175" rx="14" fill="#fff"/>
+<text x="245" y="88" font-size="22" font-weight="650" fill="#414d62">At API list prices</text>
+<text x="245" y="148" font-size="52" font-weight="750" fill="#414d62">$23,917</text>
+<text x="245" y="183" font-size="19" font-weight="500" fill="#23282c">Estimated cost of</text>
+<text x="245" y="208" font-size="19" font-weight="500" fill="#23282c">200,277 Claude calls alone</text>
+<rect x="497" y="54" width="436" height="175" rx="14" fill="#e3f5ec"/>
+<text x="715" y="88" font-size="22" font-weight="650" fill="#276749">What I paid</text>
+<text x="715" y="148" font-size="52" font-weight="750" fill="#276749">Under $300</text>
+<text x="715" y="183" font-size="19" font-weight="500" fill="#23282c">Claude + ChatGPT subscriptions</text>
+<text x="715" y="208" font-size="19" font-weight="500" fill="#23282c">plus OpenRouter + DeepSeek API fees</text>
+<text x="480" y="281" font-size="26" font-weight="700" fill="#276749">Estimated savings of $23,600  ·  Over 98% lower</text>
 </svg>

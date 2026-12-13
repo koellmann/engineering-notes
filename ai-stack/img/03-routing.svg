@@ -8,15 +8,15 @@
   <text x="56" y="126" font-size="13" fill="#22543d">Bolt, Warden, Minimark</text>
   <rect x="265" y="64" width="205" height="84" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="1.5"/>
   <path d="M266.61 70 A12 12 0 0 1 277 64 H458 A12 12 0 0 1 468.39 70 Z" fill="#2b6cb0"/>
-  <text x="281" y="98" font-size="16" font-weight="700" fill="#1a365d">2 · Free cloud</text>
+  <text x="281" y="98" font-size="16" font-weight="700" fill="#1a365d">2 · Free access</text>
   <text x="281" y="126" font-size="13" fill="#1a365d">Foreman, Sprocket, Scout</text>
   <rect x="490" y="64" width="205" height="84" rx="12" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
   <path d="M491.61 70 A12 12 0 0 1 502 64 H683 A12 12 0 0 1 693.39 70 Z" fill="#b7791f"/>
-  <text x="506" y="98" font-size="16" font-weight="700" fill="#744210">3 · Cheap paid</text>
+  <text x="506" y="98" font-size="16" font-weight="700" fill="#744210">3 · Metered APIs</text>
   <text x="506" y="126" font-size="13" fill="#744210">Ember, Minimark</text>
   <rect x="715" y="64" width="205" height="84" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
   <path d="M716.61 70 A12 12 0 0 1 727 64 H908 A12 12 0 0 1 918.39 70 Z" fill="#6b46c1"/>
-  <text x="731" y="98" font-size="16" font-weight="700" fill="#44337a">4 · Plan seats</text>
+  <text x="731" y="98" font-size="16" font-weight="700" fill="#44337a">4 · Subscriptions</text>
   <text x="731" y="126" font-size="13" fill="#44337a">Rook, Luna, Atlas</text>
   <path d="M247 106 L261 106" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
   <path d="M472 106 L486 106" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>

@@ -1,58 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 458" width="960" height="458" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
-  <rect width="960" height="458" rx="14" fill="#fafaf7"/>
-  <text x="40" y="46" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">EVERY SEAT HAS A NEXT STEP</text>
-  <rect x="40" y="78" width="880" height="52" rx="10" fill="#fff" stroke="#e4e4dc"/>
-  <text x="58" y="109" font-size="14" font-weight="700" fill="#1d1d1f">Minimark at the desk</text>
-  <rect x="270" y="90" width="101" height="28" rx="14" fill="#e8f0fb" stroke="#2b6cb0"/>
-  <text x="320" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">free cloud</text>
-  <path d="M379 104 L403 104" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-  <rect x="409" y="90" width="101" height="28" rx="14" fill="#fdf3e1" stroke="#b7791f"/>
-  <text x="460" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">MiMo Flash</text>
-  <path d="M518 104 L542 104" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-  <rect x="548" y="90" width="130" height="28" rx="14" fill="#fdf3e1" stroke="#b7791f"/>
-  <text x="613" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">DeepSeek Flash</text>
-  <rect x="40" y="140" width="880" height="52" rx="10" fill="#fff" stroke="#e4e4dc"/>
-  <text x="58" y="171" font-size="14" font-weight="700" fill="#1d1d1f">Minimark when I am away</text>
-  <rect x="270" y="152" width="122" height="28" rx="14" fill="#e6f4ea" stroke="#2f855a"/>
-  <text x="331" y="171" text-anchor="middle" font-size="13" font-weight="600" fill="#22543d">Qwen 4, local</text>
-  <path d="M400 166 L424 166" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-  <rect x="430" y="152" width="101" height="28" rx="14" fill="#e8f0fb" stroke="#2b6cb0"/>
-  <text x="480" y="171" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">free cloud</text>
-  <path d="M539 166 L563 166" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-  <rect x="569" y="152" width="101" height="28" rx="14" fill="#fdf3e1" stroke="#b7791f"/>
-  <text x="620" y="171" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">MiMo Flash</text>
-  <path d="M678 166 L702 166" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-  <rect x="708" y="152" width="130" height="28" rx="14" fill="#fdf3e1" stroke="#b7791f"/>
-  <text x="773" y="171" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">DeepSeek Flash</text>
-  <rect x="40" y="202" width="880" height="52" rx="10" fill="#fff" stroke="#e4e4dc"/>
-  <text x="58" y="233" font-size="14" font-weight="700" fill="#1d1d1f">Rook and Luna</text>
-  <rect x="270" y="214" width="108" height="28" rx="14" fill="#f0ebfb" stroke="#6b46c1"/>
-  <text x="324" y="233" text-anchor="middle" font-size="13" font-weight="600" fill="#44337a">Claude Opus</text>
-  <path d="M386 228 L410 228" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-  <rect x="416" y="214" width="174" height="28" rx="14" fill="#fdf3e1" stroke="#b7791f"/>
-  <text x="503" y="233" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">MiMo Flash, same CLI</text>
-  <rect x="40" y="264" width="880" height="52" rx="10" fill="#fff" stroke="#e4e4dc"/>
-  <text x="58" y="286" font-size="14" font-weight="700" fill="#1d1d1f">Local workers</text>
-  <text x="58" y="305" font-size="12" fill="#6b6b6b">Bolt, Warden</text>
-  <rect x="270" y="276" width="144" height="28" rx="14" fill="#e6f4ea" stroke="#2f855a"/>
-  <text x="342" y="295" text-anchor="middle" font-size="13" font-weight="600" fill="#22543d">Qwen 4 / Gemma 4</text>
-  <path d="M422 290 L446 290" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-  <rect x="452" y="276" width="166" height="28" rx="14" fill="#e8f0fb" stroke="#2b6cb0"/>
-  <text x="535" y="295" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">free DeepSeek Flash</text>
-  <rect x="40" y="326" width="880" height="52" rx="10" fill="#fff" stroke="#e4e4dc"/>
-  <text x="58" y="348" font-size="14" font-weight="700" fill="#1d1d1f">Free workers</text>
-  <text x="58" y="367" font-size="12" fill="#6b6b6b">Sprocket, Scout</text>
-  <rect x="270" y="338" width="101" height="28" rx="14" fill="#e8f0fb" stroke="#2b6cb0"/>
-  <text x="320" y="357" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">free model</text>
-  <path d="M379 352 L403 352" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-  <rect x="409" y="338" width="108" height="28" rx="14" fill="#fdf3e1" stroke="#b7791f"/>
-  <text x="463" y="357" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">Ember, paid</text>
-  <path d="M525 352 L549 352" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-  <rect x="555" y="338" width="57" height="28" rx="14" fill="#f0ebfb" stroke="#6b46c1"/>
-  <text x="584" y="357" text-anchor="middle" font-size="13" font-weight="600" fill="#44337a">Rook</text>
-  <rect x="40" y="406" width="14" height="14" rx="4" fill="#e6f4ea" stroke="#2f855a"/><text x="60" y="418" font-size="12" fill="#6b6b6b">local, $0</text>
-  <rect x="170" y="406" width="14" height="14" rx="4" fill="#e8f0fb" stroke="#2b6cb0"/><text x="190" y="418" font-size="12" fill="#6b6b6b">free cloud, $0</text>
-  <rect x="300" y="406" width="14" height="14" rx="4" fill="#fdf3e1" stroke="#b7791f"/><text x="320" y="418" font-size="12" fill="#6b6b6b">cheap paid</text>
-  <rect x="430" y="406" width="14" height="14" rx="4" fill="#f0ebfb" stroke="#6b46c1"/><text x="450" y="418" font-size="12" fill="#6b6b6b">plan seat</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="960" height="444" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+<rect width="960" height="444" rx="16" fill="#fafaf7"/>
+<text x="105" y="36" font-size="16" font-weight="700" fill="#536170">WHO</text>
+<text x="371" y="36" font-size="16" font-weight="700" fill="#536170">FIRST CHOICE</text>
+<text x="759" y="36" font-size="16" font-weight="700" fill="#536170">BACKUP</text>
+<text x="105" y="92" font-size="18" font-weight="650" fill="#23282c">Minimark · desk</text>
+<text x="556" y="93" font-size="26" font-weight="500" fill="#23282c">→</text>
+<rect x="212" y="53" width="318" height="65" rx="10" fill="#e4effc"/>
+<text x="371" y="80" font-size="18" font-weight="650" fill="#1a426d">Nemotron</text>
+<text x="371" y="103" font-size="16" font-weight="500" fill="#1a426d">OpenRouter · free</text>
+<rect x="582" y="53" width="354" height="65" rx="10" fill="#fff0d7"/>
+<text x="759" y="80" font-size="18" font-weight="650" fill="#75420e">MiMo Flash → DeepSeek Flash</text>
+<text x="759" y="103" font-size="16" font-weight="500" fill="#75420e">OpenRouter → DeepSeek API · metered</text>
+<text x="105" y="169" font-size="18" font-weight="650" fill="#23282c">Minimark · away</text>
+<text x="556" y="170" font-size="26" font-weight="500" fill="#23282c">→</text>
+<rect x="212" y="130" width="318" height="65" rx="10" fill="#e6f3e9"/>
+<text x="371" y="157" font-size="18" font-weight="650" fill="#276749">Qwen 4</text>
+<text x="371" y="180" font-size="16" font-weight="500" fill="#276749">My PC</text>
+<rect x="582" y="130" width="354" height="65" rx="10" fill="#e4effc"/>
+<text x="759" y="157" font-size="18" font-weight="650" fill="#1a426d">Nemotron → API backups above</text>
+<text x="759" y="180" font-size="16" font-weight="500" fill="#1a426d">OpenRouter · free first</text>
+<text x="105" y="246" font-size="18" font-weight="650" fill="#23282c">Rook / Luna</text>
+<text x="556" y="247" font-size="26" font-weight="500" fill="#23282c">→</text>
+<rect x="212" y="207" width="318" height="65" rx="10" fill="#eee7fc"/>
+<text x="371" y="234" font-size="18" font-weight="650" fill="#553c9a">Claude Opus</text>
+<text x="371" y="257" font-size="16" font-weight="500" fill="#553c9a">Claude subscription</text>
+<rect x="582" y="207" width="354" height="65" rx="10" fill="#fff0d7"/>
+<text x="759" y="234" font-size="18" font-weight="650" fill="#75420e">MiMo Flash</text>
+<text x="759" y="257" font-size="16" font-weight="500" fill="#75420e">OpenRouter · metered</text>
+<text x="105" y="323" font-size="18" font-weight="650" fill="#23282c">Bolt / Warden</text>
+<text x="556" y="324" font-size="26" font-weight="500" fill="#23282c">→</text>
+<rect x="212" y="284" width="318" height="65" rx="10" fill="#e6f3e9"/>
+<text x="371" y="311" font-size="18" font-weight="650" fill="#276749">Qwen 4 / Gemma 4</text>
+<text x="371" y="334" font-size="16" font-weight="500" fill="#276749">My PC</text>
+<rect x="582" y="284" width="354" height="65" rx="10" fill="#e4effc"/>
+<text x="759" y="311" font-size="18" font-weight="650" fill="#1a426d">DeepSeek Flash</text>
+<text x="759" y="334" font-size="16" font-weight="500" fill="#1a426d">OpenCode Zen · free</text>
+<text x="105" y="400" font-size="18" font-weight="650" fill="#23282c">Sprocket / Scout</text>
+<text x="556" y="401" font-size="26" font-weight="500" fill="#23282c">→</text>
+<rect x="212" y="361" width="318" height="65" rx="10" fill="#e4effc"/>
+<text x="371" y="388" font-size="18" font-weight="650" fill="#1a426d">DeepSeek Flash / Hy4 Flash</text>
+<text x="371" y="411" font-size="16" font-weight="500" fill="#1a426d">OpenCode Zen · free</text>
+<rect x="582" y="361" width="354" height="65" rx="10" fill="#fff0d7"/>
+<text x="759" y="388" font-size="18" font-weight="650" fill="#75420e">Ember on DeepSeek Flash</text>
+<text x="759" y="411" font-size="16" font-weight="500" fill="#75420e">OpenRouter · metered</text>
 </svg>

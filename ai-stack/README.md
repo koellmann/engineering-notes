@@ -14,7 +14,9 @@ Today I have two ways into that same work. **Minimark** is the assistant I talk 
 
 I built the software that picks an available worker, coordinates the handoffs and brings the finished work back to my phone. I still use the same PC to stream and play games.
 
-**I spent about $50 a month on AI. From July through December 12, I saved an estimated [$23,600 against API list prices](#how-i-estimated-the-savings).**
+**I saved an estimated [$23,600 against API list prices](#how-i-estimated-the-savings).** I run the team on two subscriptions, free models and the GPU I already own. Including the API calls I pay for separately, I spent about $50 a month.
+
+![July through December 12. Claude usage alone at API list prices was an estimated $23,917. I paid under $300 across all providers.](img/07-cost-projection.svg)
 
 ![How my phone, coding desk and team board share local and cloud models](img/01-overview.svg)
 
@@ -128,7 +130,9 @@ I use those results to pick a starting model for each job. Then I track how the 
 
 ### When the first choice is unavailable
 
-![Examples of how the assistant and workers switch models when the GPU is busy or a provider limits usage](img/04-fallback.svg)
+**MiMo Flash and DeepSeek Flash are both free through OpenCode Zen.** I also use them through metered APIs. The route determines what I pay.
+
+![Each row shows the agent, the model it starts with and the backup provider.](img/04-fallback.svg)
 
 For Rook and Luna I wanted to keep the same tools and instructions even if I ran out of Claude usage halfway through the evening. A small wrapper around Claude Code catches a quota error and retries the prompt through a local proxy. The proxy sends it to MiMo on OpenRouter using the message format the client already speaks.
 
@@ -136,11 +140,11 @@ That solves one of the problems that sent me looking for a better coding client 
 
 ## How I estimated the savings
 
-I logged 200,277 Claude calls from July through December 12. At API list prices, I estimated that usage at $23,917. I paid under $300 across all providers.
+From July through December 12, I logged **200,277 Claude calls**. At API list prices, I estimate those calls alone would have cost **$23,917**. My Claude and ChatGPT plans plus OpenRouter and DeepSeek usage came to **under $300** for the same period. That puts my total spending more than **98% below** the Claude API estimate, before counting the value of any Codex work.
 
-![Estimated savings of $23,600 against API list prices from July through December 12](img/07-cost-projection.svg)
+### Checking one month of Opus 5.5 usage
 
-**In October, Opus 5.5 alone came to $11,121.61 at API rates.** I checked the Claude Code logs for October in UTC, counted each message and request ID pair once, and priced 105,496 calls using [Anthropic's standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+I counted each message and request ID pair once in my October Claude Code logs (UTC) and priced 105,496 calls using [Anthropic’s standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
 
 | October usage | Tokens | Rate per million | List-price value |
 |---|---:|---:|---:|
@@ -152,8 +156,6 @@ I logged 200,277 Claude calls from July through December 12. At API list prices,
 | **Opus 5.5 alone** | | | **$11,121.61** |
 
 The biggest line is the cheapest one per token. A coding session can reuse the same instructions, files and conversation history on every turn. That's how the same material gets counted many times. Even at twenty cents per million tokens, those reads added up to more than the rest combined.
-
-I use Claude and ChatGPT subscriptions, metered calls through OpenRouter and DeepSeek, and the graphics card I already owned.
 
 In December, **60% of the team's runs used either my GPU or a free cloud model.** That sample covers 300 runs across 94 of 95 tickets. I excluded one automated comment loop from the breakdown.
 
