@@ -26,11 +26,11 @@ Heavy work runs at night. When I am away from the desk, it catches up every two 
 
 If there has been no keyboard or mouse input for 10 minutes, I am away and the local model answers first. At the desk, where I am waiting for the answer, MiMo-V2.6-Flash on OpenRouter answers first for a fraction of a cent, and DeepSeek Flash takes over if it fails.
 
-### Models write, code publishes
+### Scripts do the facts, models do the words
 
-A script gathers the facts. A model picks or writes. Code builds the result from the gathered data, and Claude checks it before anything is published.
+Every night Minimark writes me a summary of my projects: what is due, what moved, and what is stuck. A language model is good at deciding what matters and saying it clearly, and bad at exact arithmetic such as counting the days to a deadline. So a script reads the repos and notes first and works out every date and number. The model gets those finished facts and only chooses what to mention and how to say it. No number in the summary comes from the model, and Claude reads the result before it goes out.
 
-The split follows what models are reliable at. Language models are good at choosing and phrasing and weak at exact arithmetic, so in the nightly project summary the script does all the date math and the model does none. I tested the pipeline on ten of my own tasks across four models. Three of the four read an example inside an HTML comment as real data, so the pipeline strips comments before any model reads a file.
+I tested this pipeline on ten of my own tasks across four models. Three of the four read an example inside an HTML comment as real data, so the script now strips comments before any model reads a file.
 
 ### It learns from corrections
 
