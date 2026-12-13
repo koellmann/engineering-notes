@@ -1,6 +1,6 @@
 # Agent portraits
 
-The agent portraits are icons from the **Diablo 2** iconset by **Topicons (Juan Manzano)**, http://www.topicons.com.
+The agent portraits come from the [**Diablo 2** iconset](https://www.iconarchive.com/show/diablo-2-icons-by-topicons.html) by **Topicons (Juan Manzano)**.
 
 - Licence: free for non-commercial use. Commercial use is not allowed.
 - They are not covered by this repository's MIT licence. Do not use them in anything sold or commercial.

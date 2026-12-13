@@ -76,7 +76,8 @@
   <text x="319" y="504" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">Hy4 Flash</text>
   <rect x="363" y="486" width="88" height="26" rx="13" fill="#e8f0fb"/>
   <text x="407" y="504" text-anchor="middle" font-size="13" font-weight="600" fill="#1a365d">Big Pickle</text>
-  <text x="281" y="536" font-size="12" fill="#6b6b6b">opencode Zen, OpenRouter :free</text>
+  <text x="281" y="528" font-size="12" fill="#6b6b6b">OpenCode Zen</text>
+  <text x="281" y="543" font-size="12" fill="#6b6b6b">OpenRouter :free</text>
 
   <!-- cheap paid -->
   <rect x="490" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
