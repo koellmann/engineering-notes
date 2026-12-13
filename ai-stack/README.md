@@ -22,11 +22,13 @@ I built the software that picks an available worker, coordinates the handoffs an
 
 Each agent has a name, a job and a set of instructions. I can change the model behind a role. A small job might involve just two.
 
-I can give Minimark a job from my phone. If I can describe it in one step and say how to check the result, it goes straight to Foreman, the manager. If it spans several files, needs a design decision or lacks a clear check, it goes to Rook, the lead. The reply tells me why.
+I can give Minimark a job from my phone. If it’s a single step with a clear way to check the result, Minimark proposes sending it to Foreman. Rook can approve that handoff or break a bigger job into up to four pieces.
 
-Rook can break the job into up to four pieces. Each piece travels with the name of the worker, a backup, a reviewer and a command to check the work. Foreman coordinates the workers. Rook gets the output of the check when it comes time to accept the work.
+Each piece travels with the name of the worker, a backup, a reviewer and a command to check the work. Foreman coordinates the workers. Rook gets the results before accepting the work.
 
-That last bit matters to me. If I have to open three chat windows to reconstruct what happened, I'm back where I started.
+I tested two ways to pick the worker. In one, a separate model chose who should take each assignment. In the other, Rook made that choice while planning. **Across 36 runs, the extra step cost $1.23 and repeated a decision Opus had already made.** I took it out.
+
+I can follow the work from my phone. Creating a new company is one of the few things I deliberately kept off the remote board. The gateway only allows that from my PC.
 
 ![How a job moves from Minimark to Rook or Foreman and then to a worker](img/02-company.svg)
 
@@ -36,14 +38,14 @@ The whole company fits in one tower under my desk. Bolt, Warden and Goblin share
 
 | Agent | What I count on them for | Model |
 |:---:|---|---|
-| <img src="img/agents/rook.png" width="64" alt=""><br>**Rook** | Leads the team. His first question is “Should we even build this?” His last is “How do we know it works?” | Claude Opus<br><sub>Claude plan</sub> |
-| <img src="img/agents/foreman.png" width="64" alt=""><br>**Foreman** | Nobody remembers hiring her. She picked up the clipboard nobody wanted and has been turning vague requests into checkable assignments ever since. | Big Pickle<br><sub>Free</sub> |
+| <img src="img/agents/rook.png" width="64" alt=""><br>**Rook** | Chiselled out of the castle wall the day somebody asked “Should we even build this?” and nobody had an answer. Now he plans the work and signs off on it. | Claude Opus<br><sub>Claude plan</sub> |
+| <img src="img/agents/foreman.png" width="64" alt=""><br>**Foreman** | Foreman is a cow. Nobody remembers hiring her. She picked up the clipboard nobody wanted and has been glaring at vague tickets ever since. She runs on a model called Big Pickle and will not be taking questions about that. | Big Pickle<br><sub>Free</sub> |
 | <img src="img/agents/sprocket.png" width="64" alt=""><br>**Sprocket** | Writes code and believes the clever solution is also the quick one. Warden keeps a list of the exceptions. | DeepSeek V4.1 Flash<br><sub>Free</sub> |
 | <img src="img/agents/bolt.png" width="64" alt=""><br>**Bolt** | Builds with what’s already in the repo. Suggest a new dependency and you can hear the fans spin up. | Qwen 4<br><sub>Local</sub> |
 | <img src="img/agents/warden.png" width="64" alt=""><br>**Warden** | Reviews the work. “It works on my machine” carries very little weight with someone who lives on the same machine. | Gemma 4<br><sub>Local</sub> |
-| <img src="img/agents/scout.png" width="64" alt=""><br>**Scout** | Researches a question until I can follow every claim back to its source. Sometimes I get footnotes with footnotes. | Hy4 Flash<br><sub>Free</sub> |
+| <img src="img/agents/scout.png" width="64" alt=""><br>**Scout** | Has read the entire internet once and remembers which page he read it on. Ask him anything and he’ll answer with a link. | Hy4 Flash<br><sub>Free</sub> |
 | <img src="img/agents/goblin.png" width="64" alt=""><br>**Goblin** | I give him a research question and let him pick the route. He’s back with five lines and five links while Scout is still writing footnotes. | Qwen 4<br><sub>Local</sub> |
-| <img src="img/agents/ember.png" width="64" alt=""><br>**Ember** | Takes over when a coding job stalls. The first thing he wants to know is what still works. | DeepSeek V4.1 Flash<br><sub>Metered</sub> |
+| <img src="img/agents/ember.png" width="64" alt=""><br>**Ember** | Takes over when a coding job stalls. He gets paid per token, so he counts them like coins and spends them where the real bug is. | DeepSeek V4.1 Flash<br><sub>Metered</sub> |
 | <img src="img/agents/luna.png" width="64" alt=""><br>**Luna** | Takes the hard engineering jobs and looks after next year’s version of me. When Bolt says “just put it in one file,” Luna asks where the second one goes. | Claude Opus<br><sub>Claude plan</sub> |
 | <img src="img/agents/atlas.png" width="64" alt=""><br>**Atlas** | My second opinion from the company across the street. He disagrees with the room often enough to earn the trip. | Codex gpt-6.2-sol<br><sub>ChatGPT plan</sub> |
 
@@ -67,37 +69,37 @@ That settled it for this job. I kept the simpler setup and built a [counter you 
 
 My PC has one RTX 4070 Ti SUPER with 16 GB of video memory, next to a Ryzen 7 5700X3D and 32 GB of DDR4-3200 RAM. I use it for games, streaming with OBS, editing video in Premiere and running AI models. Bolt uses it to write code, Warden to review it and Goblin to research.
 
-At one point Bolt and Warden spent an hour taking turns loading their models. By the time one was ready to work, the other needed the memory. I had two busy workers and very little work to show for it.
+Switching models can take longer than answering the question. I built a lock so only one agent can use the card at a time. If Bolt is coding and I message Minimark, a cloud model answers me while Bolt keeps working.
 
-Now one agent gets the card at a time. The next one waits. If I message Minimark while they're using it, a cloud model answers me. Switching local models takes 25 to 30 seconds on my PC. Most cloud replies arrive before the second model would even be ready.
+I tuned both sides of that handoff. On the PC, a larger batch cut Qwen’s speed to less than a third in my tests. In the cloud, Minimark sets each free model’s timeout to three times its recent 90th-percentile response time.
 
-Streaming and gaming turned out to need different rules. When I stream myself coding, I still want the team working. Stream Mode frees the card and keeps the team available through the cloud. Performance Mode stops the heavier background services for a game. I originally stopped the small service that checks access to the team board too. For three hours the connection to my house was up and I still couldn't reach the board. That service now stays running.
+I also gave the PC two modes. I can stream myself coding with the team still working in the cloud. When I play a game, the heavy background jobs stop and the board stays online.
 
-### When I'm waiting for an answer
+### What a $7.89 bill told me
 
-If I haven't touched the keyboard or mouse for ten minutes and the card is available, Minimark tries the local model first. At my desk, it tries free cloud models first. In one of my checks, Nemotron 3 Ultra picked the right tool in about two seconds.
+My first spending report showed that most of the $7.89 I’d spent on DeepSeek came from hours when the GPU was sitting idle. I’d left OBS open. My code saw the process and assumed I was live.
 
-I wanted Minimark to know when to give up on a slow reply and try another model. After five replies, it sets a timeout for each free model at three times its recent 90th-percentile response time. If nine out of ten replies arrive within two seconds, Minimark gives that model six seconds before moving on. If the provider reports a rate limit, Minimark skips that model until the limit resets. MiMo and DeepSeek are the paid backups.
+Now, when I’m away, Homebase checks whether OBS is actually streaming, recording, running the replay buffer or using the virtual camera. If OBS is just sitting there, the team gets the card back.
 
-On my PC, I found that increasing Qwen’s batch size cut its speed to less than a third of what it was. Now I measure how fast each new build answers before choosing its settings.
+## Scripts do the facts, models do the words
 
-## How I taught Minimark to take a correction
+Every night, Minimark puts together a briefing on my projects. What moved? What’s stuck? What’s due next?
 
-Three out of four models made the same mistake on a set of ten tasks I gave them. They read an example hidden in an HTML comment and treated it as real project data.
+I tested ten of my own tasks across four models. Three of them treated an example inside an HTML comment as live project data. I fixed all three in one place by stripping comments before the models saw the text.
 
-I could fix all three by removing the comments before handing over the text. That changed how I divided up the nightly briefing. A script reads my notes and repositories, counts the days to each deadline and prepares the figures. The model picks what deserves my attention. A second local model checks the draft against the source material before it goes into my notes.
+That’s how I divide the work now. A script reads the repositories and notes, calculates deadlines and prepares the figures. The model decides what deserves my attention. A second local model checks the draft against the source material.
 
-Other mistakes depend on what I meant. For those, I wanted to be able to explain something once and have the explanation survive a change of model.
+I also check that each source actually produced the data I expected. A script can exit successfully and still leave a hole in tomorrow’s briefing.
 
-![A correction becomes a test. Three proposed lessons compete against earlier corrections.](img/06-learning-loop.svg)
+## How Minimark learns from one correction
 
-I save the question, the answer I got and the correction. The system turns that example into a test and asks the question several ways. A proposed lesson goes into a plain-text instruction file that the assistant reads before answering. I can inspect the change in Git and reverse it.
+If I correct Minimark on my phone today, I want the lesson to stick even if I change models tomorrow.
 
-The interesting question is what happens to yesterday's answers. A lesson can fix the latest mistake by making the assistant too cautious on a dozen other questions.
+I borrowed an idea from [GEPA](https://arxiv.org/abs/2507.19457). The model writing a better instruction gets to read the grader’s explanation of *why* the answer fell short. That gives it something specific to change.
 
-I borrowed an idea from [GEPA](https://arxiv.org/abs/2507.19457). The model writing the lesson gets to read *why* the grader rejected an answer. It proposes three alternatives. Claude checks them against the evidence, then the strongest candidate faces the existing tests. If a previously passing test slips, I keep the old instructions. A weekly pass removes lessons one at a time to see which ones still earn their place.
+![My correction becomes a test. Three lessons compete. The winner must fix the answer and preserve earlier results.](img/06-learning-loop.svg)
 
-That loop has its own failure modes. After a Python function moved, the learning script couldn't import it. The nightly log recorded the error 21 times while the larger job kept reaching its finish line. The morning brief could still arrive. From my phone, everything looked normal.
+What gets saved is a short instruction I can read, compare and undo in Git. Once a week I take lessons out one at a time and rerun the tests to see which ones still earn their place.
 
 ## Picking a model for the job
 
@@ -120,7 +122,9 @@ The second job spread 15 checks across three files. The models had to fix a CSV 
 
 Big Pickle and MiMo both did the job twice. One took about a minute to a minute and a half. The other took about five minutes each time. Every worker waiting for the manager pays for that difference in time. I moved Foreman to Big Pickle and kept Sprocket on DeepSeek Flash, the fastest in this trial.
 
-Two small tasks make a useful first cut. They tell me very little about how well a model will navigate a codebase I've worked on for a year. I keep the results alongside the outcomes of real runs. Even those need care. On one ticket the manager successfully reported that work was blocked. The worker finished it later. Both runs counted as successes.
+I use those results to pick a starting model for each job. Then I track how the workers do on real assignments.
+
+![The four options for running a job, from the local GPU to subscription plans](img/03-routing.svg)
 
 ### When the first choice is unavailable
 
@@ -168,8 +172,10 @@ I scheduled the expanded check for Mondays at 9 a.m. It repeats the coding exerc
 
 ## What I got back
 
-I can send a job from my phone, leave the computer to choose an available worker, and come back to a ticket with the assignment, the discussion and the result of the check in one place.
+I used to spend the first hour back at my desk piecing together what I’d asked for, what had changed and which window had the answer.
 
-That's the part I wanted when I was trying all those different tools. When I finally have time to sit down with a project again, I want to spend it deciding what to build next. I don't want to spend the first hour telling everybody what happened last time.
+Now I can open one ticket on my phone and see the original request, who picked it up, what they changed and the result of the check. If I disagree, I can leave the correction right there.
+
+I built the whole thing on the same PC I use to play games. When I sit down at it now, I get to pick up where I left off.
 
 [All build notes](../)

@@ -1,55 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 32 960 290" width="960" height="290" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker>
-  </defs>
-  <rect y="32" width="960" height="290" rx="14" fill="#fafaf7"/>
-
-  <g font-size="13">
-    <rect x="36" y="62" width="152" height="96" rx="12" fill="#fff" stroke="#d9d9d2"/>
-    <circle cx="58" cy="86" r="12" fill="#1d1d1f"/><text x="58" y="91" text-anchor="middle" font-weight="700" fill="#fff">1</text>
-    <text x="78" y="91" font-size="15" font-weight="700" fill="#1d1d1f">Correction</text>
-    <text x="52" y="122" fill="#6b6b6b">I say an answer</text>
-    <text x="52" y="141" fill="#6b6b6b">was wrong</text>
-
-    <rect x="220" y="62" width="152" height="96" rx="12" fill="#fff" stroke="#d9d9d2"/>
-    <circle cx="242" cy="86" r="12" fill="#1d1d1f"/><text x="242" y="91" text-anchor="middle" font-weight="700" fill="#fff">2</text>
-    <text x="262" y="91" font-size="15" font-weight="700" fill="#1d1d1f">New test</text>
-    <text x="236" y="122" fill="#6b6b6b">my question, plus</text>
-    <text x="236" y="141" fill="#6b6b6b">rewordings</text>
-
-    <rect x="404" y="62" width="152" height="96" rx="12" fill="#fff" stroke="#d9d9d2"/>
-    <circle cx="426" cy="86" r="12" fill="#1d1d1f"/><text x="426" y="91" text-anchor="middle" font-weight="700" fill="#fff">3</text>
-    <text x="446" y="91" font-size="15" font-weight="700" fill="#1d1d1f">Three drafts</text>
-    <text x="420" y="122" fill="#6b6b6b">rival lessons from</text>
-    <text x="420" y="141" fill="#6b6b6b">the failing answers</text>
-
-    <rect x="588" y="62" width="152" height="96" rx="12" fill="#fff" stroke="#d9d9d2"/>
-    <circle cx="610" cy="86" r="12" fill="#1d1d1f"/><text x="610" y="91" text-anchor="middle" font-weight="700" fill="#fff">4</text>
-    <text x="630" y="91" font-size="15" font-weight="700" fill="#1d1d1f">Review</text>
-    <text x="604" y="122" fill="#6b6b6b">Claude checks each</text>
-    <text x="604" y="141" fill="#6b6b6b">against the evidence</text>
-
-    <rect x="772" y="62" width="152" height="96" rx="12" fill="#fff" stroke="#1d1d1f" stroke-width="1.5"/>
-    <circle cx="794" cy="86" r="12" fill="#1d1d1f"/><text x="794" y="91" text-anchor="middle" font-weight="700" fill="#fff">5</text>
-    <text x="814" y="91" font-size="15" font-weight="700" fill="#1d1d1f">Full test run</text>
-    <text x="788" y="122" fill="#6b6b6b">the best draft takes</text>
-    <text x="788" y="141" fill="#6b6b6b">every test</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" width="960" height="306" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+  <title>How Minimark learns from a correction</title>
+  <desc>My correction becomes a test. The grader explains what went wrong. Three candidate instructions compete. I save the winner only if it fixes the answer and keeps earlier tests passing.</desc>
+  <rect width="960" height="306" rx="16" fill="#fafaf7"/>
+  <g fill="#fff" stroke="#d9d9d4">
+    <rect x="22" y="22" width="274" height="194" rx="14"/>
+    <rect x="343" y="22" width="274" height="194" rx="14"/>
+    <rect x="664" y="22" width="274" height="194" rx="14"/>
   </g>
-
-  <g stroke="#4a5568" stroke-width="1.5" fill="none">
-    <path d="M190 110 L216 110" marker-end="url(#a)"/>
-    <path d="M374 110 L400 110" marker-end="url(#a)"/>
-    <path d="M558 110 L584 110" marker-end="url(#a)"/>
-    <path d="M742 110 L768 110" marker-end="url(#a)"/>
-    <!-- retry loop -->
-    <path d="M820 160 C 820 205, 480 205, 480 162" stroke-dasharray="5 4" marker-end="url(#a)"/>
-    <!-- outcomes -->
-    <path d="M880 160 L880 222" marker-end="url(#a)"/>
+  <g fill="none" stroke="#68737e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M306 119h25l-7-7m7 7-7 7M627 119h25l-7-7m7 7-7 7"/>
+    <path d="M801 216v47H637M323 263H159v-37l-7 7m7-7 7 7" stroke="#2f855a"/>
   </g>
-  <text x="650" y="214" text-anchor="middle" font-size="13" fill="#6b6b6b">still failing: new drafts</text>
-
-  <rect x="700" y="226" width="224" height="36" rx="18" fill="#e6f4ea" stroke="#2f855a"/>
-  <text x="812" y="249" text-anchor="middle" font-size="13" font-weight="600" fill="#22543d">score held → saved, one git commit</text>
-  <rect x="700" y="270" width="224" height="36" rx="18" fill="#f1f1ec" stroke="#c9c9c0"/>
-  <text x="812" y="293" text-anchor="middle" font-size="13" font-weight="600" fill="#6b6b6b">an old test slipped → dropped</text>
+  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M130 48h58q7 0 7 7v31q0 7-7 7h-32l-19 13V93h-7q-7 0-7-7V55q0-7 7-7Z" fill="#ebf4ff" stroke="#2b6cb0"/>
+    <path d="M139 64h39m-39 13h23" stroke="#2b6cb0"/>
+    <g stroke="#805ad5" fill="#faf5ff">
+      <rect x="432" y="55" width="36" height="44" rx="5" transform="rotate(-12 450 77)"/>
+      <rect x="492" y="55" width="36" height="44" rx="5" transform="rotate(12 510 77)"/>
+      <rect x="458" y="43" width="44" height="57" rx="5" fill="#fff"/>
+      <path d="M469 59h22m-22 12h22m-22 12h12"/>
+    </g>
+    <circle cx="801" cy="74" r="31" fill="#e6fffa" stroke="#2f855a"/>
+    <path d="m786 74 10 10 20-21" stroke="#2f855a" stroke-width="5" fill="none"/>
+  </g>
+  <g font-size="23" font-weight="700" fill="#1d1d1f">
+    <text x="159" y="139">I correct an answer</text>
+    <text x="480" y="139">Three lessons compete</text>
+    <text x="801" y="139">Run every test</text>
+  </g>
+  <g font-size="18" fill="#454d56">
+    <text x="159" y="170">Minimark tests the same</text>
+    <text x="159" y="193">question in different words.</text>
+    <text x="480" y="170">Each draft uses the grader’s</text>
+    <text x="480" y="193">explanation of the mistake.</text>
+    <text x="801" y="170">Fix the new case. Keep</text>
+    <text x="801" y="193">earlier tests passing.</text>
+  </g>
+  <text x="480" y="270" fill="#276749" font-size="19" font-weight="700">Save the lesson for next time</text>
 </svg>
