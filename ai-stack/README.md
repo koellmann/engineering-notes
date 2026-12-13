@@ -77,11 +77,9 @@ Streaming and gaming turned out to need different rules. When I stream myself co
 
 If I haven't touched the keyboard or mouse for ten minutes and the card is available, Minimark tries the local model first. At my desk, it tries free cloud models first. In one of my checks, Nemotron 3 Ultra picked the right tool in about two seconds.
 
-### How I set time limits and tuned the local model
+I wanted Minimark to know when to give up on a slow reply and try another model. After five replies, it sets a timeout for each free model at three times its recent 90th-percentile response time. If nine out of ten replies arrive within two seconds, Minimark gives that model six seconds before moving on. If the provider reports a rate limit, Minimark skips that model until the limit resets. MiMo and DeepSeek are the paid backups.
 
-A slow model needs a different deadline from a fast one. Minimark records recent response times for each free chat model. After five answers, it takes the time that nine out of ten answers beat and allows three times that long. If the provider says I've sent too many requests, Minimark waits until the stated reset time before trying that model again. MiMo and DeepSeek are the paid backups.
-
-The local assistant runs a fine-tuned Qwen with 56 billion parameters, stored at two bits per weight, with room for 64,000 tokens of context. In my tuning runs a larger batch cut speed to less than a third. The best number of tokens to predict ahead changed between builds, so I measure it again when I change builds.
+On my PC, I found that increasing Qwen’s batch size cut its speed to less than a third of what it was. Now I measure how fast each new build answers before choosing its settings.
 
 ## How I taught Minimark to take a correction
 
