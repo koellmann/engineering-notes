@@ -20,7 +20,7 @@ I built the software that picks an available worker, coordinates the handoffs an
 
 Each agent has a name, a job and a set of instructions. I can change the model behind a role. A small job might involve just two.
 
-I can give Minimark a job from my phone. If it’s a single step with a clear way to check the result, Minimark proposes sending it to Foreman. Rook can approve that handoff or break a bigger job into up to four pieces.
+I can give Minimark a job from my phone. If it’s a single step with a clear way to check the result, Minimark proposes sending it to Foreman (Big Pickle). Rook (Claude Opus) can approve that handoff or break a bigger job into up to four pieces.
 
 Each piece travels with the name of the worker, a backup, a reviewer and a command to check the work. Foreman coordinates the workers. Rook gets the results before accepting the work.
 
@@ -43,37 +43,19 @@ I can follow the work from my phone. Creating a new company is one of the few th
 | <img src="img/agents/luna.png" width="64" alt=""><br>**Luna** | I bring her in when a quick fix today could make the next six changes harder. | Claude Opus<br><sub>Claude plan</sub> |
 | <img src="img/agents/atlas.png" width="64" alt=""><br>**Atlas** | Gives me a second opinion. I like to hear his take before I tell him what the first reviewer thought. | Codex gpt-6.2-sol<br><sub>ChatGPT plan</sub> |
 
-**Maverick** gets the same brief as the rest of the team when I want a genuinely different approach. I leave out the plan we’re already leaning toward.
+**Maverick** (MiMo V2.6 Flash) gets the same brief as the rest of the team when I want a genuinely different approach. I leave out the plan we’re already leaning toward.
 
 <sub>Portraits: Diablo 2 iconset by <a href="https://www.iconarchive.com/show/diablo-2-icons-by-topicons.html">Topicons</a> (Juan Manzano), free for non-commercial use and not covered by this repository's MIT licence. <a href="img/agents/CREDITS.md">Credits</a>.</sub>
 
-### How Bolt found the answer in 133 bytes
-
-I wanted to know whether Bolt needed an extra tool to keep huge logs out of its working memory. I gave two agents the same question and let them design the experiment separately.
-
-Maverick wanted to bury one important detail in a hundred kilobytes of noise. Sprocket wanted to replay ten real assignments, including four small ones where the tool should make no difference.
-
-I took Maverick's idea and gave Bolt a 128,553-byte log. Before installing anything, I wanted to see what it could do with the tools already on my PC.
-
-On the first run, Bolt piped the output through `grep`. **It found the right answer in 133 bytes.** On the second, it saved the full log to disk and searched the copy. Same answer, 214 bytes, and I still had the original if I wanted to check.
-
-That settled it for this job. I kept the simpler setup and built a [counter you can run yourself](tool-output.mjs) to see how much text the agents bring back on real assignments.
-
 ## Who gets the graphics card?
 
-My PC has one RTX 4070 Ti SUPER with 16 GB of video memory, next to a Ryzen 7 5700X3D and 32 GB of DDR4-3200 RAM. I use it for games, streaming with OBS, editing video in Premiere and running AI models. Bolt uses it to write code, Warden to review it and Goblin to research.
+My PC has one RTX 4070 Ti SUPER with 16 GB of video memory, next to a Ryzen 7 5700X3D and 32 GB of DDR4-3200 RAM. I use it for games, streaming with OBS, editing video in Premiere and running AI models. Bolt (Qwen 4) uses it to write code, Warden (Gemma 4) to review it and Goblin (Qwen 4) to research.
 
 Switching models can take longer than answering the question. I built a lock so only one agent can use the card at a time. If Bolt is coding and I message Minimark, a cloud model answers me while Bolt keeps working.
 
 I tuned both sides of that handoff. On the PC, a larger batch cut Qwen’s speed to less than a third in my tests. In the cloud, Minimark sets each free model’s timeout to three times its recent 90th-percentile response time.
 
 I also gave the PC two modes. I can stream myself coding with the team still working in the cloud. When I play a game, the heavy background jobs stop and the board stays online.
-
-### What a $7.89 bill told me
-
-My first spending report showed that most of the $7.89 I’d spent on DeepSeek came from hours when the GPU was sitting idle. I’d left OBS open. My code saw the process and assumed I was live.
-
-Now, when I’m away, Homebase checks whether OBS is actually streaming, recording, running the replay buffer or using the virtual camera. If OBS is just sitting there, the team gets the card back.
 
 ## Scripts do the facts, models do the words
 
@@ -114,7 +96,7 @@ The second job spread 15 checks across three files. The models had to fix a CSV 
 | MiMo-V2.6-Flash | pass | 335 s, then 287 s |
 | Nemotron 3.5 Lightning | fail | 302 s |
 
-Big Pickle and MiMo both did the job twice. One took about a minute to a minute and a half. The other took about five minutes each time. Every worker waiting for the manager pays for that difference in time. I moved Foreman to Big Pickle and kept Sprocket on DeepSeek Flash, the fastest in this trial.
+Big Pickle and MiMo both did the job twice. One took about a minute to a minute and a half. The other took about five minutes each time. Every worker waiting for the manager pays for that difference in time. I moved Foreman to Big Pickle. I kept Sprocket (DeepSeek V4.1 Flash) on the fastest model in the trial.
 
 I use those results to pick a starting model for each job. Then I track how the workers do on real assignments.
 
@@ -126,7 +108,7 @@ I use those results to pick a starting model for each job. Then I track how the 
 
 ![Each row shows the agent, the model it starts with and the backup provider.](img/04-fallback.svg)
 
-For Rook and Luna I wanted to keep the same tools and instructions even if I ran out of Claude usage halfway through the evening. A small wrapper around Claude Code catches a quota error and retries the prompt through a local proxy. The proxy sends it to MiMo on OpenRouter using the message format the client already speaks.
+For Rook and Luna (Claude Opus), I wanted to keep the same tools and instructions even if I ran out of Claude usage halfway through the evening. A small wrapper around Claude Code catches a quota error and retries the prompt through a local proxy. The proxy sends it to MiMo on OpenRouter using the message format the client already speaks.
 
 That solves one of the problems that sent me looking for a better coding client in the first place. I can change the model doing a job without having to move the job into another chat myself.
 
