@@ -100,17 +100,11 @@ The plan seats use the most interesting link. Rook and Luna call a small wrapper
 
 ## Cost
 
-Claude Code logs every model call with its token counts, so I priced my own use at Anthropic's API list prices. The logs hold 200,277 calls from July to December 2026.
+Claude Code logs every model call with its token counts, so I priced 200,277 logged calls from July to December at Anthropic's API list prices.
 
-| | October, before the stack | 1 to 12 December, with the stack |
-|---|---|---|
-| Claude use at API list prices | $12,660 | $1,589 |
-| Days with Claude use | 24 | 13 |
-| List-price value per day | $528 | $122 |
+![Claude use at API list prices: $12,660 in October, $5,543 in November, $4,105 projected for December](img/07-cost-projection.svg)
 
-Everything in October went through Claude, most of it on Opus. Paid at list prices, that month would have cost about $12,700; November, about $5,500. With the company and the free models taking routine work, the list-price value of my Claude use per day fell 77% from October to December.
-
-The metered side stays small: $2.29 on OpenRouter since that key was made on 10 December, and $7.89 of DeepSeek in the first week the report covered. Most of the cost is the cache: in October, 62% of the list-price total was cache reads, 33% was cache writes and under 5% was output, so a long session on a large codebase costs far more than its few output tokens suggest.
+October was the last month before the stack, with nearly everything on Opus. December is projected from its first 12 days. Per day of use, the list-price value fell 77%: from $528 to $122. Metered spend stays small: $2.29 on OpenRouter since 10 December, and $7.89 of DeepSeek in the first reported week.
 
 ![The Monday model check feeds a review by Rook, and I decide](img/05-weekly-loop.svg)
 

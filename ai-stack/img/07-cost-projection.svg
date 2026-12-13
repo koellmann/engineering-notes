@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 312" width="960" height="312" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="960" height="312" rx="14" fill="#fafaf7"/>
+  <text x="40" y="46" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">CLAUDE USE AT API LIST PRICES, PER MONTH</text>
+  <line x1="150" y1="268" x2="810" y2="268" stroke="#c9c9c0" stroke-width="1"/>
+  <path d="M190 268 V96.0 Q190 92.0 194 92.0 H306 Q310 92.0 310 96.0 V268 Z" fill="#6b46c1"/>
+  <text x="250.0" y="82.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1d1d1f">$12,660</text>
+  <text x="250.0" y="292" text-anchor="middle" font-size="13" fill="#6b6b6b">October</text>
+  <path d="M420 268 V194.94091627172196 Q420 190.94091627172196 424 190.94091627172196 H536 Q540 190.94091627172196 540 194.94091627172196 V268 Z" fill="#6b46c1"/>
+  <text x="480.0" y="180.9" text-anchor="middle" font-size="16" font-weight="700" fill="#1d1d1f">$5,543</text>
+  <text x="480.0" y="292" text-anchor="middle" font-size="13" fill="#6b6b6b">November</text>
+  <path d="M650.75 243.9096366508689 V214.93206951026855 Q650.75 211.68206951026855 654 211.68206951026855 H766 Q769.25 211.68206951026855 769.25 214.93206951026855 V243.9096366508689 Z" fill="#efeafb" stroke="#6b46c1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="650" y="245.9" width="120" height="22.1" fill="#6b46c1"/>
+  <text x="710.0" y="200.9" text-anchor="middle" font-size="16" font-weight="700" fill="#1d1d1f">$4,105</text>
+  <text x="710.0" y="292" text-anchor="middle" font-size="13" fill="#6b6b6b">December</text>
+  <text x="784" y="232.4" font-size="12.5" fill="#6b6b6b">projected</text>
+  <text x="784" y="261.0" font-size="12.5" fill="#6b6b6b">$1,589 to 12 Dec</text>
+  <text x="920" y="46" text-anchor="end" font-size="15" font-weight="700" fill="#2f855a">−68% from October</text>
+</svg>
