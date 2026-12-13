@@ -104,7 +104,7 @@ Claude Code logs every model call with its token counts, so I priced 200,277 log
 
 ![Claude use at API list prices: $12,660 in October before the stack, $4,105 projected for December with it](img/07-cost-projection.svg)
 
-October was the last month before the stack, with nearly everything on Opus. December is projected from its first 12 days. That is 3.1 times cheaper per month, and 4.3 times cheaper per day of use: $528 before, $122 now. Metered spend stays small: $2.29 on OpenRouter since 10 December, and $7.89 of DeepSeek in the first reported week.
+October was the last month before the stack, with nearly everything on Opus. December is projected from its first 12 days. That is 3.1 times cheaper per month, and 4.3 times cheaper per day of use: $528 before, $122 now. The bars price the work at list rates. What I actually pay per token, for DeepSeek and OpenRouter, comes to about $40 for December.
 
 ![The Monday model check feeds a review by Rook, and I decide](img/05-weekly-loop.svg)
 
