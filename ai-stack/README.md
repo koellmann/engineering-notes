@@ -43,7 +43,7 @@ I can follow the work from my phone. Creating a new company is one of the few th
 
 **Maverick** (MiMo V2.6 Flash) gets the same brief as the rest of the team when I want a genuinely different approach. I leave out the plan we’re already leaning toward.
 
-<sub>Portraits: Diablo 2 iconset by <a href="https://www.iconarchive.com/show/diablo-2-icons-by-topicons.html">Topicons</a> (Juan Manzano), free for non-commercial use and not covered by this repository's MIT licence. <a href="img/agents/CREDITS.md">Credits</a>.</sub>
+<sub>Portraits adapted from the Diablo 2 iconset by <a href="https://www.iconarchive.com/show/diablo-2-icons-by-topicons.html">Topicons</a> (Juan Manzano), free for non-commercial use and not covered by this repository's MIT licence. <a href="img/agents/CREDITS.md">Credits</a>.</sub>
 
 ## Who gets the graphics card?
 
