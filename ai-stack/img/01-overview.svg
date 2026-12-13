@@ -53,7 +53,7 @@
 
   <!-- local -->
   <rect x="40" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#2f855a" stroke-width="1.5"/>
-  <rect x="40" y="406" width="205" height="6" rx="3" fill="#2f855a"/>
+  <path d="M41.61 412 A12 12 0 0 1 52 406 H233 A12 12 0 0 1 243.39 412 Z" fill="#2f855a"/>
   <text x="56" y="438" font-size="15" font-weight="700" fill="#22543d">Local GPU</text>
   <rect x="197" y="424" width="34" height="20" rx="10" fill="#2f855a"/>
   <text x="214" y="438" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">$0</text>
@@ -66,7 +66,7 @@
 
   <!-- free cloud -->
   <rect x="265" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="1.5"/>
-  <rect x="265" y="406" width="205" height="6" rx="3" fill="#2b6cb0"/>
+  <path d="M266.61 412 A12 12 0 0 1 277 406 H458 A12 12 0 0 1 468.39 412 Z" fill="#2b6cb0"/>
   <text x="281" y="438" font-size="15" font-weight="700" fill="#1a365d">Free cloud</text>
   <rect x="422" y="424" width="34" height="20" rx="10" fill="#2b6cb0"/>
   <text x="439" y="438" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">$0</text>
@@ -80,7 +80,7 @@
 
   <!-- cheap paid -->
   <rect x="490" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
-  <rect x="490" y="406" width="205" height="6" rx="3" fill="#b7791f"/>
+  <path d="M491.61 412 A12 12 0 0 1 502 406 H683 A12 12 0 0 1 693.39 412 Z" fill="#b7791f"/>
   <text x="506" y="438" font-size="15" font-weight="700" fill="#744210">Cheap paid</text>
   <rect x="628" y="424" width="52" height="20" rx="10" fill="#b7791f"/>
   <text x="654" y="438" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">cents</text>
@@ -92,7 +92,7 @@
 
   <!-- plan seats -->
   <rect x="715" y="406" width="205" height="148" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
-  <rect x="715" y="406" width="205" height="6" rx="3" fill="#6b46c1"/>
+  <path d="M716.61 412 A12 12 0 0 1 727 406 H908 A12 12 0 0 1 918.39 412 Z" fill="#6b46c1"/>
   <text x="731" y="438" font-size="15" font-weight="700" fill="#44337a">Plan seats</text>
   <rect x="842" y="424" width="64" height="20" rx="10" fill="#6b46c1"/>
   <text x="874" y="438" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">monthly</text>

@@ -2,21 +2,21 @@
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
   <rect width="960" height="250" rx="14" fill="#fafaf7"/>
   <rect x="40" y="40" width="240" height="170" rx="12" fill="#fff" stroke="#4a5568" stroke-width="1.5"/>
-  <rect x="40" y="40" width="240" height="6" rx="3" fill="#4a5568"/>
+  <path d="M41.61 46 A12 12 0 0 1 52 40 H268 A12 12 0 0 1 278.39 46 Z" fill="#4a5568"/>
   <text x="60" y="76" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">MONDAY, 9 AM</text>
   <text x="60" y="102" font-size="17" font-weight="700" fill="#1d1d1f">Model check</text>
   <circle cx="65" cy="131" r="3" fill="#4a5568"/><text x="76" y="136" font-size="13" fill="#1d1d1f">coding test per free model</text>
   <circle cx="65" cy="155" r="3" fill="#4a5568"/><text x="76" y="160" font-size="13" fill="#1d1d1f">price and version changes</text>
   <circle cx="65" cy="179" r="3" fill="#4a5568"/><text x="76" y="184" font-size="13" fill="#1d1d1f">spend by agent and lane</text>
   <rect x="360" y="40" width="240" height="170" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
-  <rect x="360" y="40" width="240" height="6" rx="3" fill="#6b46c1"/>
+  <path d="M361.61 46 A12 12 0 0 1 372 40 H588 A12 12 0 0 1 598.39 46 Z" fill="#6b46c1"/>
   <text x="380" y="76" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">ROOK</text>
   <text x="380" y="102" font-size="17" font-weight="700" fill="#1d1d1f">Weekly review</text>
   <circle cx="385" cy="131" r="3" fill="#6b46c1"/><text x="396" y="136" font-size="13" fill="#1d1d1f">biggest costs</text>
   <circle cx="385" cy="155" r="3" fill="#6b46c1"/><text x="396" y="160" font-size="13" fill="#1d1d1f">models to move</text>
   <circle cx="385" cy="179" r="3" fill="#6b46c1"/><text x="396" y="184" font-size="13" fill="#1d1d1f">one to three savings</text>
   <rect x="680" y="40" width="240" height="170" rx="12" fill="#fff" stroke="#1d1d1f" stroke-width="1.5"/>
-  <rect x="680" y="40" width="240" height="6" rx="3" fill="#1d1d1f"/>
+  <path d="M681.61 46 A12 12 0 0 1 692 40 H908 A12 12 0 0 1 918.39 46 Z" fill="#1d1d1f"/>
   <text x="700" y="76" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">ME</text>
   <text x="700" y="102" font-size="17" font-weight="700" fill="#1d1d1f">Decision</text>
   <circle cx="705" cy="131" r="3" fill="#1d1d1f"/><text x="716" y="136" font-size="13" fill="#1d1d1f">swap a model</text>

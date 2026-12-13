@@ -4,7 +4,7 @@
 
 I have one computer. Its RTX 4070 Ti SUPER with 16 GB also runs my games, OBS, and Premiere. I pay for a Claude plan and a ChatGPT plan, and I have a pay-per-token OpenRouter key and a DeepSeek key.
 
-Each model is good at something different. Claude plans and reviews well, Codex gives a strong second opinion, and cheap models handle volume. Using them together by hand meant moving context between chat windows, so the first goal was to make the hand-offs part of the system.
+Each model is good at something different. Claude plans and reviews well, Codex gives a strong second opinion, and cheap models handle volume. Using them together by hand meant moving context between chat windows, so the first goal was to make the hand-offs part of the system. The result is two pieces: Minimark, an assistant I wrote, and a ten-agent company that runs on [Paperclip](https://github.com/paperclipai/paperclip), an open-source tool for running AI agents as a company.
 
 The second goal was cost. Per-call pricing hides where money goes: an uncached prompt or a background job looks the same as useful work until you add it up. So cost had to be measured per lane and reviewed on a schedule, not read off a monthly bill.
 
@@ -22,21 +22,9 @@ Heavy work runs at night. When I am away from the desk, it catches up every two 
 
 ### Code decides who answers
 
-![Four steps from local to plan seats, and what runs in each of the three machine modes](img/03-routing.svg)
+![Four steps from local to plan seats](img/03-routing.svg)
 
 If there has been no keyboard or mouse input for 10 minutes, I am away and the local model answers first. At the desk, where I am waiting for the answer, MiMo-V2.6-Flash on OpenRouter answers first for a fraction of a cent, and DeepSeek Flash takes over if it fails.
-
-I compared routing by privacy with routing by cost. Keeping some folders on the local model sent work to slower or paid seats, and I am fine with hosted models seeing my code and notes, so the stack routes by difficulty and cost. The one data rule is that API keys, passwords, and `.env` files never go into a prompt or a ticket.
-
-### Three machine modes
-
-The card that runs the local model also runs my games and my streams. A tray app gives the machine three modes and switches between them on its own:
-
-- **Normal.** Everything runs, and the local model answers when I am away.
-- **Stream Mode** is for streaming while I code. OBS opening or going live turns it on. Only the local model stops. The assistant and the team keep working on cloud models, so the stream keeps the GPU and nothing I show on stream goes quiet.
-- **Performance Mode** is for games. When the GPU averages more than 60% for two minutes in Stream Mode, the tray moves to Performance Mode and pauses the assistant too. The team keeps working in the cloud. When the game ends and the GPU drops under 25%, the tray goes back to Stream Mode.
-
-The tray reads the OBS log to tell "live" from "just open". With OBS open but idle and me away from the desk, the machine goes back to Normal and the local model gets the card.
 
 ### Models write, code publishes
 
@@ -48,9 +36,11 @@ The split follows what models are reliable at. Language models are good at choos
 
 ![A correction becomes a test, three drafts compete, and only a draft that keeps every old test is saved](img/06-learning-loop.svg)
 
-A correction is a training example: my question, the wrong answer, and what was right. Code turns it into a test and adds rewordings of the question, so a lesson that only memorizes one sentence does not pass.
+When the assistant gets something wrong, I tell it. That correction is saved as a training example: my question, the wrong answer, and what was right. The assistant does not learn by changing its model. It learns by adding a short lesson to its instructions, a plain-text file it reads before every answer.
 
-When a new correction comes in, the assistant takes the whole test set. Each failing answer goes back to the model that writes lessons, with what the assistant said and the grader's reason, the same way [GEPA](https://arxiv.org/abs/2507.19457) reflects on traces to improve a prompt. It writes three rival lessons, Claude approves each one against the evidence, and the best one has to pass the whole set. A draft is saved only if the total score holds and no test that passed before slips.
+A lesson can go wrong too. A rule written to fix today's mistake can break an answer that was right last week. So every saved correction becomes a test, with rewordings of the question so a lesson that only memorizes one sentence does not pass, and a new lesson is kept only if the assistant still passes the tests from every earlier correction.
+
+The lessons are written with the method from [GEPA](https://arxiv.org/abs/2507.19457), a 2025 paper on improving prompts without retraining a model. Instead of a numeric score alone, a model reads each failed attempt in plain language: the question, the answer, and why the grader marked it wrong. It then writes a better version of the prompt, and only versions that score better on the tests survive. Here, each failing answer goes to the model that writes lessons, with the grader's reason. It writes three rival lessons, Claude checks each one against the evidence, and the best one has to pass the whole test set. A draft is saved only if the total score holds and no test that passed before slips.
 
 Once a week the loop works again on any test that still fails, and takes every lesson out in turn and reruns the tests, which shows the lessons nothing depends on. Everything lives in Markdown and JSON files under git. There is no database and no vector store.
 
@@ -120,7 +110,7 @@ I never copy context between chat windows. When I tell an agent to give a job to
 
 Nothing has a budget cap. Instead, a plain script runs every Monday. It gives every free model the coding task, records price and version changes, and adds up the week's spend: Paperclip by agent, the assistant by lane, and DeepSeek by balance. Rook reads that report on its next normal run and writes a review with the biggest costs, models to move, free models to adopt or drop, and one to three concrete savings. I decide what changes.
 
-The first report already drove a decision. Its per-lane breakdown showed that most of the week's $7.89 of DeepSeek came from hours when the GPU was idle but counted as busy because OBS was open. So the machine modes read the OBS log and close the local step only while OBS is streaming or recording, and that work now runs locally for free.
+The first report already drove a decision. Its per-lane breakdown showed that most of the week's $7.89 of DeepSeek came from hours when the GPU was idle but counted as busy because OBS was open. Now the GPU counts as busy only while OBS is streaming or recording, and that work runs locally for free.
 
 ## Decisions from testing
 
