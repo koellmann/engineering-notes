@@ -108,7 +108,7 @@ Claude Code logs every model call with its token counts, so I priced my own use 
 | Days with Claude use | 24 | 13 |
 | List-price value per day | $528 | $122 |
 
-Everything in October went through Claude, most of it on Opus. Paid at list prices, that month would have cost about $12,700; November, about $5,500. I paid a flat Claude Max 5x plan instead, which cost less than 2% of that list price. With the company and the free models taking routine work, the list-price value of my Claude use per day fell 77% from October to December, which leaves the plan's limits free for the hard work.
+Everything in October went through Claude, most of it on Opus. Paid at list prices, that month would have cost about $12,700; November, about $5,500. With the company and the free models taking routine work, the list-price value of my Claude use per day fell 77% from October to December.
 
 The metered side stays small: $2.29 on OpenRouter since that key was made on 10 December, and $7.89 of DeepSeek in the first week the report covered. Most of the cost is the cache: in October, 62% of the list-price total was cache reads, 33% was cache writes and under 5% was output, so a long session on a large codebase costs far more than its few output tokens suggest.
 
