@@ -4,7 +4,7 @@
   <g stroke="#4a5568" stroke-width="1.5" fill="none">
     <path d="M480 124 L480 168"/>
     <path d="M480 262 L480 290 M106 290 L854 290"/>
-    <path d="M106 290 L106 316 M256 290 L256 316 M405 290 L405 316 M555 290 L555 316 M704 290 L704 316 M854 290 L854 316"/>
+    <path d="M106 290 L106 316 M256 290 L256 316 M405 290 L405 316 M555 290 L555 316 M854 290 L854 316"/>
     <path d="M600 84 L640 84" stroke-dasharray="5 4"/>
   </g>
   <rect x="360" y="30" width="240" height="94" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
@@ -57,10 +57,9 @@
   <text x="555" y="366" text-anchor="middle" font-size="13" fill="#6b6b6b">reviewer</text>
   <rect x="517" y="374" width="76" height="24" rx="12" fill="#e6f4ea"/>
   <text x="555" y="391" text-anchor="middle" font-size="12.5" font-weight="600" fill="#22543d">Gemma 4</text>
-  <rect x="638" y="316" width="132" height="94" rx="12" fill="#fff" stroke="#2f855a" stroke-width="1.5"/>
-  <path d="M639.61 322 A12 12 0 0 1 650 316 H758 A12 12 0 0 1 768.39 322 Z" fill="#2f855a"/>
+  <rect x="638" y="316" width="132" height="94" rx="12" fill="#fff" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="5 4"/>
   <text x="704" y="346" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1d1f">Goblin</text>
-  <text x="704" y="366" text-anchor="middle" font-size="13" fill="#6b6b6b">uncensored</text>
+  <text x="704" y="366" text-anchor="middle" font-size="13" fill="#6b6b6b">my consultant</text>
   <rect x="670" y="374" width="69" height="24" rx="12" fill="#e6f4ea"/>
   <text x="704" y="391" text-anchor="middle" font-size="12.5" font-weight="600" fill="#22543d">Qwen 4</text>
   <rect x="788" y="316" width="132" height="94" rx="12" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
