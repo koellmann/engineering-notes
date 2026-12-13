@@ -2,19 +2,17 @@
 
 *AI stack · Build note · 12 December 2026*
 
-I tried just about every AI coding client and agent manager I could get my hands on. Somehow I always ended up with the same job. I was the guy in between.
+I build games, make tools for streamers and run my own streams. I often start a change on my PC, check the work from my phone and come back to the code a few days later.
 
-One agent knew why I wanted a change. Another had written the code. A third had spotted a problem with it. I was the only one who knew the whole story. Every time I switched windows, I had to tell it again.
+I tried just about every AI coding client and agent manager I could find. One agent knew why I wanted a change. Another had written the code. A third had reviewed it. I was the guy in between, carrying the story from one chat to the next.
 
-I build games, make tools for streamers and run my own streams. By the time I get back to a project, I need to know where I left it, what changed while I was away and which decisions still need me. Multiply that by every project I have going at once and you get a pretty good idea of why I kept trying new tools.
-
-I liked parts of a lot of those tools. None of them took over the job I needed help with most. So I built that part myself.
+So I made the ticket the one place where the whole story lives. The request, the handoffs, the work and the evidence that it works all travel together.
 
 Today I have two ways into that same work. **Minimark** is the assistant I talk to on Discord. It reads my project notes, checks my calendar, follows changes in my code and can give work to the team. **The company** is ten AI agents with different jobs. They share a board in [Paperclip](https://github.com/paperclipai/paperclip), an open-source project that supplies the tickets, assignments and machinery for waking agents up.
 
 I built the software that picks an available worker, coordinates the handoffs and brings the finished work back to my phone. I still use the same PC to stream and play games.
 
-![How my phone, coding desk and team board share local and cloud models](img/01-overview.svg)
+![How my phone, coding tools and team board share local and cloud models](img/01-overview.svg)
 
 ## What ten agents actually do
 
@@ -53,37 +51,41 @@ My PC has one RTX 4070 Ti SUPER with 16 GB of video memory, next to a Ryzen 7 57
 
 Switching models can take longer than answering the question. I built a lock so only one agent can use the card at a time. If Bolt is coding and I message Minimark, a cloud model answers me while Bolt keeps working.
 
-I tuned both sides of that handoff. On the PC, a larger batch cut Qwen’s speed to less than a third in my tests. In the cloud, Minimark sets each free model’s timeout to three times its recent 90th-percentile response time.
+The same rule applies to timeouts. Each free cloud model gets three times its recent 90th-percentile response time. That gives a slower model room to finish while letting Minimark switch quickly when a usually fast one stalls.
 
 I also gave the PC two modes. I can stream myself coding with the team still working in the cloud. When I play a game, the heavy background jobs stop and the board stays online.
 
 ## Scripts do the facts, models do the words
 
-Every night, Minimark puts together a briefing on my projects. What moved? What’s stuck? What’s due next?
+The nightly briefing has to answer three questions. What moved? What’s stuck? What’s due next?
 
-I tested ten of my own tasks across four models. Three of them treated an example inside an HTML comment as live project data. I fixed all three in one place by stripping comments before the models saw the text.
+I split the work according to what I can verify. A script reads the repositories and project notes, strips HTML comments, calculates deadlines and checks that each source supplied the expected data.
 
-That’s how I divide the work now. A script reads the repositories and notes, calculates deadlines and prepares the figures. The model decides what deserves my attention. A second local model checks the draft against the source material.
+Minimark decides which changes deserve my attention and writes the briefing. A second local model checks the draft against the source material.
 
-I also check that each source actually produced the data I expected. A script can exit successfully and still leave a hole in tomorrow’s briefing.
+That division makes it easy to change models. The dates and figures stay the same whichever model writes the summary.
 
 ## How Minimark learns from one correction
 
-If I correct Minimark on my phone today, I want the lesson to stick even if I change models tomorrow.
+When I correct Minimark on my phone, the correction becomes a test case. I include rewordings so the test measures whether Minimark can handle the same request phrased another way.
 
 I borrowed an idea from [GEPA](https://arxiv.org/abs/2507.19457). The model writing a better instruction gets to read the grader’s explanation of *why* the answer fell short. That gives it something specific to change.
 
 ![My correction becomes a test. Three lessons compete. The winner must fix the answer and preserve earlier results.](img/06-learning-loop.svg)
 
-What gets saved is a short instruction I can read, compare and undo in Git. Once a week I take lessons out one at a time and rerun the tests to see which ones still earn their place.
+Three versions of the instruction compete. To qualify, a revision has to fix the original answer without lowering any earlier test score. I keep the winning instruction in Git, where I can compare versions or undo a change. Each week I remove lessons one at a time and rerun the tests to see which ones still help.
 
 ## Picking a model for the job
 
-I gave ten free coding models on opencode Zen the same small function to write. All ten passed all seven checks. I'd learned almost nothing about which one to put in charge of a queue of work.
+Start with the decision the agent has to make and who waits for it. Foreman coordinates several workers, so a minute spent assigning work can delay the whole team. For a reviewer, I care more about whether it catches a mistake the author missed.
 
-The second job spread 15 checks across three files. The models had to fix a CSV parser, build a report on top of it and implement a cache that expires old entries. I used the same command-line client the workers use on real tickets.
+For coding work, I use a task with a clear finish line. Run each model through the same client the team uses, check the result with the same command and compare elapsed time among the models that pass. Then check whether that advantage holds on real tickets. A fast first attempt can cost more time if someone has to redo it.
 
-| Model | Second task | Time |
+### Example from December 2026
+
+This snapshot covers ten free models on OpenCode Zen. The task spans three files. Fix a CSV parser, use its output to build a report and add a cache that expires old entries. The same 15 checks determine whether each solution works.
+
+| Model | Result | Elapsed time |
 |---|---|---|
 | DeepSeek V4.1 Flash | pass | 29 s |
 | Big Pickle | pass | 55 s, then 100 s |
@@ -96,9 +98,7 @@ The second job spread 15 checks across three files. The models had to fix a CSV 
 | MiMo-V2.6-Flash | pass | 335 s, then 287 s |
 | Nemotron 3.5 Lightning | fail | 302 s |
 
-Big Pickle and MiMo both did the job twice. One took about a minute to a minute and a half. The other took about five minutes each time. Every worker waiting for the manager pays for that difference in time. I moved Foreman to Big Pickle. I kept Sprocket (DeepSeek V4.1 Flash) on the fastest model in the trial.
-
-I use those results to pick a starting model for each job. Then I track how the workers do on real assignments.
+Big Pickle and MiMo passed twice. Even Big Pickle’s slower run finished more than three minutes ahead of MiMo’s faster one. That made Big Pickle a good starting point for Foreman. Sprocket (DeepSeek V4.1 Flash) handles small coding jobs. Its 29-second run was the fastest in this snapshot.
 
 ![The four options for running a job, from the local GPU to subscription plans](img/03-routing.svg)
 
@@ -108,9 +108,9 @@ I use those results to pick a starting model for each job. Then I track how the 
 
 ![Each row shows the agent, the model it starts with and the backup provider.](img/04-fallback.svg)
 
-For Rook and Luna (Claude Opus), I wanted to keep the same tools and instructions even if I ran out of Claude usage halfway through the evening. A small wrapper around Claude Code catches a quota error and retries the prompt through a local proxy. The proxy sends it to MiMo on OpenRouter using the message format the client already speaks.
+Rook and Luna (Claude Opus) use a small wrapper around Claude Code. If the plan reaches its usage limit, the wrapper retries the request through a local proxy. The proxy sends it to MiMo on OpenRouter in the format the client already speaks.
 
-That solves one of the problems that sent me looking for a better coding client in the first place. I can change the model doing a job without having to move the job into another chat myself.
+The worker keeps the same tools, instructions and ticket through the switch.
 
 ## What it costs to run
 
@@ -144,18 +144,18 @@ In December, **60% of the team's runs used either my GPU or a free cloud model.*
 | Claude and ChatGPT plans | 27% |
 | Metered APIs | 13% |
 
-I built a weekly report so I can see which jobs actually need a paid model. It groups spending by provider and flags calls that came back without a price.
+The weekly report groups spending by provider and flags calls with missing prices. It also tracks model versions and prices alongside the results of the coding exercise.
 
-![The Monday check feeds a review by Rook. I decide which models to change.](img/05-weekly-loop.svg)
+![Rook reviews the weekly results and recommends model changes. I make the final decision.](img/05-weekly-loop.svg)
 
-I scheduled the expanded check for Mondays at 9 a.m. It repeats the coding exercise and collects price and version changes. Rook reviews the results and recommends changes. I decide which ones to make.
+Rook recommends changes. I use the results from real tickets to decide whether to switch.
 
-## What I got back
+## Picking up a project again
 
-I used to spend the first hour back at my desk piecing together what I’d asked for, what had changed and which window had the answer.
+When I return to a game after a week of working on streaming tools, I start with the last ticket.
 
-Now I can open one ticket on my phone and see the original request, who picked it up, what they changed and the result of the check. If I disagree, I can leave the correction right there.
+From my phone I can see what I asked for, who picked it up, what changed and which checks passed. If I want something done differently, I leave the correction right there.
 
-I built the whole thing on the same PC I use to play games. When I sit down at it now, I get to pick up where I left off.
+The next agent starts with that same history. That’s the part I used to carry around in my head.
 
 [All build notes](../)

@@ -3,7 +3,8 @@
 <text x="105" y="36" font-size="16" font-weight="700" fill="#536170">WHO</text>
 <text x="371" y="36" font-size="16" font-weight="700" fill="#536170">FIRST CHOICE</text>
 <text x="759" y="36" font-size="16" font-weight="700" fill="#536170">BACKUP</text>
-<text x="105" y="92" font-size="18" font-weight="650" fill="#23282c">Minimark · desk</text>
+<text x="105" y="82" font-size="18" font-weight="650" fill="#23282c">Minimark</text>
+<text x="105" y="103" font-size="15" fill="#536170">I’m using the PC</text>
 <text x="556" y="93" font-size="26" font-weight="500" fill="#23282c">→</text>
 <rect x="212" y="53" width="318" height="65" rx="10" fill="#e4effc"/>
 <text x="371" y="80" font-size="18" font-weight="650" fill="#1a426d">Nemotron</text>
@@ -11,7 +12,8 @@
 <rect x="582" y="53" width="354" height="65" rx="10" fill="#fff0d7"/>
 <text x="759" y="80" font-size="18" font-weight="650" fill="#75420e">MiMo Flash → DeepSeek Flash</text>
 <text x="759" y="103" font-size="16" font-weight="500" fill="#75420e">OpenRouter → DeepSeek API · metered</text>
-<text x="105" y="169" font-size="18" font-weight="650" fill="#23282c">Minimark · away</text>
+<text x="105" y="159" font-size="18" font-weight="650" fill="#23282c">Minimark</text>
+<text x="105" y="180" font-size="15" fill="#536170">I’m away</text>
 <text x="556" y="170" font-size="26" font-weight="500" fill="#23282c">→</text>
 <rect x="212" y="130" width="318" height="65" rx="10" fill="#e6f3e9"/>
 <text x="371" y="157" font-size="18" font-weight="650" fill="#276749">Qwen 4</text>

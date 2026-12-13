@@ -3,7 +3,7 @@
   <rect width="960" height="250" rx="14" fill="#fafaf7"/>
   <rect x="40" y="40" width="240" height="170" rx="12" fill="#fff" stroke="#4a5568" stroke-width="1.5"/>
   <path d="M41.61 46 A12 12 0 0 1 52 40 H268 A12 12 0 0 1 278.39 46 Z" fill="#4a5568"/>
-  <text x="60" y="76" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">MONDAY, 9 AM</text>
+  <text x="60" y="76" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">WEEKLY</text>
   <text x="60" y="102" font-size="17" font-weight="700" fill="#1d1d1f">Model check</text>
   <circle cx="65" cy="131" r="3" fill="#4a5568"/><text x="76" y="136" font-size="13" fill="#1d1d1f">coding test per free model</text>
   <circle cx="65" cy="155" r="3" fill="#4a5568"/><text x="76" y="160" font-size="13" fill="#1d1d1f">price and version changes</text>
