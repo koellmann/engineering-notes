@@ -2,76 +2,147 @@
 
 *AI stack · Build note · 12 December 2026*
 
-I have one computer. Its RTX 4070 Ti SUPER with 16 GB also runs my games, OBS, and Premiere. I pay for a Claude plan and a ChatGPT plan, and I have a pay-per-token OpenRouter key and a DeepSeek key.
+I tried just about every AI coding client and agent manager I could get my hands on. Somehow I always ended up with the same job. I was the guy in between.
 
-Each model is good at something different. Claude plans and reviews well, Codex gives a strong second opinion, and cheap models handle volume. Using them together by hand meant moving context between chat windows, so the first goal was to make the hand-offs part of the system. The result is two pieces: Minimark, an assistant I wrote, and a ten-agent company that runs on [Paperclip](https://github.com/paperclipai/paperclip), an open-source tool for running AI agents as a company.
+One agent knew why I wanted a change. Another had written the code. A third had spotted a problem with it. I was the only one who knew the whole story. Every time I switched windows, I had to tell it again.
 
-The second goal was cost. Per-call pricing hides where money goes: an uncached prompt or a background job looks the same as useful work until you add it up. So cost had to be measured per lane and reviewed on a schedule, not read off a monthly bill.
+I build games, make tools for streamers and run my own streams. By the time I get back to a project, I need to know where I left it, what changed while I was away and which decisions still need me. Multiply that by every project I have going at once and you get a pretty good idea of why I kept trying new tools.
 
-![Three surfaces on top of four price tiers of models](img/01-overview.svg)
+I liked parts of a lot of those tools. None of them took over the job I needed help with most. So I built that part myself.
 
-## The assistant
+Today I have two ways into that same work. **Minimark** is the assistant I talk to on Discord. It reads my project notes, checks my calendar, follows changes in my code and can give work to the team. **The company** is ten AI agents with different jobs. They share a board in [Paperclip](https://github.com/paperclipai/paperclip), an open-source project that supplies the tickets, assignments and machinery for waking agents up.
 
-Minimark is there all day. It answers me on Discord, reads my notes, tracks projects and deadlines, watches my repos, and summarizes the video links I save.
+I built the parts that decide who gets the work, what happens when they're unavailable, and what evidence comes back to me. I also had to leave enough of the computer free to play a game.
 
-### A local model on a card with other jobs
+![How my phone, coding desk and team board share local and cloud models](img/01-overview.svg)
 
-The local model is a fine-tuned Qwen with 56B parameters in a 2-bit build, run with a 64k-token context. Most of the work was making it live on a card that has other jobs. I tuned it with sweeps over batch size, context length, and draft tokens. The sweeps settled on a small batch, because a larger one cut speed to under a third, and on re-tuning draft tokens for every new build, because the best value moves with the build.
+## What ten agents actually do
 
-Heavy work runs at night. When I am away from the desk, it catches up every two hours.
+Each agent has a name, a job and a set of instructions. I can change the model behind a role. A small job might involve just two.
 
-### Code decides who answers
+I can give Minimark a job from my phone. If I can describe it in one step and say how to check the result, it goes straight to Foreman, the manager. If it spans several files, needs a design decision or lacks a clear check, it goes to Rook, the lead. The reply tells me why.
 
-![Four steps from local to plan seats](img/03-routing.svg)
+Rook can break the job into up to four pieces. Each piece travels with the name of the worker, a backup, a reviewer and a command to check the work. Foreman coordinates the workers. Rook gets the output of the check when it comes time to accept the work.
 
-If there has been no keyboard or mouse input for 10 minutes, I am away and the local model answers first. At the desk, where I am waiting for the answer, free models on OpenRouter answer first: Nemotron 3 Ultra called the right tool in about two seconds when I tested it. If they hit a rate limit, MiMo-V2.6-Flash answers for a fraction of a cent, then DeepSeek Flash. A free model that hits its rate limit sits out until the reset time OpenRouter gives, or for its one-minute window when it gives none. A free model is cut off only when it takes three times longer than 90% of its own recent answers, so the limit follows each model's real speed.
+That last bit matters to me. If I have to open three chat windows to reconstruct what happened, I'm back where I started.
 
-### Scripts do the facts, models do the words
+![How a job moves from Minimark to Rook or Foreman and then to a worker](img/02-company.svg)
 
-Every night Minimark writes me a summary of my projects: what is due, what moved, and what is stuck. A language model is good at deciding what matters and saying it clearly, and bad at exact arithmetic such as counting the days to a deadline. So a script reads the repos and notes first and works out every date and number. The model gets those finished facts and only chooses what to mention and how to say it. No number in the summary comes from the model, and Claude reads the result before it goes out.
-
-I tested this pipeline on ten of my own tasks across four models. Three of the four read an example inside an HTML comment as real data, so the script now strips comments before any model reads a file.
-
-### It learns from corrections
-
-![A correction becomes a test, three drafts compete, and only a draft that keeps every old test is saved](img/06-learning-loop.svg)
-
-When the assistant gets something wrong, I tell it. That correction is saved as a training example: my question, the wrong answer, and what was right. The assistant does not learn by changing its model. It learns by adding a short lesson to its instructions, a plain-text file it reads before every answer.
-
-A lesson can go wrong too. A rule written to fix today's mistake can break an answer that was right last week. So every saved correction becomes a test, with rewordings of the question so a lesson that only memorizes one sentence does not pass, and a new lesson is kept only if the assistant still passes the tests from every earlier correction.
-
-The lessons are written with the method from [GEPA](https://arxiv.org/abs/2507.19457), a 2025 paper on improving prompts without retraining a model. Instead of a numeric score alone, a model reads each failed attempt in plain language: the question, the answer, and why the grader marked it wrong. It then writes a better version of the prompt, and only versions that score better on the tests survive. Here, each failing answer goes to the model that writes lessons, with the grader's reason. It writes three rival lessons, Claude checks each one against the evidence, and the best one has to pass the whole test set. A draft is saved only if the total score holds and no test that passed before slips.
-
-Once a week the loop works again on any test that still fails, and takes every lesson out in turn and reruns the tests, which shows the lessons nothing depends on. Everything lives in Markdown and JSON files under git. There is no database and no vector store.
-
-## The company
-
-[Paperclip](https://github.com/paperclipai/paperclip) gives you an org chart of AI agents, a ticket board, and heartbeats. Each seat is a CLI agent (Claude Code, Codex, or opencode) pointed at one model.
-
-![Rook leads, Foreman manages, the workers below](img/02-company.svg)
+<details>
+<summary>Meet the team and see which model does each job</summary>
 
 <table>
 <tr><td align="center" valign="top" width="20%"><img src="img/agents/rook.png" width="96" height="96" alt="Rook"><br><b>Rook</b><br><sub>Lead: plans, routes, accepts</sub><br><code>Claude Opus</code><br><sub>Claude plan</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/luna.png" width="96" height="96" alt="Luna"><br><b>Luna</b><br><sub>Senior engineer, hard problems</sub><br><code>Claude Opus</code><br><sub>Claude plan</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/atlas.png" width="96" height="96" alt="Atlas"><br><b>Atlas</b><br><sub>Senior engineer, second opinion</sub><br><code>Codex gpt-6.2-sol</code><br><sub>ChatGPT plan</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/foreman.png" width="96" height="96" alt="Foreman"><br><b>Foreman</b><br><sub>Manager: runs packages, reads the checks</sub><br><code>Big Pickle</code><br><sub>free</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/ember.png" width="96" height="96" alt="Ember"><br><b>Ember</b><br><sub>Backup engineer</sub><br><code>DeepSeek V4.1 Flash</code><br><sub>per token</sub></td></tr>
-<tr><td align="center" valign="top" width="20%"><img src="img/agents/sprocket.png" width="96" height="96" alt="Sprocket"><br><b>Sprocket</b><br><sub>Engineer</sub><br><code>DeepSeek V4.1 Flash</code><br><sub>free</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/scout.png" width="96" height="96" alt="Scout"><br><b>Scout</b><br><sub>Research</sub><br><code>Hy4 Flash</code><br><sub>free</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/bolt.png" width="96" height="96" alt="Bolt"><br><b>Bolt</b><br><sub>Engineer</sub><br><code>Qwen 4</code><br><sub>local</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/warden.png" width="96" height="96" alt="Warden"><br><b>Warden</b><br><sub>Reviewer</sub><br><code>Gemma 4</code><br><sub>local</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/goblin.png" width="96" height="96" alt="Goblin"><br><b>Goblin</b><br><sub>Outside consultant, uncensored; only I assign it</sub><br><code>Qwen 4 uncensored</code><br><sub>local</sub></td></tr>
+<tr><td align="center" valign="top" width="20%"><img src="img/agents/sprocket.png" width="96" height="96" alt="Sprocket"><br><b>Sprocket</b><br><sub>Engineer</sub><br><code>DeepSeek V4.1 Flash</code><br><sub>free</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/scout.png" width="96" height="96" alt="Scout"><br><b>Scout</b><br><sub>Research: long, cited reports</sub><br><code>Hy4 Flash</code><br><sub>free</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/bolt.png" width="96" height="96" alt="Bolt"><br><b>Bolt</b><br><sub>Engineer</sub><br><code>Qwen 4</code><br><sub>local</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/warden.png" width="96" height="96" alt="Warden"><br><b>Warden</b><br><sub>Reviewer</sub><br><code>Gemma 4</code><br><sub>local</sub></td><td align="center" valign="top" width="20%"><img src="img/agents/goblin.png" width="96" height="96" alt="Goblin"><br><b>Goblin</b><br><sub>Research: picks its own route, returns only the answer</sub><br><code>Qwen 4</code><br><sub>local</sub></td></tr>
 </table>
 
-A goal goes to Rook, the lead, which runs on Claude Opus through my plan. Rook either does a small job itself or splits it into one to four packages. Each package names a worker, a fallback worker, a check command, and a reviewer. Foreman runs the packages on a free model. Rook accepts a package only on the check's real output, not on a worker saying it is done.
+<sub>Portraits: Diablo 2 iconset by <a href="http://www.topicons.com">Topicons</a> (Juan Manzano), free for non-commercial use and not covered by this repository's MIT licence. <a href="img/agents/CREDITS.md">Credits</a>.</sub>
 
-Not every job needs a plan. When I ask Minimark for something small, one clear step with a check, it sends the ticket straight to Foreman, so it never uses plan quota. Code makes that call, not the chat model: a long brief, more than one step or file, a design choice, or no check to accept on sends the ticket to Rook, and the reply says why. Follow-up notes on a ticket are held and sent as one comment, because every comment wakes the agent.
+</details>
 
-In one run this week I gave the company two small Node modules and a check script to write. The GPU was busy, so Rook left the GPU workers out and gave the job to Sprocket on a free model. `node check.js` exited 0 and Rook closed the ticket. It cost nothing.
+### The job that passed
 
-From 7 to 13 December the company took 95 tickets. Leaving out one ticket that looped before the runaway guard existed, it made 300 agent runs: 32% on my own GPU, 28% on free models, 27% on the plan seats, and 13% on pay-per-token models. So 60% of the runs cost nothing per run.
+I gave the team a small assignment to see the whole handoff work. Write two JavaScript functions, one to count words and one to turn a title into something I could put in a web address. Write a script to check both.
 
-### Choosing the structure
+My graphics card was busy. Rook sent the job to Sprocket on a free cloud model. Sprocket wrote the functions and the checks. Rook ran `node check.js`, got a successful exit and closed the ticket.
 
-I tested two structures. In the first, a routing layer between the lead and the manager picked the model for each job. In the second, the lead plans and routes in one step. Over 36 runs the routing layer added a hand-off and $1.23, and with Opus as the lead it repeated a decision the lead had already made. The company runs on the second structure: Rook plans and routes, Foreman runs the work.
+A closer look at the finished code turned up a surprise. These two titles look identical on screen. The function gives them different web addresses.
 
-### Free models
+| Title | How the last letter of Café is stored | Result |
+|---|---|---|
+| Café au lait 42 | An `e` followed by an accent | `cafe-au-lait-42` |
+| Café au lait 42 | A single `é` | `caf-au-lait-42` |
 
-Free models change every week: new ones appear, and old ones pick up rate limits or disappear. So the free tier is a pool, not a fixed list. Homebase pulls every free model from opencode Zen and OpenRouter and keeps a record for each one: runs, passes, rate-limit errors, and server errors. Three rate-limit errors in a row put a model on a cooldown, and repeated server errors switch it off for a while. A ticket that asks for "a free model" gets the model with the best pass rate that is available at that moment.
+The code keeps the letters a through z and discards the rest. The first spelling leaves an `e` behind. The second loses the whole letter. The worker had even thought to test accented text. It picked the first spelling.
 
-To choose the workers' models, I gave the ten free coding models on opencode Zen the same two tasks, through the same CLI the workers use. The first, a small function with seven checks, could not tell them apart: all ten passed. The second had three files: a CSV parser with a bug to find, a report built on it, and a cache with expiry, with 15 checks.
+The check still passes. If I want those titles to lead to the same page, I need to make that part of the assignment. Giving a reviewer the job of finding a case the author missed is worth more here than asking a second agent to run the same command.
+
+### The ticket with 440 comments
+
+A comment on my board can wake the agent assigned to the ticket. One agent posted a comment without identifying itself as the author. The board treated it as a message from me. The agent woke up, replied, and woke itself up again.
+
+That one ticket collected 440 comments.
+
+Agents now have to identify themselves and the run they belong to. A separate script checks active tickets every ten minutes. If it finds 25 comments in an hour on one ticket, it blocks the ticket and pauses the agent. I also had to change how my own messages work. I can now ask Minimark to hold my follow-up notes. After 30 quiet minutes it sends them together and the agent wakes once.
+
+### The loop the board couldn't see
+
+The comment guard watches the board. A different loop can happen entirely inside one agent's work session.
+
+On 8 December, Bolt kept reading the same sections of three files that handle calendar and email. I counted 1,062 tool results in that run. Only three reached 20,000 bytes. Looking for big results alone would have missed most of the problem.
+
+So I counted how often a tool returned exactly the same text twice in one run. I ignored results smaller than 1,000 bytes so routine acknowledgements wouldn't dominate the count. Each copy after the first counts as a repeat.
+
+**735 results were repeats.** They accounted for 3,993,765 of the 5,067,125 bytes of tool output in that run, about 79%. One 5,713-byte result from `calendar.ts` came back 112 times.
+
+Those are bytes in the tool logs. The client can trim earlier messages, so I can't turn that percentage into a claim about tokens saved. Sometimes a second read is exactly what I want, especially after a change. A hundred identical answers give me a very different place to start debugging.
+
+[Run the counter yourself](tool-output.mjs) with Node.js. I adapted the counting logic from the weekly report and gave it a small example that needs no account or private logs. From this folder, run `node tool-output.mjs --example`. You'll see one large result and four repeats. All four repeats are below the large-output threshold.
+
+## The lore
+
+None of this is true. All of it is canon.
+
+Everyone lives in one tower under my desk: a Ryzen 7 5700X3D, 32 GB of DDR4-3200 RAM in two 16 GB sticks, and one RTX 4070 Ti SUPER with 16 GB of VRAM. Bolt, Warden and Goblin live inside the card and take turns, because 16 GB is a studio apartment. Everyone else commutes in from the cloud.
+
+- **Rook** was chiselled out of the castle wall the day somebody asked "should we even build this?" and nobody had an answer. Iron visor, no visible mouth. It speaks twice per job, once to plan and once to accept, and spends the rest of the time looking like a statue. People assume it's asleep. It isn't.
+- **Foreman** is a cow. Nobody remembers hiring her. She walked in from a field, picked up the clipboard nobody wanted and has been glaring at vague tickets ever since. She runs on a model called Big Pickle and will not be taking questions about that.
+- **Sprocket** has blue war paint, a spiked shoulder pad and a strong opinion that the clever version is also the quick version. Sometimes it is. Warden keeps a list of the other times.
+- **Bolt** is a small, cheerful fire who lives inside the graphics card. He likes things that already exist and gets visibly warmer when someone suggests a new dependency. When he's working, you can hear the fans.
+- **Warden** died years ago and found it did wonders for his patience. Big green head, all brain. He reviews every claim twice and has never once taken "it works on my machine" as evidence. He shares the card with Bolt, and the two of them still don't talk about the hour they spent taking turns loading.
+- **Scout** is an old man with a walking stick who has read the entire internet once and remembers which page he read it on. Ask him anything and he'll answer with a link. He finds the outside world fascinating and doesn't trust anything it said last year.
+- **Ember** is a red, horned demon who looks like the end of the world and is actually the most careful one in the building. He gets paid per token, so he counts them like coins and only spends them where the real bug is. He hates a fix that only hides the symptom.
+- **Atlas** is a pale, silver-haired engineer from the company across the street. He only comes over when I call, and he disagrees with the room on principle. He's right just often enough that I keep inviting him.
+- **Luna** wears a gold circlet nobody gave her and keeps the code tidy enough that next year's me can still read it. When Bolt says "just put it in one file", Luna asks where the second one goes.
+- **Goblin** is a mud-coloured blob with his tongue out who moved up from the basement to the library, mostly to annoy Scout. Tell him what you want, never how to find it. He vanishes, comes back with five lines and a link each, and refuses to say where he went. Scout is still writing footnotes.
+- **Maverick** isn't on the payroll. She turns up with a blonde ponytail and red lipstick when someone asks for a really different idea, says the thing that makes Warden put his pen down, and leaves before anyone can ask her to build it.
+
+## Who gets the graphics card?
+
+My PC has one RTX 4070 Ti SUPER with 16 GB of video memory, next to a Ryzen 7 5700X3D and 32 GB of RAM. I use it for games, streaming with OBS, editing video in Premiere and running AI models. Two of the team members use it too. Bolt writes code and Warden reviews it.
+
+At one point Bolt and Warden spent an hour taking turns loading their models. By the time one was ready to work, the other needed the memory. I had two busy workers and very little work to show for it.
+
+Now one agent gets the card at a time. The next one waits. If I message Minimark while they're using it, a cloud model answers me. Switching local models takes 25 to 30 seconds on my PC. Most cloud replies arrive before the second model would even be ready.
+
+Streaming and gaming turned out to need different rules. When I stream myself coding, I still want the team working. Stream Mode frees the card and keeps the team available through the cloud. Performance Mode stops the heavier background services for a game. I originally stopped the small service that checks access to the team board too. For three hours the connection to my house was up and I still couldn't reach the board. That service now stays running.
+
+### When I'm waiting for an answer
+
+If I haven't touched the keyboard or mouse for ten minutes and the card is available, Minimark tries the local model first. At my desk, it tries free cloud models first. In one of my checks, Nemotron 3 Ultra picked the right tool in about two seconds.
+
+<details>
+<summary>How I set time limits and tuned the local model</summary>
+
+A slow model needs a different deadline from a fast one. Minimark records recent response times for each free chat model. After five answers, it takes the time that nine out of ten answers beat and allows three times that long. If the provider says I've sent too many requests, Minimark waits until the stated reset time before trying that model again. MiMo and DeepSeek are the paid backups.
+
+The local assistant runs a fine-tuned Qwen with 56 billion parameters, stored at two bits per weight, with room for 64,000 tokens of context. In my tuning runs a larger batch cut speed to less than a third. The best number of tokens to predict ahead changed between builds, so I measure it again when I change builds.
+
+</details>
+
+## How I taught Minimark to take a correction
+
+Three out of four models made the same mistake on a set of ten tasks I gave them. They read an example hidden in an HTML comment and treated it as real project data.
+
+I could fix all three by removing the comments before handing over the text. That changed how I divided up the nightly briefing. A script reads my notes and repositories, counts the days to each deadline and prepares the figures. The model picks what deserves my attention. A second local model checks the draft against the source material before it goes into my notes.
+
+Other mistakes depend on what I meant. For those, I wanted to be able to explain something once and have the explanation survive a change of model.
+
+![A correction becomes a test. Three proposed lessons compete against earlier corrections.](img/06-learning-loop.svg)
+
+I save the question, the answer I got and the correction. The system turns that example into a test and asks the question several ways. A proposed lesson goes into a plain-text instruction file that the assistant reads before answering. I can inspect the change in Git and reverse it.
+
+The interesting question is what happens to yesterday's answers. A lesson can fix the latest mistake by making the assistant too cautious on a dozen other questions.
+
+I borrowed an idea from [GEPA](https://arxiv.org/abs/2507.19457). The model writing the lesson gets to read *why* the grader rejected an answer. It proposes three alternatives. Claude checks them against the evidence, then the strongest candidate faces the existing tests. If a previously passing test slips, I keep the old instructions. A weekly pass removes lessons one at a time to see which ones still earn their place.
+
+That loop has its own failure modes. After a Python function moved, the learning script couldn't import it. The nightly log recorded the error 21 times while the larger job kept reaching its finish line. The morning brief could still arrive. From my phone, everything looked normal.
+
+## Picking a model for the job
+
+I gave ten free coding models on opencode Zen the same small function to write. All ten passed all seven checks. I'd learned almost nothing about which one to put in charge of a queue of work.
+
+The second job spread 15 checks across three files. The models had to fix a CSV parser, build a report on top of it and implement a cache that expires old entries. I used the same command-line client the workers use on real tickets.
 
 | Model | Second task | Time |
 |---|---|---|
@@ -86,45 +157,68 @@ To choose the workers' models, I gave the ten free coding models on opencode Zen
 | MiMo-V2.6-Flash | pass | 335 s, then 287 s |
 | Nemotron 3.5 Lightning | fail | 302 s |
 
-Sprocket stays on DeepSeek Flash, the fastest. Scout moved to Hy4 Flash: it reads a million tokens of sources at once, and it draws on a different rate limit than Sprocket. Foreman moved from MiMo to Big Pickle: MiMo passed twice but took about five minutes each time, and a manager that slow holds up every package.
+Big Pickle and MiMo both did the job twice. One took about a minute to a minute and a half. The other took about five minutes each time. Every worker waiting for the manager pays for that difference in time. I moved Foreman to Big Pickle and kept Sprocket on DeepSeek Flash, the fastest in this trial.
 
-The same task now runs on every free model each Monday, and the results feed the pool's pass rates. The workers' models follow the latest results, not this one test.
+Two small tasks make a useful first cut. They tell me very little about how well a model will navigate a codebase I've worked on for a year. I keep the results alongside the outcomes of real runs. Even those need care. On one ticket the manager successfully reported that work was blocked. The worker finished it later. Both runs counted as successes.
 
-### Fallback chains
+### When the first choice is unavailable
 
-![Each seat with its first choice and the seats that take over](img/04-fallback.svg)
+![Examples of how the assistant and workers switch models when the GPU is busy or a provider limits usage](img/04-fallback.svg)
 
-Every seat has a next step, so a quota error at night or a busy GPU never stops work. The order always runs from local to cloud and from cheap to expensive, and never from one local model to another: a model swap on the card takes 25 to 30 seconds, longer than most cloud answers.
+For Rook and Luna I wanted to keep the same tools and instructions even if I ran out of Claude usage halfway through the evening. A small wrapper around Claude Code catches a quota error and retries the prompt through a local proxy. The proxy sends it to MiMo on OpenRouter using the message format the client already speaks.
 
-The plan seats use the most interesting link. Rook and Luna call a small wrapper around the Claude Code CLI. When Claude reports a usage or rate limit, the wrapper reruns the same prompt with the CLI's base URL pointed at a local proxy, which forwards it to MiMo-V2.6-Flash on OpenRouter's Anthropic-compatible endpoint. The CLI, tools, and instructions stay the same; only the model changes for that run.
+That solves one of the problems that sent me looking for a better coding client in the first place. I can change the model doing a job without having to move the job into another chat myself.
 
-## Cost
+## Where the $10,000 figure comes from
 
-Priced at API list rates, the work I run through this stack would cost about $10,000 a month. I pay about $50.
+In October alone, I used more than $10,000 worth of Claude at API list prices. I was on a flat monthly plan.
 
-![AI cost per month: about $10,000 without the stack, about $50 with it](img/07-cost-projection.svg)
+I went back to the Claude Code logs to check whether that number held up. I took October in UTC, counted each message ID and request ID pair once, and priced just the 105,496 Opus 5.5 calls. Here's the arithmetic using [Anthropic's standard API rates](https://platform.claude.com/docs/en/about-claude/pricing) per million tokens.
 
-Local models, free cloud models and cheap per-token APIs take the routine work, and 60% of the company's runs cost nothing at all.
+| October usage | Tokens | Rate per million | List-price value |
+|---|---:|---:|---:|
+| Uncached input | 214,576 | $4.00 | $0.86 |
+| Output | 26,292,818 | $20.00 | $525.86 |
+| Five-minute cache writes | 612,540,371 | $5.00 | $3,062.70 |
+| One-hour cache writes | 75,615,597 | $8.00 | $604.92 |
+| Cache reads | 34,636,339,468 | $0.20 | $6,927.27 |
+| **Opus 5.5 alone** | | | **$11,121.61** |
 
-![The Monday model check feeds a review by Rook, and I decide](img/05-weekly-loop.svg)
+The biggest line is the cheapest one per token. A coding session can reuse the same instructions, files and conversation history on every turn. That's how the same material gets counted many times. Even at twenty cents per million tokens, those reads added up to more than the rest combined.
 
-Nothing has a budget cap. Instead, a plain script runs every Monday. It gives every free model the coding task, records price and version changes, and adds up the week's spend: Paperclip by agent, the assistant by lane, and DeepSeek by balance. Rook reads that report on its next normal run and writes a review with the biggest costs, models to move, free models to adopt or drop, and one to three concrete savings. I decide what changes.
+My original estimate across all Claude models was $23,917 for 200,277 calls from July through 12 December. The table above is the part I could check independently against one model's rates.
 
-The first report already drove a decision. Its per-lane breakdown showed that most of the week's $7.89 of DeepSeek came from hours when the GPU was idle but counted as busy because OBS was open. Now the GPU counts as busy only while OBS is streaming or recording, and that work runs locally for free.
+My actual spending across providers was under $300 over that period, roughly $50 a month.
 
-## Decisions from testing
+I pay for Claude and ChatGPT plans, plus metered calls through OpenRouter and DeepSeek. I already owned the PC. A local run uses electricity and ties up the card. A run on a subscription uses some of the allowance I might want for my own coding later.
 
-- **Free models through their own CLI.** opencode's free models are served for the opencode CLI, not for direct HTTP calls. Agents use them through the CLI, and scripts that call a model directly use OpenRouter's `:free` models.
-- **One model on the card at a time.** A 16 GB card holds one large model. Two local jobs at once make Ollama swap models instead of running them. Team agents queue on one GPU lock, a team agent on the card sends Minimark to its cloud brain, and a Minimark answer on the card makes the next team agent wait.
-- **The remote board cannot create companies.** The team board is reachable from my phone through a gateway. Creating a company is a setup step, so the gateway allows it only from the PC.
-- **An empty success counts as a failure.** A job that reports `ok` but produced nothing is treated as a failed source upstream, so a quiet outage shows up the same day.
+In my December sample the team took 95 tickets. I set aside the ticket that produced 440 comments so I could see how the other work was distributed. That left 300 agent runs.
 
-## Where this fits
+| Where the work ran | Share of those runs |
+|---|---:|
+| My graphics card | 32% |
+| Free cloud models | 28% |
+| Claude and ChatGPT plans | 27% |
+| Metered APIs | 13% |
 
-More companies are moving to models they host and tune themselves, next to hosted ones they pay for by the token.
+That gives me two different questions to ask. For routine work, can I move more of it to the 60% that used neither a subscription allowance nor a metered API? For the runaway ticket, why did I let the system do that much work in the first place?
 
-Making that mix dependable takes the layer I built here: routing in code, output that is checked before it ships, corrections that become tests, and a gate on every change in behavior. The correction log is already in the shape tuning data needs: input, wrong output, right output. Today the loop updates a text file. Point the same examples, tests, and gate at adapter weights and it is a training run.
+The 12 December review showed $7.89 in direct DeepSeek spending since tracking began on 8 December. I can see that in the balance. Attributing every cent to a particular job is harder. An audit of the weekly report found 189 calls in the database and 177 in the summary. A ten-row cutoff had hidden the rest. Of the 17 calls with no recorded price, eight appeared beside a $0 figure and nine were missing entirely.
 
-The first weekly cost review runs on 14 December.
+The report now shows every group and marks unknown prices. It gives me a week of assistant activity alongside month-to-date figures for the team and DeepSeek. I keep those figures separate because the periods differ and the same usage can appear in more than one place.
+
+![The Monday check feeds a review by Rook. I decide which models to change.](img/05-weekly-loop.svg)
+
+I scheduled the expanded check for Mondays at 9 a.m. It repeats the coding exercise and collects price and version changes. Rook reviews the results and recommends changes. I decide which ones to make.
+
+One last detail almost kept that report from reaching me. Windows was set to stop the job after 12 minutes. The first attempts in the table above add up to 21 minutes and 26 seconds. I extended the limit before the first scheduled run.
+
+## Would I get as much done with one assistant?
+
+I don't have a fair comparison yet. I'd want to give both setups similar jobs, count how often I had to step in, and come back a week later to see which fixes held up. I'd include the time I spend keeping this system running. The ticket with 440 comments belongs in that calculation.
+
+What I can do today is send a job from my phone, leave the computer to choose an available worker, and come back to a ticket with the assignment, the discussion and the result of the check in one place.
+
+That's the part I wanted when I was trying all those different tools. When I finally have time to sit down with a project again, I want to spend it deciding what to build next. I don't want to spend the first hour telling everybody what happened last time.
 
 [All build notes](../)
