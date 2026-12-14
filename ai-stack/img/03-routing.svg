@@ -5,11 +5,13 @@
   <rect x="40" y="64" width="205" height="84" rx="12" fill="#fff" stroke="#2f855a" stroke-width="1.5"/>
   <path d="M41.61 70 A12 12 0 0 1 52 64 H233 A12 12 0 0 1 243.39 70 Z" fill="#2f855a"/>
   <text x="56" y="98" font-size="16" font-weight="700" fill="#22543d">1 · Local</text>
-  <text x="56" y="126" font-size="13" fill="#22543d">Bolt, Warden, Minimark</text>
+  <text x="56" y="120" font-size="13" fill="#22543d">Bolt, Warden, Goblin,</text>
+  <text x="56" y="138" font-size="13" fill="#22543d">Minimark</text>
   <rect x="265" y="64" width="205" height="84" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="1.5"/>
   <path d="M266.61 70 A12 12 0 0 1 277 64 H458 A12 12 0 0 1 468.39 70 Z" fill="#2b6cb0"/>
   <text x="281" y="98" font-size="16" font-weight="700" fill="#1a365d">2 · Free access</text>
-  <text x="281" y="126" font-size="13" fill="#1a365d">Foreman, Sprocket, Scout</text>
+  <text x="281" y="120" font-size="13" fill="#1a365d">Foreman, Sprocket, Scout,</text>
+  <text x="281" y="138" font-size="13" fill="#1a365d">Maverick</text>
   <rect x="490" y="64" width="205" height="84" rx="12" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
   <path d="M491.61 70 A12 12 0 0 1 502 64 H683 A12 12 0 0 1 693.39 70 Z" fill="#b7791f"/>
   <text x="506" y="98" font-size="16" font-weight="700" fill="#744210">3 · Metered APIs</text>

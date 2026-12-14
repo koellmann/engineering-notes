@@ -7,6 +7,12 @@
     <path d="M106 290 L106 316 M256 290 L256 316 M405 290 L405 316 M555 290 L555 316 M854 290 L854 316"/>
     <path d="M600 84 L640 84" stroke-dasharray="5 4"/>
   </g>
+  <path d="M320 84 L360 84" stroke="#4a5568" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+  <rect x="188" y="40" width="132" height="84" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="254" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1d1f">Maverick</text>
+  <text x="254" y="82" text-anchor="middle" font-size="13" fill="#6b6b6b">other approach</text>
+  <rect x="207" y="92" width="94" height="24" rx="12" fill="#e8f0fb"/>
+  <text x="254" y="109" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1a365d">MiMo Flash</text>
   <rect x="360" y="30" width="240" height="94" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
   <path d="M361.61 36 A12 12 0 0 1 372 30 H588 A12 12 0 0 1 598.39 36 Z" fill="#6b46c1"/>
   <text x="480" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#1d1d1f">Rook</text>
