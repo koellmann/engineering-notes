@@ -83,7 +83,7 @@ I start from public benchmark results, then confirm on real tickets. For coding 
 
 ### When the first choice is unavailable
 
-Free models change every week, so the free tier is a ranked pool for each role: work, review and judgment. Everything shares one record of which models are out. A model that hits a limit rests for as long as that limit lasts, and the next run starts on the next model in its pool. A run that loses its model halfway continues the same session on the next one, so the work done so far is kept.
+One policy file lists every model with every route to it, free and paid, on opencode Zen and OpenRouter alike. Each role (coding, work, review, judgment and Minimark's chat) is a ranked list built from it: the free routes, then the free models the weekly test proved, then the paid routes. Where quality decides, as in coding and chat, the paid routes come first. No seat is pinned to one model: every seat falls through its role, and a free-only seat stays on free routes. Everything shares one record of which models are out. A model that hits a limit rests for as long as that limit lasts, and the next run starts on the next model in its pool. A run that loses its model halfway continues the same session on the next one, so the work done so far is kept.
 
 ![Each seat, its first choice and what takes over](img/04-fallback.svg)
 
