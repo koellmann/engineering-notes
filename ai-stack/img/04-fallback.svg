@@ -1,48 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="960" height="444" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
-<rect width="960" height="444" rx="16" fill="#fafaf7"/>
-<text x="105" y="36" font-size="16" font-weight="700" fill="#536170">WHO</text>
-<text x="371" y="36" font-size="16" font-weight="700" fill="#536170">FIRST CHOICE</text>
-<text x="759" y="36" font-size="16" font-weight="700" fill="#536170">BACKUP</text>
-<text x="105" y="82" font-size="18" font-weight="650" fill="#23282c">Minimark</text>
-<text x="105" y="103" font-size="15" fill="#536170">I’m using the PC</text>
-<text x="556" y="93" font-size="26" font-weight="500" fill="#23282c">→</text>
-<rect x="212" y="53" width="318" height="65" rx="10" fill="#e4effc"/>
-<text x="371" y="80" font-size="18" font-weight="650" fill="#1a426d">Nemotron</text>
-<text x="371" y="103" font-size="16" font-weight="500" fill="#1a426d">OpenRouter · free</text>
-<rect x="582" y="53" width="354" height="65" rx="10" fill="#fff0d7"/>
-<text x="759" y="80" font-size="18" font-weight="650" fill="#75420e">MiMo Flash → DeepSeek Flash</text>
-<text x="759" y="103" font-size="16" font-weight="500" fill="#75420e">OpenRouter → DeepSeek API · metered</text>
-<text x="105" y="159" font-size="18" font-weight="650" fill="#23282c">Minimark</text>
-<text x="105" y="180" font-size="15" fill="#536170">I’m away</text>
-<text x="556" y="170" font-size="26" font-weight="500" fill="#23282c">→</text>
-<rect x="212" y="130" width="318" height="65" rx="10" fill="#e6f3e9"/>
-<text x="371" y="157" font-size="18" font-weight="650" fill="#276749">Qwen 4</text>
-<text x="371" y="180" font-size="16" font-weight="500" fill="#276749">My PC</text>
-<rect x="582" y="130" width="354" height="65" rx="10" fill="#e4effc"/>
-<text x="759" y="157" font-size="18" font-weight="650" fill="#1a426d">Nemotron → API backups above</text>
-<text x="759" y="180" font-size="16" font-weight="500" fill="#1a426d">OpenRouter · free first</text>
-<text x="105" y="246" font-size="18" font-weight="650" fill="#23282c">Rook / Luna</text>
-<text x="556" y="247" font-size="26" font-weight="500" fill="#23282c">→</text>
-<rect x="212" y="207" width="318" height="65" rx="10" fill="#eee7fc"/>
-<text x="371" y="234" font-size="18" font-weight="650" fill="#553c9a">Claude Opus</text>
-<text x="371" y="257" font-size="16" font-weight="500" fill="#553c9a">Claude subscription</text>
-<rect x="582" y="207" width="354" height="65" rx="10" fill="#fff0d7"/>
-<text x="759" y="234" font-size="18" font-weight="650" fill="#75420e">MiMo Flash</text>
-<text x="759" y="257" font-size="16" font-weight="500" fill="#75420e">OpenRouter · metered</text>
-<text x="105" y="323" font-size="18" font-weight="650" fill="#23282c">Bolt / Warden</text>
-<text x="556" y="324" font-size="26" font-weight="500" fill="#23282c">→</text>
-<rect x="212" y="284" width="318" height="65" rx="10" fill="#e6f3e9"/>
-<text x="371" y="311" font-size="18" font-weight="650" fill="#276749">Qwen 4 / Gemma 4</text>
-<text x="371" y="334" font-size="16" font-weight="500" fill="#276749">My PC</text>
-<rect x="582" y="284" width="354" height="65" rx="10" fill="#e4effc"/>
-<text x="759" y="311" font-size="18" font-weight="650" fill="#1a426d">DeepSeek Flash</text>
-<text x="759" y="334" font-size="16" font-weight="500" fill="#1a426d">OpenCode Zen · free</text>
-<text x="105" y="400" font-size="18" font-weight="650" fill="#23282c">Sprocket / Scout</text>
-<text x="556" y="401" font-size="26" font-weight="500" fill="#23282c">→</text>
-<rect x="212" y="361" width="318" height="65" rx="10" fill="#e4effc"/>
-<text x="371" y="388" font-size="18" font-weight="650" fill="#1a426d">DeepSeek Flash / Hy4 Flash</text>
-<text x="371" y="411" font-size="16" font-weight="500" fill="#1a426d">OpenCode Zen · free</text>
-<rect x="582" y="361" width="354" height="65" rx="10" fill="#fff0d7"/>
-<text x="759" y="388" font-size="18" font-weight="650" fill="#75420e">Ember on DeepSeek Flash</text>
-<text x="759" y="411" font-size="16" font-weight="500" fill="#75420e">OpenRouter · metered</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+  <rect width="960" height="360" rx="14" fill="#fafaf7"/>
+  <g font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">
+    <text x="40" y="40">WHO</text><text x="330" y="40">FIRST CHOICE</text><text x="640" y="40">WHEN IT IS OUT</text>
+  </g>
+  <g stroke="#e2e2dc" stroke-width="1"><path d="M40 52 H920 M40 104 H920 M40 156 H920 M40 208 H920 M40 260 H920 M40 312 H920"/></g>
+  <g stroke="#4a5568" stroke-width="1.5" fill="none">
+    <path d="M590 78 L626 78" marker-end="url(#a)"/><path d="M590 130 L626 130" marker-end="url(#a)"/><path d="M590 182 L626 182" marker-end="url(#a)"/>
+    <path d="M590 234 L626 234" marker-end="url(#a)"/><path d="M590 286 L626 286" marker-end="url(#a)"/><path d="M590 338 L626 338" marker-end="url(#a)"/>
+  </g>
+  <g font-size="14.5" fill="#1d1d1f">
+    <text x="40" y="76" font-weight="700">Minimark, at the desk</text>
+    <text x="40" y="128" font-weight="700">Minimark, away</text>
+    <text x="40" y="180" font-weight="700">The plan teams</text>
+    <text x="40" y="232" font-weight="700">Ember</text>
+    <text x="40" y="284" font-weight="700">Brimstone, Goblin</text>
+    <text x="40" y="336" font-weight="700">The free seats</text>
+    <text x="330" y="76">DeepSeek V4.1 Flash</text>
+    <text x="330" y="128">Qwen 4</text>
+    <text x="330" y="180">Claude Opus · Codex</text>
+    <text x="330" y="232">MiniMax M4</text>
+    <text x="330" y="284">Qwen 4</text>
+    <text x="330" y="336">Their own free model</text>
+    <text x="640" y="76">DeepSeek API</text>
+    <text x="640" y="128">Free cloud, then DeepSeek</text>
+    <text x="640" y="180">Wait up to 3 h, then a sub</text>
+    <text x="640" y="232">The free work pool</text>
+    <text x="640" y="284">The free work pool</text>
+    <text x="640" y="336">The next free model with room</text>
+  </g>
+  <g font-size="12" fill="#6b6b6b">
+    <text x="40" y="94">I am waiting for the answer</text>
+    <text x="40" y="146">ten minutes without input</text>
+    <text x="40" y="198">Rook, Seren, Juniper · Corvin, Talon, Moxie</text>
+    <text x="40" y="250">the coder for ordinary jobs</text>
+    <text x="40" y="302">local workers</text>
+    <text x="40" y="354">Sprocket, Scout, Inspector, Lookout</text>
+    <text x="330" y="94">OpenRouter · per token</text>
+    <text x="330" y="146">my PC</text>
+    <text x="330" y="198">my two subscriptions</text>
+    <text x="330" y="250">OpenRouter · per token</text>
+    <text x="330" y="302">my PC, when the card is free</text>
+    <text x="330" y="354">ranked by role</text>
+    <text x="640" y="198">Ember or Kestrel; sensitive work waits</text>
+    <text x="640" y="302">while I stream or play</text>
+  </g>
 </svg>

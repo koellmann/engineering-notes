@@ -9,13 +9,14 @@ I used ImageGen to adapt the portraits and add individual room backgrounds. The 
 | Agent | Icon in the set |
 |---|---|
 | Rook | Iron Golem |
-| Foreman | Killer Cow |
-| Sprocket | Barbarian |
-| Bolt | Fire Golem |
-| Warden | Zombie |
-| Scout | Decard Cain |
-| Maverick | Amazon |
+| Seren | Sorceress |
+| Corvin | Necromancer |
 | Ember | Diablo |
-| Atlas | Necromancer |
-| Luna | Sorceress |
+| Sprocket | Barbarian |
+| Brimstone | Fire Golem |
 | Goblin | Clay Golem |
+| Scout | Decard Cain |
+| Inspector | Zombie |
+| Lookout | Skeleton |
+| Badger | Paladin |
+| Wildcard | Amazon |
