@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="332" viewBox="0 0 1040 332" role="img" aria-labelledby="title desc">
+  <title id="title">Which device hears the wake phrase?</title>
+  <desc id="desc">In PC mode, detected speech travels to the PC for a keyword check. In the phone prototype, only matches and speech during a 15-second follow-up window travel to the PC.</desc>
+  <style>
+    text { font: 18px "Segoe UI", Arial, sans-serif; fill: #304956 }
+    .device { font-size: 15px; letter-spacing: 2px; font-weight: 700; fill: #536d7c }
+    .step { font-weight: 600; fill: white }
+    .note { font-size: 16px }
+  </style>
+  <rect width="1040" height="332" fill="#fff"/>
+  <rect x="18" y="16" width="372" height="246" rx="12" fill="#edf3f5"/>
+  <rect x="650" y="16" width="372" height="246" rx="12" fill="#edf3f5"/>
+  <g text-anchor="middle">
+    <text class="device" x="204" y="48">iPHONE 5s</text>
+    <text class="device" x="520" y="48">WI-FI</text>
+    <text class="device" x="836" y="48">PC</text>
+    <rect x="36" y="70" width="336" height="68" rx="9" fill="#536d7c"/>
+    <rect x="668" y="70" width="336" height="68" rx="9" fill="#21675e"/>
+    <rect x="36" y="170" width="336" height="68" rx="9" fill="#21675e"/>
+    <rect x="668" y="170" width="336" height="68" rx="9" fill="#536d7c"/>
+    <g class="step">
+      <text class="step" x="204" y="111">Detect speech</text>
+      <text class="step" x="836" y="100">Check for “Hey Minimark”</text>
+      <text class="step" x="836" y="124">then answer a match</text>
+      <text class="step" x="204" y="199">Detect speech and check</text>
+      <text class="step" x="204" y="223">for “Hey Minimark”</text>
+      <text class="step" x="836" y="211">Answer the question</text>
+    </g>
+    <path d="M372 117H665m-11-7 11 7-11 7M372 217H665m-11-7 11 7-11 7" stroke="#536d7c" stroke-width="2.5" fill="none"/>
+    <text x="520" y="102">All detected speech</text>
+    <text x="520" y="202">Matches and follow-ups</text>
+    <text class="note" x="520" y="294">After a reply, both versions accept 15 seconds of follow-up speech without another wake phrase.</text>
+    <text class="note" x="520" y="317">The lower row shows the phone prototype.</text>
+  </g>
+</svg>

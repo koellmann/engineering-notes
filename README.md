@@ -20,6 +20,10 @@ An application tool can make a resume sound stronger while quietly making it les
 
 A local model that steps aside for games and streams, a Claude lead with free workers, one rule that picks the model for each job, and what it all cost in the first week.
 
+### [Giving an old iPhone a job on my desk](iphone-desk-phone/)
+
+I wanted to give my Discord assistant a face and a spot on my desk. How I got an iPhone 5s talking to my PC, and how much of the listening I can give the phone.
+
 ### [Keeping stream overlays in sync](scaling-streamer-online/)
 
 Sharing updates across Streamer Online's browser sources, including the music display.
