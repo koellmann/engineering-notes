@@ -27,7 +27,7 @@
   <rect x="40" y="178" width="880" height="78" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
   <path d="M41.61 184 A12 12 0 0 1 52 178 H908 A12 12 0 0 1 918.39 184 Z" fill="#6b46c1"/>
   <text x="58" y="210" font-size="16" font-weight="700" fill="#1d1d1f">The company, on a Paperclip board</text>
-  <text x="58" y="234" font-size="13" fill="#4a4a4a">Rook leads two plan teams. A script moves each job: two reads, a locked check, the work, the gate, review, acceptance.</text>
+  <text x="58" y="234" font-size="13" fill="#4a4a4a">Rook plans. Foreman picks the team and the proof. The Distributor tracks the work through review and acceptance.</text>
   <path d="M480 256 L480 284" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
   <text x="40" y="304" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">MODELS, BY ROLE THEN COST</text>
   <rect x="40" y="316" width="205" height="80" rx="12" fill="#fff" stroke="#2f855a" stroke-width="1.5"/>

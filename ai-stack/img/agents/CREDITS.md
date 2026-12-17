@@ -9,6 +9,8 @@ I used ImageGen to adapt the portraits and add individual room backgrounds. The 
 | Agent | Icon in the set |
 |---|---|
 | Rook | Iron Golem |
+| Foreman | Killer Cow |
+| Kestrel | Separate robot portrait, outside the iconset |
 | Seren | Sorceress |
 | Corvin | Necromancer |
 | Ember | Diablo |

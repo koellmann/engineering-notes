@@ -9,8 +9,8 @@
   <text x="400" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#1d1d1f">Rook</text>
   <text x="400" y="82" text-anchor="middle" font-size="13" fill="#6b6b6b">plans it into packages</text>
   <rect x="590" y="46" width="330" height="80" rx="12" fill="#fff" stroke="#4a5568" stroke-width="1.5"/>
-  <text x="755" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#1d1d1f">The Distributor</text>
-  <text x="755" y="102" text-anchor="middle" font-size="13" fill="#6b6b6b">a script, one step every two minutes</text>
+  <text x="755" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#1d1d1f">Foreman + Distributor</text>
+  <text x="755" y="102" text-anchor="middle" font-size="13" fill="#6b6b6b">routing and scheduled checks</text>
   <g stroke="#4a5568" stroke-width="1.5" fill="none">
     <path d="M210 62 L286 62" marker-end="url(#a)"/>
     <path d="M510 62 L586 62" marker-end="url(#a)"/>
@@ -21,17 +21,17 @@
   <text x="400" y="130" text-anchor="middle" font-size="12" fill="#6b6b6b">small job</text>
   <g font-size="12.5" text-anchor="middle">
     <rect x="25" y="190" width="140" height="96" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
-    <text x="95" y="218" font-size="14.5" font-weight="700" fill="#1d1d1f">Two reads</text>
-    <text x="95" y="242" fill="#44337a">Claude and Codex</text>
-    <text x="95" y="260" fill="#44337a">read it alone</text>
+    <text x="95" y="218" font-size="14.5" font-weight="700" fill="#1d1d1f">Scope</text>
+    <text x="95" y="242" fill="#44337a">Independent reads</text>
+    <text x="95" y="260" fill="#44337a">when needed</text>
     <rect x="181" y="190" width="140" height="96" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
     <text x="251" y="218" font-size="14.5" font-weight="700" fill="#1d1d1f">Locked check</text>
     <text x="251" y="242" fill="#44337a">fails before work,</text>
     <text x="251" y="260" fill="#44337a">nobody edits it</text>
     <rect x="337" y="190" width="140" height="96" rx="12" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
     <text x="407" y="218" font-size="14.5" font-weight="700" fill="#1d1d1f">The work</text>
-    <text x="407" y="242" fill="#744210">Ember codes;</text>
-    <text x="407" y="260" fill="#744210">small: Sprocket</text>
+    <text x="407" y="242" fill="#744210">One coder</text>
+    <text x="407" y="260" fill="#744210">per package</text>
     <rect x="493" y="190" width="140" height="96" rx="12" fill="#fff" stroke="#4a5568" stroke-width="1.5"/>
     <text x="563" y="218" font-size="14.5" font-weight="700" fill="#1d1d1f">The gate</text>
     <text x="563" y="242" fill="#4a4a4a">a script runs</text>

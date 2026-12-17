@@ -1,6 +1,6 @@
 # Running an assistant and an AI company from one PC
 
-*AI stack · Build note · 12 December 2026, updated 16 December*
+*AI stack · Build note · 12 December 2026, updated 17 December*
 
 I build games, make tools for streamers and run my own streams. I often start a change on my PC, check the work from my phone and come back to the code a few days later.
 
@@ -14,44 +14,45 @@ I have three ways into that work:
 - **The office**, a live view of the team on my team site. It opens on my goals, shows who is working on what and lists only what waits on me.
 - **The desk phone**, an old iPhone 5s I jailbroke. It sits on my desk, always on, with my brief and a voice line to Minimark.
 
-Behind all three is **the company**: sixteen AI agents with fixed jobs on a shared board in [Paperclip](https://github.com/paperclipai/paperclip), an open-source project that supplies the tickets, assignments and machinery for waking agents up. I built the parts that route the work, check it and bring it back to me. The same PC still streams and runs my games.
+Behind all three is **the company**: thirteen AI agents with fixed jobs on a shared board in [Paperclip](https://github.com/paperclipai/paperclip), an open-source project that supplies the tickets, assignments and machinery for waking agents up. I built the parts that route the work, check it and bring it back to me. The same PC still streams and runs my games.
 
 ![Three ways in, the company, and the models by role and cost](img/01-overview.svg)
 
 ## How a job moves
 
-When I ask Minimark for something, it files a ticket. A planned job goes to Rook, the lead, who breaks it into packages. A small job goes straight to the Distributor.
+For a large goal, Rook breaks the work into packages. A small fix can go straight to Foreman.
 
-The Distributor is a script, not an agent. Every two minutes it moves each job one step:
+Foreman decides who should do the work and what would count as proof. The Distributor is a script. Every two minutes it checks those decisions against the available models, file ownership and review rules.
 
-1. **Two reads.** A Claude seat and a Codex seat read the job on their own. Code compares what they found, and a disagreement goes to Rook.
-2. **A locked check.** The plan with more headroom writes a check that fails before the work starts. Nobody edits it afterwards.
-3. **The work.** Ember writes the code. A small job that names one or two files and touches nothing sensitive skips the reads and goes to one coder, Sprocket, against the same kind of locked check.
-4. **The gate.** A script runs the check itself, confirms the change stayed inside its files and loads any changed page in a headless browser.
-5. **Review and acceptance.** A seat from the other model family reviews the work. Only a recorded acceptance closes it.
+1. **Scope.** Foreman picks the files and decides whether independent reads would help. A small, low-risk change can skip them.
+2. **Proof.** A verifier writes a check that fails before the work begins. If the task cannot have an executable check, the reviewer needs written criteria.
+3. **Implementation.** One coder owns the change. The coder cannot rewrite the check to make the result pass.
+4. **Review.** The gate checks the changed files and the evidence. A reviewer from a different model family examines the result.
+5. **Acceptance.** The team records which completion it accepted. If the ticket reopens, that acceptance no longer covers the next fix.
 
-After testing several structures, this one gave the best results: the strongest models read, plan and check, a cheaper model writes the code, and plain code does the coordination. A script never skips a step and costs nothing to run.
-
-![Minimark files the ticket, Rook plans, and the Distributor moves each job through six steps](img/02-company.svg)
+![Foreman routes the job and the Distributor tracks it through acceptance](img/02-company.svg)
 
 ### Meet the company
 
-| Agent | What I count on them for | Model |
-|:---:|---|---|
-| <img src="img/agents/rook.png" width="64" alt=""><br>**Rook** | Leads the Opus team. Takes my planned goals, settles disagreements and owns the backlog. He is measured by what his team delivers. | Claude Opus, Claude plan |
-| <img src="img/agents/seren.png" width="64" alt=""><br>**Seren and Juniper** | The rest of the Opus team. They read jobs, write the locked checks and review work from the Codex side. | Claude Opus, Claude plan |
-| <img src="img/agents/corvin.png" width="64" alt=""><br>**Corvin, Talon and Moxie** | The Codex team. The second independent read on every job, and reviewers from another family. | Codex GPT-6.3 Astra, ChatGPT plan |
-| <img src="img/agents/ember.png" width="64" alt=""><br>**Ember** | Writes the code for ordinary jobs, against a check someone else wrote. Kestrel stands in when both plans run short. | MiniMax M4, per token |
-| <img src="img/agents/sprocket.png" width="64" alt=""><br>**Sprocket** | My first pick for a small job with named files and a clear finish line. | DeepSeek V4.1 Flash, free |
-| <img src="img/agents/brimstone.png" width="64" alt=""><br>**Brimstone** | Clear engineering in one folder when the graphics card is free. | Qwen 4, local |
-| <img src="img/agents/goblin.png" width="64" alt=""><br>**Goblin** | I give him a research question and let him choose where to look. Five lines and a link for each. | Qwen 4, local |
-| <img src="img/agents/scout.png" width="64" alt=""><br>**Scout** | Public research with sources, when I need to understand a subject well enough to decide. | Muse Ember, free |
-| <img src="img/agents/inspector.png" width="64" alt=""><br>**Inspector** | Looks for the input the author forgot to test. | Muse Ember, free |
-| <img src="img/agents/lookout.png" width="64" alt=""><br>**Lookout** | Checks the whole company every ten minutes in code and calls a model only when he finds evidence of a problem. | DeepSeek V4.1 Flash, free |
-| <img src="img/agents/badger.png" width="64" alt=""><br>**Badger** | My job-search coach. One message a day. | Muse Ember, free |
-| <img src="img/agents/wildcard.png" width="64" alt=""><br>**Wildcard** | Gets the same brief with our current plan left out, when I want a genuinely different approach. | GLM-5.3, free |
+Minimark is the assistant I talk to. These are the 13 agents behind it. The last column shows the configured first choice. Two agents can use the same model through different providers at different prices.
 
-Portraits adapted from the Diablo 2 iconset by [Topicons](https://www.iconarchive.com/show/diablo-2-icons-by-topicons.html) (Juan Manzano), free for non-commercial use and not covered by this repository's MIT licence. [Credits](img/agents/CREDITS.md).
+| Agent | What I count on them for | First choice |
+|:---:|---|---|
+| <img src="img/agents/rook.png" width="64" alt=""><br>**Rook** | Takes a goal I can describe in one sentence and breaks it into jobs. Owns the backlog and settles questions the team cannot resolve. | Claude Opus · subscription |
+| <img src="img/agents/foreman.png" width="64" alt=""><br>**Foreman** | Decides which files a job can touch, who should read it, who should do it and what would prove it worked. Resolves conflicting reads. | Muse Ember 1.1 · free |
+| <img src="img/agents/corvin.png" width="64" alt=""><br>**Corvin** | Reads the code independently, writes checks and verifies changes from another model family. Takes sensitive engineering work on the Codex plan. | GPT-6.3 Astra · ChatGPT subscription |
+| <img src="img/agents/ember.png" width="64" alt=""><br>**Ember** | Implements a scoped change against a check someone else wrote. If the check looks wrong, Ember has to show why. | MiniMax M4 · metered |
+| <img src="img/agents/sprocket.png" width="64" alt=""><br>**Sprocket** | Handles a small, low-risk change in one or two named files. A locked check gives this job a precise finish line. | DeepSeek V4.1 Flash · free |
+| <img src="img/agents/brimstone.png" width="64" alt=""><br>**Brimstone** | Uses my GPU for engineering work with a clear scope. A reviewer from another model family checks the result. | Qwen 4 · local |
+| <img src="img/agents/kestrel.png" width="64" alt=""><br>**Kestrel** | Covers a missing reader or verifier when the subscription plans run short. Can write the check before a coder starts. | DeepSeek V4.1 Flash · metered |
+| <img src="img/agents/inspector.png" width="64" alt=""><br>**Inspector** | Looks for a case that breaks the proposed fix. I want a specific input, the result and the evidence behind a review. | Muse Ember 1.1 · free |
+| <img src="img/agents/lookout.png" width="64" alt=""><br>**Lookout** | Investigates alerts from the monitoring script. Checks the live process and its dependencies, records any recovery and brings unresolved blockers to Rook. | DeepSeek V4.1 Flash · free |
+| <img src="img/agents/scout.png" width="64" alt=""><br>**Scout** | Compares public sources and gives me a recommendation I can trace back to the evidence. | Muse Ember 1.1 · free |
+| <img src="img/agents/goblin.png" width="64" alt=""><br>**Goblin** | Takes a research question on the local GPU, chooses where to look and returns a short answer with sources. | Qwen 4 · local |
+| <img src="img/agents/badger.png" width="64" alt=""><br>**Badger** | Turns the daily job search into one decision for me. Checks promising leads, tracks applications and flags the next follow-up. | Muse Ember 1.1 · free |
+| <img src="img/agents/wildcard.png" width="64" alt=""><br>**Wildcard** | Gets the original problem without seeing our proposed solution. I call on Wildcard when I want an independent alternative. | GLM-5.3 · free |
+
+The fantasy portraits are adapted from the Diablo 2 iconset by [Topicons](https://www.iconarchive.com/show/diablo-2-icons-by-topicons.html) (Juan Manzano), free for non-commercial use and not covered by this repository's MIT licence. [Credits](img/agents/CREDITS.md).
 
 ## Measured by accepted work
 
@@ -83,11 +84,11 @@ I start from public benchmark results, then confirm on real tickets. For coding 
 
 ### When the first choice is unavailable
 
-One policy file lists every model with every route to it, free and paid, on opencode Zen and OpenRouter alike. Each role (coding, work, review, judgment and Minimark's chat) is a ranked list built from it: the free routes, then the free models the weekly test proved, then the paid routes. Where quality decides, as in coding and chat, the paid routes come first. No seat is pinned to one model: every seat falls through its role, and a free-only seat stays on free routes. Everything shares one record of which models are out. A model that hits a limit rests for as long as that limit lasts, and the next run starts on the next model in its pool. A run that loses its model halfway continues the same session on the next one, so the work done so far is kept.
+A shared list ranks model routes for each role. The workers share a record of rate limits, so a second worker can skip a route that just failed. A free-only worker stays on free routes. A worker pinned to one model stops if that model fails.
 
 ![Each seat, its first choice and what takes over](img/04-fallback.svg)
 
-When a plan runs short, the Distributor waits if the plan is back within three hours. Otherwise a paid sub takes the seat's coding work. Work on sensitive parts of the system always waits for the plans. Every switch is visible: Minimark names the model under every answer.
+When a plan runs short, the dispatcher checks the reset time and the scope of the job. A substitute can cover an eligible stage. Sensitive work waits for the subscription plans.
 
 ## The desk phone
 
