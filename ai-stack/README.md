@@ -8,6 +8,8 @@ I tried just about every AI coding client and agent manager I could find. One ag
 
 So I made the ticket the one place where the whole story lives. The request, the handoffs, the work and the evidence that it works all travel together.
 
+<img src="img/agents/minimark.png" width="128" alt="Minimark as a blue pixel-art computer">
+
 I have three ways into that work:
 
 - **Minimark**, the assistant I talk to on Discord. It reads my notes, mail and calendar, follows my code and gives work to the team.
@@ -51,6 +53,8 @@ Minimark is the assistant I talk to. These are the 13 agents behind it. The last
 | <img src="img/agents/goblin.png" width="64" alt=""><br>**Goblin** | Takes a research question on the local GPU, chooses where to look and returns a short answer with sources. | Qwen 4 · local |
 | <img src="img/agents/badger.png" width="64" alt=""><br>**Badger** | Turns the daily job search into one decision for me. Checks promising leads, tracks applications and flags the next follow-up. | Muse Ember 1.1 · free |
 | <img src="img/agents/wildcard.png" width="64" alt=""><br>**Wildcard** | Gets the original problem without seeing our proposed solution. I call on Wildcard when I want an independent alternative. | GLM-5.3 · free |
+
+![The full Flow portrait sheet with 15 pixel-art characters](img/agents/flow-portraits.webp)
 
 The fantasy portraits are adapted from the Diablo 2 iconset by [Topicons](https://www.iconarchive.com/show/diablo-2-icons-by-topicons.html) (Juan Manzano), free for non-commercial use and not covered by this repository's MIT licence. [Credits](img/agents/CREDITS.md).
 
