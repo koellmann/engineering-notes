@@ -1,6 +1,6 @@
 # Running an assistant and an AI company from one PC
 
-*AI stack · Build note · 12 December 2026, updated 17 December*
+*AI stack · Build note · 12 December 2026, updated 18 December*
 
 I build games, make tools for streamers and run my own streams. I often start a change on my PC, check the work from my phone and come back to the code a few days later.
 
@@ -16,43 +16,39 @@ I have three ways into that work:
 - **The office**, a live view of the team on my team site. It opens on my goals, shows who is working on what and lists only what waits on me.
 - **The desk phone**, an old iPhone 5s I jailbroke. It sits on my desk, always on, with my brief and a voice line to Minimark.
 
-Behind all three is **the company**: thirteen AI agents with fixed jobs on a shared board in [Paperclip](https://github.com/paperclipai/paperclip), an open-source project that supplies the tickets, assignments and machinery for waking agents up. I built the parts that route the work, check it and bring it back to me. The same PC still streams and runs my games.
+Behind all three is **the company**: nine AI agents with fixed jobs. Their work runs through a job runner I wrote, on a ledger I own. Until 18 December the tickets lived on [Paperclip](https://github.com/paperclipai/paperclip), an open-source agent board, and some agents ran through OpenCode. I wanted one system instead of several stitched together, so I replaced both with my own code. The same PC still streams and runs my games.
 
 ![Three ways in, the company, and the models by role and cost](img/01-overview.svg)
 
 ## How a job moves
 
-For a large goal, Rook breaks the work into packages. A small fix can go straight to Foreman.
+A job is a goal, the files it may touch, a command that proves it works and a budget. Minimark files most of them. I file the rest.
 
-Foreman decides who should do the work and what would count as proof. The Distributor is a script. Every two minutes it checks those decisions against the available models, file ownership and review rules.
+1. **Plan.** Kestrel is a script, not a model. It reads how much of each subscription plan is left and gives the job to Rook on the Claude plan or Corvin on the ChatGPT plan, whichever has more room. A small change inside one file can go to Brimstone on my GPU instead. Kestrel also picks a reviewer from a different model family and prices the review before it starts.
+2. **Work.** The writer works in its own copy of the repository and can change only the named files. The job runner refuses changes to the rules files, to itself and to any environment file.
+3. **Check.** The job runner runs the check command itself and records the result and the size of the change. The writer cannot report its own check as passed.
+4. **Review.** Inspector reads the change and the check output on a model from another family and returns pass, fail or incomplete, with the file and the evidence.
+5. **Apply.** Nothing reaches my repository until I apply it. The job runner applies only a change that passed both the check and the review, and it refuses if a file changed in my copy since the job started.
 
-1. **Scope.** Foreman picks the files and decides whether independent reads would help. A small, low-risk change can skip them.
-2. **Proof.** A verifier writes a check that fails before the work begins. If the task cannot have an executable check, the reviewer needs written criteria.
-3. **Implementation.** One coder owns the change. The coder cannot rewrite the check to make the result pass.
-4. **Review.** The gate checks the changed files and the evidence. A reviewer from a different model family examines the result.
-5. **Acceptance.** The team records which completion it accepted. If the ticket reopens, that acceptance no longer covers the next fix.
+Reviews are the only metered part. Each job has a $2.50 ceiling, and the team has $15 a day and $150 a month.
 
-![Foreman routes the job and the Distributor tracks it through acceptance](img/02-company.svg)
+![Kestrel plans the job, one writer does it, the job runner checks it, Inspector reviews it and I apply it](img/02-company.svg)
 
 ### Meet the company
 
-Minimark is the assistant I talk to. These are the 13 agents behind it. The last column shows the configured first choice. Two agents can use the same model through different providers at different prices.
+Minimark is the assistant I talk to. These are the nine agents behind it.
 
-| Agent | What I count on them for | First choice |
+| Agent | What I count on them for | Runs on |
 |:---:|---|---|
-| <img src="img/agents/rook.png" width="64" alt=""><br>**Rook** | Takes a goal I can describe in one sentence and breaks it into jobs. Owns the backlog and settles questions the team cannot resolve. | Claude Opus · subscription |
-| <img src="img/agents/foreman.png" width="64" alt=""><br>**Foreman** | Decides which files a job can touch, who should read it, who should do it and what would prove it worked. Resolves conflicting reads. | Muse Ember 1.1 · free |
-| <img src="img/agents/corvin.png" width="64" alt=""><br>**Corvin** | Reads the code independently, writes checks and verifies changes from another model family. Takes sensitive engineering work on the Codex plan. | GPT-6.3 Astra · ChatGPT subscription |
-| <img src="img/agents/ember.png" width="64" alt=""><br>**Ember** | Implements a scoped change against a check someone else wrote. If the check looks wrong, Ember has to show why. | MiniMax M4 · metered |
-| <img src="img/agents/sprocket.png" width="64" alt=""><br>**Sprocket** | Handles a small, low-risk change in one or two named files. A locked check gives this job a precise finish line. | DeepSeek V4.1 Flash · free |
-| <img src="img/agents/brimstone.png" width="64" alt=""><br>**Brimstone** | Uses my GPU for engineering work with a clear scope. A reviewer from another model family checks the result. | Qwen 4 · local |
-| <img src="img/agents/kestrel.png" width="64" alt=""><br>**Kestrel** | Covers a missing reader or verifier when the subscription plans run short. Can write the check before a coder starts. | DeepSeek V4.1 Flash · metered |
-| <img src="img/agents/inspector.png" width="64" alt=""><br>**Inspector** | Looks for a case that breaks the proposed fix. I want a specific input, the result and the evidence behind a review. | Muse Ember 1.1 · free |
-| <img src="img/agents/lookout.png" width="64" alt=""><br>**Lookout** | Investigates alerts from the monitoring script. Checks the live process and its dependencies, records any recovery and brings unresolved blockers to Rook. | DeepSeek V4.1 Flash · free |
-| <img src="img/agents/scout.png" width="64" alt=""><br>**Scout** | Compares public sources and gives me a recommendation I can trace back to the evidence. | Muse Ember 1.1 · free |
-| <img src="img/agents/goblin.png" width="64" alt=""><br>**Goblin** | Takes a research question on the local GPU, chooses where to look and returns a short answer with sources. | Qwen 4 · local |
-| <img src="img/agents/badger.png" width="64" alt=""><br>**Badger** | Turns the daily job search into one decision for me. Checks promising leads, tracks applications and flags the next follow-up. | Muse Ember 1.1 · free |
-| <img src="img/agents/wildcard.png" width="64" alt=""><br>**Wildcard** | Gets the original problem without seeing our proposed solution. I call on Wildcard when I want an independent alternative. | GLM-5.3 · free |
+| <img src="img/agents/kestrel.png" width="64" alt=""><br>**Kestrel** | Plans each code job: the files, the check, the writer, the reviewer and the budget. | The job runner · no model |
+| <img src="img/agents/rook.png" width="64" alt=""><br>**Rook** | Takes ambiguous or substantial coding work. | Claude Opus · subscription |
+| <img src="img/agents/corvin.png" width="64" alt=""><br>**Corvin** | Takes scoped edits, debugging and code changes. | GPT-6.3 Astra · ChatGPT subscription |
+| <img src="img/agents/brimstone.png" width="64" alt=""><br>**Brimstone** | Makes a small change inside one file on my GPU, and steps aside when the card is reserved. | Qwen 4 · local |
+| <img src="img/agents/inspector.png" width="64" alt=""><br>**Inspector** | Reviews the actual change and the check output from another model family. I want a specific file and the evidence. | DeepSeek V4 Pro or Kimi K3.1 Pro · metered |
+| <img src="img/agents/lookout.png" width="64" alt=""><br>**Lookout** | Reads the job ledger for failures, missing evidence and wasted spend, and shows what to act on in the office. | Job ledger · no model |
+| <img src="img/agents/badger.png" width="64" alt=""><br>**Badger** | Turns the daily job search into one decision for me. Prepares applications, tracks confirmations and flags the next follow-up. | Minimark's models |
+| <img src="img/agents/scout.png" width="64" alt=""><br>**Scout** | Brings me open-source finds from a scheduled scan of my notes, with sources. | Scheduled scan |
+| <img src="img/agents/wildcard.png" width="64" alt=""><br>**Wildcard** | Pulls existing ideas from my notes when a stream or project needs options. | Scheduled scan |
 
 ![The full Flow portrait sheet with 15 pixel-art characters](img/agents/flow-portraits.webp)
 
@@ -60,13 +56,9 @@ The fantasy portraits are adapted from the Diablo 2 iconset by [Topicons](https:
 
 ## Measured by accepted work
 
-A closed ticket is a claim. An acceptance is the proof. The company counts only accepted work, with five numbers: accepted deliverables per 100 runs, API cost per accepted deliverable, work accepted on the first attempt, work reopened after acceptance, and the time from my request to acceptance. In the first measured week, API spending came to about 31 cents per accepted deliverable.
+A finished job is a claim. My apply is the acceptance. The company counts only work I applied. In the first measured week, API spending came to about 31 cents per accepted deliverable.
 
 Every morning my brief opens with the same three things: what was delivered, what is blocked on me and what the team does next.
-
-## The backlog runs itself
-
-Each night, once I have left the PC, Lookout opens a backlog ticket for Rook. He settles the work waiting for acceptance, confirms that the open items in my notes still exist, and files at most five real jobs. Each job names its deliverable, its working folder and what acceptance requires, and goes to the cheapest worker that can reliably finish it. Nothing is published, sent, bought or changed in a way that cannot be undone.
 
 ## Where I am decides what runs
 
@@ -84,15 +76,13 @@ The rule is role first, then cost. Each job gets the best model for it, and a fr
 
 Variety matters where work is checked, and strength matters where it is made. When two models are both wrong, they often give the same wrong answer, most often when they come from the same company ([Kim et al., ICML 2025](https://arxiv.org/abs/2506.07962)), and a judge favors text that reads like its own ([Panickssery et al., 2024](https://arxiv.org/abs/2404.13076)). Mixing several models into one answer often scores lower than the single best model ([Li et al., 2025](https://arxiv.org/abs/2502.00674)). So reviews always cross model families, and the code comes from one strong coder.
 
-I start from public benchmark results, then confirm on real tickets. For coding work I use a task with a clear finish line, run each model through the same client the team uses and check the result with the same command. On a three-file task with 15 checks, DeepSeek V4.1 Flash was the fastest of ten free models at 29 seconds, which is why Sprocket runs on it. After a model change, the models stay fixed for a week so the numbers measure the work, not the switch.
+I start from public benchmark results, then confirm on real tickets. For coding work I use a task with a clear finish line, run each model through the same client the team uses and check the result with the same command. On a three-file task with 15 checks, DeepSeek V4.1 Flash was the fastest of ten free models at 29 seconds, After a model change, the models stay fixed for a week so the numbers measure the work, not the switch.
 
 ### When the first choice is unavailable
 
-A shared list ranks model routes for each role. The workers share a record of rate limits, so a second worker can skip a route that just failed. A free-only worker stays on free routes. A worker pinned to one model stops if that model fails.
+One file ranks the model routes for each role, for the team and Minimark alike. A shared record of rate limits lets the next call skip a route that just failed.
 
-![Each seat, its first choice and what takes over](img/04-fallback.svg)
-
-When a plan runs short, the dispatcher checks the reset time and the scope of the job. A substitute can cover an eligible stage. Sensitive work waits for the subscription plans.
+Kestrel reads both subscription plans from their own usage reports every two minutes. When both plans are short, the job waits for a reset. Nothing falls back to a metered Claude or OpenAI API.
 
 ## The desk phone
 
@@ -122,7 +112,7 @@ Three versions of the instruction compete. To qualify, a revision has to fix the
 
 ## The company remembers
 
-Every run starts with the closest past tickets from a local full-text index, so an agent sees how a similar job went before. Lessons that keep working become shared skills that Rook publishes. One task id joins my chat, the tickets, the reviews and the acceptance, and a script rebuilds that ledger every night without a model.
+The old Paperclip tickets stay in a read-only archive that Minimark can search. One task id joins my chat, the jobs, the reviews and the apply, and a script rebuilds that ledger every night without a model.
 
 ## What it costs to run
 
@@ -147,7 +137,7 @@ I counted each message and request ID pair once in my October Claude Code logs (
 
 The biggest line is the cheapest one per token. A coding session reuses the same instructions, files and conversation history on every turn, so the same material is counted many times.
 
-In December, **60% of the team's runs used either my GPU or a free cloud model.**
+Before I rebuilt the team, **60% of its December runs used either my GPU or a free cloud model.**
 
 | Where the work ran | Share of runs |
 |---|---:|
@@ -156,15 +146,9 @@ In December, **60% of the team's runs used either my GPU or a free cloud model.*
 | Claude and ChatGPT plans | 27% |
 | Metered APIs | 13% |
 
-The weekly report groups spending by provider, tracks model versions and prices, and runs the coding exercise on every free model.
-
-![Rook reviews the weekly results and recommends model changes. I make the final decision.](img/05-weekly-loop.svg)
-
-Rook recommends changes. I use the results from real tickets to decide whether to switch.
-
 ## Picking up a project again
 
-When I return to a game after a week of working on streaming tools, I open the office and start with the last ticket.
+When I return to a game after a week of working on streaming tools, I open the office and start with the last job.
 
 I can see what I asked for, who picked it up, what changed and which checks passed. If I want something done differently, I leave the correction right there.
 

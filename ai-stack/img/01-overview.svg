@@ -26,8 +26,8 @@
   </g>
   <rect x="40" y="178" width="880" height="78" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
   <path d="M41.61 184 A12 12 0 0 1 52 178 H908 A12 12 0 0 1 918.39 184 Z" fill="#6b46c1"/>
-  <text x="58" y="210" font-size="16" font-weight="700" fill="#1d1d1f">The company, on a Paperclip board</text>
-  <text x="58" y="234" font-size="13" fill="#4a4a4a">Rook plans. Foreman picks the team and the proof. The Distributor tracks the work through review and acceptance.</text>
+  <text x="58" y="210" font-size="16" font-weight="700" fill="#1d1d1f">The company, on my own job runner</text>
+  <text x="58" y="234" font-size="13" fill="#4a4a4a">Kestrel plans. Rook or Corvin writes. The runner checks, Inspector reviews from another family, and I apply.</text>
   <path d="M480 256 L480 284" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
   <text x="40" y="304" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">MODELS, BY ROLE THEN COST</text>
   <rect x="40" y="316" width="205" height="80" rx="12" fill="#fff" stroke="#2f855a" stroke-width="1.5"/>
@@ -43,8 +43,8 @@
   <rect x="490" y="316" width="205" height="80" rx="12" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
   <path d="M491.61 322 A12 12 0 0 1 502 316 H683 A12 12 0 0 1 693.39 322 Z" fill="#b7791f"/>
   <text x="506" y="346" font-size="15" font-weight="700" fill="#744210">Per token · cents</text>
-  <text x="506" y="368" font-size="13" fill="#744210">MiniMax M4, DeepSeek</text>
-  <text x="506" y="385" font-size="13" fill="#744210">Flash, Kimi K3.1 Pro</text>
+  <text x="506" y="368" font-size="13" fill="#744210">DeepSeek V4 Pro and</text>
+  <text x="506" y="385" font-size="13" fill="#744210">Kimi K3.1 Pro reviews</text>
   <rect x="715" y="316" width="205" height="80" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
   <path d="M716.61 322 A12 12 0 0 1 727 316 H908 A12 12 0 0 1 918.39 322 Z" fill="#6b46c1"/>
   <text x="731" y="346" font-size="15" font-weight="700" fill="#44337a">Subscriptions</text>
