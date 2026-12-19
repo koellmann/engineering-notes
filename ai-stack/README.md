@@ -38,19 +38,46 @@ Reviews are the only metered part. Each job has a $2.50 ceiling, and the team ha
 
 Minimark is the assistant I talk to. These are the nine agents behind it.
 
+<table>
+  <tr>
+    <td align="center"><img src="img/agents/kestrel.png" width="160" alt=""><br><strong>Kestrel</strong></td>
+    <td align="center"><img src="img/agents/rook.png" width="160" alt=""><br><strong>Rook</strong></td>
+    <td align="center"><img src="img/agents/corvin.png" width="160" alt=""><br><strong>Corvin</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="img/agents/brimstone.png" width="160" alt=""><br><strong>Brimstone</strong></td>
+    <td align="center"><img src="img/agents/inspector.png" width="160" alt=""><br><strong>Inspector</strong></td>
+    <td align="center"><img src="img/agents/lookout.png" width="160" alt=""><br><strong>Lookout</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="img/agents/badger.png" width="160" alt=""><br><strong>Badger</strong></td>
+    <td align="center"><img src="img/agents/scout.png" width="160" alt=""><br><strong>Scout</strong></td>
+    <td align="center"><img src="img/agents/wildcard.png" width="160" alt=""><br><strong>Wildcard</strong></td>
+  </tr>
+</table>
+
 | Agent | What I count on them for | Runs on |
 |:---:|---|---|
-| <img src="img/agents/kestrel.png" width="64" alt=""><br>**Kestrel** | Plans each code job: the files, the check, the writer, the reviewer and the budget. | The job runner · no model |
-| <img src="img/agents/rook.png" width="64" alt=""><br>**Rook** | Takes ambiguous or substantial coding work. | Claude Opus · subscription |
-| <img src="img/agents/corvin.png" width="64" alt=""><br>**Corvin** | Takes scoped edits, debugging and code changes. | GPT-6.3 Astra · ChatGPT subscription |
-| <img src="img/agents/brimstone.png" width="64" alt=""><br>**Brimstone** | Makes a small change inside one file on my GPU, and steps aside when the card is reserved. | Qwen 4 · local |
-| <img src="img/agents/inspector.png" width="64" alt=""><br>**Inspector** | Reviews the actual change and the check output from another model family. I want a specific file and the evidence. | DeepSeek V4 Pro or Kimi K3.1 Pro · metered |
-| <img src="img/agents/lookout.png" width="64" alt=""><br>**Lookout** | Reads the job ledger for failures, missing evidence and wasted spend, and shows what to act on in the office. | Job ledger · no model |
-| <img src="img/agents/badger.png" width="64" alt=""><br>**Badger** | Turns the daily job search into one decision for me. Prepares applications, tracks confirmations and flags the next follow-up. | Minimark's models |
-| <img src="img/agents/scout.png" width="64" alt=""><br>**Scout** | Brings me open-source finds from a scheduled scan of my notes, with sources. | Scheduled scan |
-| <img src="img/agents/wildcard.png" width="64" alt=""><br>**Wildcard** | Pulls existing ideas from my notes when a stream or project needs options. | Scheduled scan |
+| **Kestrel** | Plans each code job: the files, the check, the writer, the reviewer and the budget. | The job runner · no model |
+| **Rook** | Takes ambiguous or substantial coding work. | Claude Opus · subscription |
+| **Corvin** | Takes scoped edits, debugging and code changes. | GPT-6.3 Astra · ChatGPT subscription |
+| **Brimstone** | Makes a small change inside one file on my GPU, and steps aside when the card is reserved. | Qwen 4 · local |
+| **Inspector** | Reviews the actual change and the check output from another model family. I want a specific file and the evidence. | DeepSeek V4 Pro or Kimi K3.1 Pro · metered |
+| **Lookout** | Reads the job ledger for failures, missing evidence and wasted spend, and shows what to act on in the office. | Job ledger · no model |
+| **Badger** | Turns the daily job search into one decision for me. Prepares applications, tracks confirmations and flags the next follow-up. | Minimark's models |
+| **Scout** | Brings me open-source finds from a scheduled scan of my notes, with sources. | Scheduled scan |
+| **Wildcard** | Pulls existing ideas from my notes when a stream or project needs options. | Scheduled scan |
+
+<details>
+<summary>See the full Flow portrait sheet and Sprocket's outline update</summary>
 
 ![The full Flow portrait sheet with 15 pixel-art characters](img/agents/flow-portraits.webp)
+
+| Sprocket before the outline pass | Sprocket after the outline pass |
+|:---:|:---:|
+| <img src="img/agents/sprocket-before.png" width="160" alt="Sprocket with finer outlines"> | <img src="img/agents/sprocket.png" width="160" alt="Sprocket with thicker black outlines"> |
+
+</details>
 
 The fantasy portraits are adapted from the Diablo 2 iconset by [Topicons](https://www.iconarchive.com/show/diablo-2-icons-by-topicons.html) (Juan Manzano), free for non-commercial use and not covered by this repository's MIT licence. [Credits](img/agents/CREDITS.md).
 
