@@ -14,7 +14,7 @@ My browser uploads kept losing the video quality I had exported. What I found wh
 
 ### [Keeping AI resume edits tied to real experience](how-i-built-pathos/)
 
-An application tool can make a resume sound stronger while quietly making it less true. How Pathos checks imported details and proposed edits against the person's own record.
+An application tool can make a resume sound stronger while quietly making it less true. How Pathos checks imported details and proposed edits against the person's own record, and how its job board stays current.
 
 ### [Running an assistant and a ten-agent company from one PC](ai-stack/)
 
