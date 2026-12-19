@@ -24,6 +24,15 @@ Behind all three is **the company**: nine AI agents with fixed jobs. Their work 
 
 *The Team view while the runner was idle. Flow shows who handles each part of a job, what is open and how much the team has spent. I covered the internal job ID.*
 
+<details>
+<summary>See Flow on a narrow screen</summary>
+
+<img src="img/flow-mobile.webp" width="300" alt="Flow at phone width, with stacked status cards, the Minimark and Kestrel cards, and the chat bar">
+
+*The same running Team view at a 390-pixel browser width. I covered the internal job ID.*
+
+</details>
+
 ## How a job moves
 
 A job is a goal, the files it may touch, a command that proves it works and a budget. Minimark files most of them. I file the rest.
@@ -37,6 +46,12 @@ A job is a goal, the files it may touch, a command that proves it works and a bu
 Reviews are the only metered part. Each job has a $2.50 ceiling, and the team has $15 a day and $150 a month.
 
 ![Kestrel plans the job, one writer does it, the job runner checks it, Inspector reviews it and I apply it](img/02-company.svg)
+
+### What a blocked job looks like
+
+![Flow job card showing Kestrel assigning an edit to Corvin and blocking the job when no changes were produced](img/flow-blocked-job.webp)
+
+*This is a real job from the Goals view. Kestrel assigned it to Corvin. The run produced no changes, so the job stopped with a reason in the same card as its handoff history. I covered the internal job ID.*
 
 ### Meet the company
 
