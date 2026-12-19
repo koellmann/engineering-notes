@@ -20,6 +20,10 @@ Behind all three is **the company**: nine AI agents with fixed jobs. Their work 
 
 ![Three ways in, the company, and the models by role and cost](img/01-overview.svg)
 
+![Flow running in Homebase, with Minimark, Kestrel, the team, and the status of jobs and spend](img/flow-team.webp)
+
+*The Team view while the runner was idle. Flow shows who handles each part of a job, what is open and how much the team has spent. I covered the internal job ID.*
+
 ## How a job moves
 
 A job is a goal, the files it may touch, a command that proves it works and a budget. Minimark files most of them. I file the rest.
