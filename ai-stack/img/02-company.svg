@@ -34,8 +34,8 @@
   <path d="M772.4 126 L786.0 126" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
   <rect x="788.0" y="70" width="132" height="112" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="1.5"/>
   <path d="M789.61 76 A12 12 0 0 1 800.0 70 H908.0 A12 12 0 0 1 918.39 76 Z" fill="#2b6cb0"/>
-  <text x="854.0" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1d1f">I apply</text>
-  <text x="854.0" y="136" text-anchor="middle" font-size="12" fill="#4a4a4a">only checked and</text>
-  <text x="854.0" y="154" text-anchor="middle" font-size="12" fill="#4a4a4a">reviewed changes</text>
-  <text x="40" y="210" font-size="12" fill="#6b6b6b">A failed check or review stops the job. Only the review is metered: $2.50 a job, $15 a day, $150 a month.</text>
+  <text x="854.0" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1d1f">Apply</text>
+  <text x="854.0" y="136" text-anchor="middle" font-size="12" fill="#4a4a4a">the runner lands it</text>
+  <text x="854.0" y="154" text-anchor="middle" font-size="12" fill="#4a4a4a">and checks it again</text>
+  <text x="40" y="210" font-size="12" fill="#6b6b6b">A failed check or review stops the job. Caps on metered calls: $2.50 a job, $15 a day, $150 a month.</text>
 </svg>

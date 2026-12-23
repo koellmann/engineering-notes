@@ -9,10 +9,10 @@
     <text x="58" y="122">notes, mail, calendar and code</text>
     <text x="58" y="140">files jobs for the company</text>
     <rect x="343" y="54" width="274" height="96" rx="12" fill="#fff" stroke="#c9c9c2" stroke-width="1.5"/>
-    <text x="361" y="82" font-size="16" font-weight="700" fill="#1d1d1f">The office</text>
-    <text x="361" y="104">a live view at my team site</text>
-    <text x="361" y="122">goals, who works, what waits on me</text>
-    <text x="361" y="140">a chat line to any agent</text>
+    <text x="361" y="82" font-size="16" font-weight="700" fill="#1d1d1f">Flow</text>
+    <text x="361" y="104">my team page</text>
+    <text x="361" y="122">conversation, jobs and team</text>
+    <text x="361" y="140">Live mode for quick changes</text>
     <rect x="646" y="54" width="274" height="96" rx="12" fill="#fff" stroke="#c9c9c2" stroke-width="1.5"/>
     <text x="664" y="82" font-size="16" font-weight="700" fill="#1d1d1f">Desk phone</text>
     <text x="664" y="104">an iPhone 5s, always on</text>
@@ -27,7 +27,7 @@
   <rect x="40" y="178" width="880" height="78" rx="12" fill="#fff" stroke="#6b46c1" stroke-width="1.5"/>
   <path d="M41.61 184 A12 12 0 0 1 52 178 H908 A12 12 0 0 1 918.39 184 Z" fill="#6b46c1"/>
   <text x="58" y="210" font-size="16" font-weight="700" fill="#1d1d1f">The company, on my own job runner</text>
-  <text x="58" y="234" font-size="13" fill="#4a4a4a">Kestrel plans. Rook or Corvin writes. The runner checks, Inspector reviews from another family, and I apply.</text>
+  <text x="58" y="234" font-size="13" fill="#4a4a4a">Kestrel plans. Rook or Corvin writes. The runner checks, Inspector reviews from another family, and the runner applies.</text>
   <path d="M480 256 L480 284" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
   <text x="40" y="304" font-size="13" font-weight="700" fill="#6b6b6b" letter-spacing="1">MODELS, BY ROLE THEN COST</text>
   <rect x="40" y="316" width="205" height="80" rx="12" fill="#fff" stroke="#2f855a" stroke-width="1.5"/>

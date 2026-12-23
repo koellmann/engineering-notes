@@ -1,6 +1,6 @@
 # Running an assistant and an AI company from one PC
 
-*AI stack · Build note · 12 December 2026, updated 18 December*
+*AI stack · Build note · 12 December 2026, updated 23 December*
 
 I build games, make tools for streamers and run my own streams. I often start a change on my PC, check the work from my phone and come back to the code a few days later.
 
@@ -13,25 +13,16 @@ So I made the ticket the one place where the whole story lives. The request, the
 I have three ways into that work:
 
 - **Minimark**, the assistant I talk to on Discord. It reads my notes, mail and calendar, follows my code and gives work to the team.
-- **The office**, a live view of the team on my team site. It opens on my goals, shows who is working on what and lists only what waits on me.
+- **Flow**, my team page. The conversation, the job cards and the team share one screen. A second mode, Live, changes a project on my PC while I watch.
 - **The desk phone**, an old iPhone 5s I jailbroke. It sits on my desk, always on, with my brief and a voice line to Minimark.
 
 Behind all three is **the company**: nine AI agents with fixed jobs. Their work runs through a job runner I wrote, on a ledger I own. Until 18 December the tickets lived on [Paperclip](https://github.com/paperclipai/paperclip), an open-source agent board, and some agents ran through OpenCode. I wanted one system instead of several stitched together, so I replaced both with my own code. The same PC still streams and runs my games.
 
 ![Three ways in, the company, and the models by role and cost](img/01-overview.svg)
 
-![Flow running in Homebase, with Minimark, Kestrel, the team, and the status of jobs and spend](img/flow-team.webp)
+![Flow in Live mode, with a command line ready to change Chat vs. Meteors and Rook's pixel portrait above it](img/flow-live.webp)
 
-*The Team view while the runner was idle. Flow shows who handles each part of a job, what is open and how much the team has spent. I covered the internal job ID.*
-
-<details>
-<summary>See Flow on a narrow screen</summary>
-
-<img src="img/flow-mobile.webp" width="300" alt="Flow at phone width, with stacked status cards, the Minimark and Kestrel cards, and the chat bar">
-
-*The same running Team view at a 390-pixel browser width. I covered the internal job ID.*
-
-</details>
+*Live mode, with Chat vs. Meteors selected. The two rings at the top right show how much of each subscription plan is left.*
 
 ## How a job moves
 
@@ -41,17 +32,20 @@ A job is a goal, the files it may touch, a command that proves it works and a bu
 2. **Work.** The writer works in its own copy of the repository and can change only the named files. The job runner refuses changes to the rules files, to itself and to any environment file.
 3. **Check.** The job runner runs the check command itself and records the result and the size of the change. The writer cannot report its own check as passed.
 4. **Review.** Inspector reads the change and the check output on a model from another family and returns pass, fail or incomplete, with the file and the evidence.
-5. **Apply.** Nothing reaches my repository until I apply it. The job runner applies only a change that passed both the check and the review, and it refuses if a file changed in my copy since the job started.
+5. **Apply.** The job runner applies a change that passed both the check and the review, then runs the check again on my copy. If that fails, it takes the change back out. If a file changed in my copy since the job started, it refuses. A preview waits for me.
+6. **Go live.** When I ask for a change to be live, the job runner commits that job alone, pushes it and deploys the project. This step is new. Database migrations stay with me.
 
-Reviews are the only metered part. Each job has a $2.50 ceiling, and the team has $15 a day and $150 a month.
+A large change gets one more reader. A model from another vendor challenges the plan before the work starts, and the writer cannot overrule it.
 
-![Kestrel plans the job, one writer does it, the job runner checks it, Inspector reviews it and I apply it](img/02-company.svg)
+The writers run on my subscriptions. Reviews and small helper calls are the metered part. Each job has a $2.50 ceiling, and the team has $15 a day and $150 a month.
 
-### What a blocked job looks like
+![Kestrel plans the job, one writer does it, the job runner checks it, Inspector reviews it and the runner applies it](img/02-company.svg)
 
-![Flow job card showing Kestrel assigning an edit to Corvin and blocking the job when no changes were produced](img/flow-blocked-job.webp)
+### When I want to see it now
 
-*This is a real job from the Goals view. Kestrel assigned it to Corvin. The run produced no changes, so the job stopped with a reason in the same card as its handoff history. I covered the internal job ID.*
+A checked job is the wrong tool for moving a button. Live mode keeps one Claude session open per project. I type what I want to see, the files change and localhost shows it.
+
+There is no check and no review, so Live mode has different limits. It works only from my PC. It can read and edit files but cannot run commands. Every edit shows its diff, and undo puts the files back as they were.
 
 ### Meet the company
 
@@ -82,7 +76,7 @@ Minimark is the assistant I talk to. These are the nine agents behind it.
 | **Corvin** | Takes scoped edits, debugging and code changes. | GPT-6.3 Astra · ChatGPT subscription |
 | **Brimstone** | Makes a small change inside one file on my GPU, and steps aside when the card is reserved. | Qwen 4 · local |
 | **Inspector** | Reviews the actual change and the check output from another model family. I want a specific file and the evidence. | DeepSeek V4 Pro or Kimi K3.1 Pro · metered |
-| **Lookout** | Reads the job ledger for failures, missing evidence and wasted spend, and shows what to act on in the office. | Job ledger · no model |
+| **Lookout** | Reads the job ledger for failures, missing evidence and wasted spend, and shows what to act on in Flow. | Job ledger · no model |
 | **Badger** | Turns the daily job search into one decision for me. Prepares applications, tracks confirmations and flags the next follow-up. | Minimark's models |
 | **Scout** | Brings me open-source finds from a scheduled scan of my notes, with sources. | Scheduled scan |
 | **Wildcard** | Pulls existing ideas from my notes when a stream or project needs options. | Scheduled scan |
@@ -102,7 +96,7 @@ The fantasy portraits are adapted from the Diablo 2 iconset by [Topicons](https:
 
 ## Measured by accepted work
 
-A finished job is a claim. My apply is the acceptance. The company counts only work I applied. In the first measured week, API spending came to about 31 cents per accepted deliverable.
+A finished job is a claim. The company counts a change only after it has passed its check and its review and landed in my files.
 
 Every morning my brief opens with the same three things: what was delivered, what is blocked on me and what the team does next.
 
@@ -122,7 +116,7 @@ The rule is role first, then cost. Each job gets the best model for it, and a fr
 
 Variety matters where work is checked, and strength matters where it is made. When two models are both wrong, they often give the same wrong answer, most often when they come from the same company ([Kim et al., ICML 2025](https://arxiv.org/abs/2506.07962)), and a judge favors text that reads like its own ([Panickssery et al., 2024](https://arxiv.org/abs/2404.13076)). Mixing several models into one answer often scores lower than the single best model ([Li et al., 2025](https://arxiv.org/abs/2502.00674)). So reviews always cross model families, and the code comes from one strong coder.
 
-I start from public benchmark results, then confirm on real tickets. For coding work I use a task with a clear finish line, run each model through the same client the team uses and check the result with the same command. On a three-file task with 15 checks, DeepSeek V4.1 Flash was the fastest of ten free models at 29 seconds, After a model change, the models stay fixed for a week so the numbers measure the work, not the switch.
+I start from public benchmark results, then confirm on real jobs. For coding work I use a task with a clear finish line, run each model through the same client the team uses and check the result with the same command. After a model change, the models stay fixed for a week so the numbers measure the work, not the switch.
 
 ### When the first choice is unavailable
 
@@ -146,6 +140,12 @@ I split the work according to what I can verify. A script reads the repositories
 
 Minimark decides which changes deserve my attention and writes the briefing. A model from another family checks the draft against the sources. The dates and figures stay the same whichever model writes the summary.
 
+## What Minimark tells me
+
+Minimark reads everything the team writes. I don't want to. A message to me has to be one of three things: a change to one of my accounts, a decision only I can make, or finished work.
+
+A decision arrives as one question in everyday words, and I can answer yes or no. If I answer "yes, but", Minimark reads the rest before anything moves.
+
 ## How Minimark learns from one correction
 
 When I correct Minimark on my phone, the correction becomes a test case. I include rewordings so the test measures whether Minimark can handle the same request phrased another way.
@@ -160,41 +160,52 @@ Three versions of the instruction compete. To qualify, a revision has to fix the
 
 The old Paperclip tickets stay in a read-only archive that Minimark can search. One task id joins my chat, the jobs, the reviews and the apply, and a script rebuilds that ledger every night without a model.
 
-## What it costs to run
+## Six months of use
 
-I pay for Claude and ChatGPT subscriptions and buy API calls separately through OpenRouter and DeepSeek. From July through December 12, that averaged about $50 a month.
+I read every Claude Code and Codex log still on my PC on 23 December. They hold **433,629 model calls**: 212,387 through Claude Code since 30 June and 221,242 through Codex since 10 April.
 
-I wanted to know what the subscriptions were worth, so I priced the 200,277 Claude calls in my logs at API list rates.
+![Monthly calls from July to December. Claude peaks at about 110,000 in October and ChatGPT at about 70,000.](img/08-calls-by-month.svg)
 
-![Estimated Claude API cost of $23,917 compared with under $300 spent across providers, a difference of about $23,600.](img/07-cost-projection.svg)
-
-### Checking one month of Opus 5.5 usage
-
-I counted each message and request ID pair once in my October Claude Code logs (UTC) and priced 105,496 calls using [Anthropic's standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
-
-| October usage | Tokens | Rate per million | List-price value |
+| 2026 | Claude calls | ChatGPT calls | Claude at API list price |
 |---|---:|---:|---:|
-| Uncached input | 214,576 | $4.00 | $0.86 |
-| Output | 26,292,818 | $20.00 | $525.86 |
-| Five-minute cache writes | 612,540,371 | $5.00 | $3,062.70 |
-| One-hour cache writes | 75,615,597 | $8.00 | $604.92 |
-| Cache reads | 34,636,339,468 | $0.20 | $6,927.27 |
-| **Opus 5.5 alone** | | | **$11,121.61** |
+| July | 7,242 | 12,822 | $2,194 |
+| August | 4,291 | 49,628 | $1,009 |
+| September | 7,509 | 34,764 | $882 |
+| October | 109,607 | 69,576 | $13,291 |
+| November | 52,957 | 40,843 | $5,505 |
+| December, to the 23rd | 30,024 | 8,055 | $2,682 |
 
-The biggest line is the cheapest one per token. A coding session reuses the same instructions, files and conversation history on every turn, so the same material is counted many times.
+The table leaves out 6 Claude calls from 30 June, 5,554 ChatGPT calls from before July and 751 calls that Claude Code sent to other companies' models.
 
-Before I rebuilt the team, **60% of its December runs used either my GPU or a free cloud model.**
+Homebase, the app behind Minimark, keeps its own count. Since 13 July it has recorded another 21,558 calls to models on my graphics card.
 
-| Where the work ran | Share of runs |
-|---|---:|
-| My graphics card | 32% |
-| Free cloud models | 28% |
-| Claude and ChatGPT plans | 27% |
-| Metered APIs | 13% |
+### What the subscriptions are worth
+
+I pay for Claude and ChatGPT subscriptions and buy API calls separately through OpenRouter and DeepSeek. I priced the 211,636 calls to Claude models at [Anthropic's standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+![Claude calls at API list prices, $25,567, beside what I paid across all providers, under $400.](img/07-cost-projection.svg)
+
+The ChatGPT calls are not in the $25,567, so the real gap is wider.
+
+### Most of the cost is rereading
+
+| Claude tokens, 30 June to 23 December | Tokens | List-price value | Share |
+|---|---:|---:|---:|
+| Cache reads | 66,540,588,181 | $14,444 | 56% |
+| Cache writes | 1,184,950,450 | $7,508 | 29% |
+| Output | 169,859,128 | $3,613 | 14% |
+| Uncached input | 660,612 | $4 | under 1% |
+| **Total** | **67,896,058,371** | **$25,567** | |
+
+A coding session sends the same instructions, files and conversation history on every turn. That is why 98% of everything Claude read came from the cache. Cache reads have the lowest price per token and still make the biggest line. Shorter instructions and fewer turns save more than shorter answers.
+
+The work itself is mostly running things. Of 248,368 tool calls in those sessions, 63% were shell commands. File edits and new files were 12%.
+
+*Method: I count each message and request ID pair once and use its last log line. An earlier version of this note used the first line, where the output count is still a placeholder. It gave $11,121.61 for Opus 5.5 in October. The corrected figure is $12,220.81.*
 
 ## Picking up a project again
 
-When I return to a game after a week of working on streaming tools, I open the office and start with the last job.
+When I return to a game after a week of working on streaming tools, I open Flow and start with the last job.
 
 I can see what I asked for, who picked it up, what changed and which checks passed. If I want something done differently, I leave the correction right there.
 

@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 312" width="960" height="312" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
 <rect width="960" height="312" rx="16" fill="#fafaf7"/>
-<text x="480" y="36" font-size="15" font-weight="700" fill="#545c66">JULY THROUGH DECEMBER 12</text>
+<text x="480" y="36" font-size="15" font-weight="700" fill="#545c66">30 JUNE TO 23 DECEMBER 2026</text>
 <rect x="27" y="54" width="436" height="175" rx="14" fill="#fff"/>
 <text x="245" y="88" font-size="22" font-weight="650" fill="#414d62">At API list prices</text>
-<text x="245" y="148" font-size="52" font-weight="750" fill="#414d62">$23,917</text>
+<text x="245" y="148" font-size="52" font-weight="750" fill="#414d62">$25,567</text>
 <text x="245" y="183" font-size="19" font-weight="500" fill="#23282c">Estimated cost of</text>
-<text x="245" y="208" font-size="19" font-weight="500" fill="#23282c">200,277 Claude calls alone</text>
+<text x="245" y="208" font-size="19" font-weight="500" fill="#23282c">211,636 Claude calls alone</text>
 <rect x="497" y="54" width="436" height="175" rx="14" fill="#e3f5ec"/>
 <text x="715" y="88" font-size="22" font-weight="650" fill="#276749">What I paid</text>
-<text x="715" y="148" font-size="52" font-weight="750" fill="#276749">Under $300</text>
+<text x="715" y="148" font-size="52" font-weight="750" fill="#276749">Under $400</text>
 <text x="715" y="183" font-size="19" font-weight="500" fill="#23282c">Claude + ChatGPT subscriptions</text>
 <text x="715" y="208" font-size="19" font-weight="500" fill="#23282c">plus OpenRouter + DeepSeek API fees</text>
-<text x="480" y="281" font-size="19" font-weight="500" fill="#545c66">Estimated difference at API rates: $23,600</text>
+<text x="480" y="281" font-size="19" font-weight="500" fill="#545c66">Estimated difference at API rates: more than $25,000</text>
 </svg>

@@ -18,7 +18,7 @@ An application tool can make a resume sound stronger while quietly making it les
 
 ### [Running an assistant and a ten-agent company from one PC](ai-stack/)
 
-A local model that steps aside for games and streams, a Claude lead with free workers, one rule that picks the model for each job, and what it all cost in the first week.
+A local model that steps aside for games and streams, a team that checks its own work, one rule that picks the model for each job, and what 433,629 model calls showed about cost.
 
 ### [Giving an old iPhone a job on my desk](iphone-desk-phone/)
 
