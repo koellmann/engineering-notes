@@ -16,7 +16,7 @@ My browser uploads kept losing the video quality I had exported. What I found wh
 
 An application tool can make a resume sound stronger while quietly making it less true. How Pathos checks imported details and proposed edits against the person's own record, and how its job board stays current.
 
-### [Running an assistant and a ten-agent company from one PC](ai-stack/)
+### [Running an assistant and an AI company from one PC](ai-stack/)
 
 A local model that steps aside for games and streams, a team that checks its own work, one rule that picks the model for each job, and what 433,629 model calls showed about cost.
 
