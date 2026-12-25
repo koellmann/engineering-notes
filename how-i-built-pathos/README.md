@@ -47,7 +47,7 @@ The result also has to describe the final document. If cleanup restores source w
 
 The same boundary carries into the [Chrome extension](https://chromewebstore.google.com/detail/ecniiinpnbhcjicagdhipdogcajohdip). It can prepare supported application fields, attach a reviewed resume, and draft answers from the candidate's information. Uncertain or sensitive fields stay for review. The candidate submits.
 
-A fit score is another limited aid. It can help inspect the relationship between a posting and a resume. It cannot establish how an employer's private screening system will behave or predict a hiring decision.
+Pathos used to show a match percentage too. I took it out in August, because it mostly measured how much of a posting's wording the resume already used. A number like that can't tell you how an employer's private screening system will behave or predict a hiring decision.
 
 This constraint adds work: source checks, rejected proposals, corrections, and explanations that must stay in agreement. I keep it because the person has to stand behind the application after the software is finished.
 

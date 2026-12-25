@@ -2,7 +2,7 @@
 
 *Chat vs. Meteors · Build note · 22 October 2026*
 
-[Chat vs. Meteors](https://meteor.deutschmark.online) is a game viewers play by typing words in chat. A word appears on a falling meteor. Someone types it, a turret fires, and the planet gets another chance.
+[Chat vs. Meteors](https://meteors.deutschmark.online) is a game viewers play by typing words in chat. A word appears on a falling meteor. Someone types it, a missile launches, and the planet gets another chance.
 
 That sounds like a typing-speed problem. The stream makes it a timing problem first.
 
@@ -54,4 +54,4 @@ The timing code has separate regression cases for mixed response speeds, sample 
 
 They cannot tell me whether a real room finds the game fair or fun. That still needs people playing, especially a mix of desktop and phone viewers. I keep those two questions separate: whether the rule behaves as intended, and whether it produces a round people want to play again.
 
-[Play Chat vs. Meteors](https://meteor.deutschmark.online) · [All build notes](../)
+[Play Chat vs. Meteors](https://meteors.deutschmark.online) · [All build notes](../)
